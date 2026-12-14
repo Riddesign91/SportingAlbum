@@ -11,9 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --sporting-red: #c4122d;
-      --sporting-red-dark: #960b20;
-      --sporting-navy: #0b1626;
+      --sporting-red: #990b20;
+      --sporting-red-dark: #5c0612;
+      --sporting-navy: #3b040c;
       --sporting-gold: #e5a823;
     }
 
@@ -29,7 +29,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #090e17;
+      background-color: #2b0208;
       font-family: 'Inter', sans-serif;
       display: flex;
       align-items: center;
@@ -48,11 +48,11 @@
       max-height: 100dvh;
       width: auto;
       max-width: 100vw;
-      background: #0d1624;
+      background: linear-gradient(180deg, #690715 0%, #45030d 100%);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.16);
     }
 
     @media (max-aspect-ratio: 9/16) {
@@ -67,8 +67,8 @@
     .sporting-stripes {
       background: repeating-linear-gradient(
         90deg,
-        #c4122d 0px,
-        #c4122d 14px,
+        #8f091d 0px,
+        #8f091d 14px,
         #ffffff 14px,
         #ffffff 28px
       );
@@ -80,9 +80,9 @@
       background: #ffffff;
       border-radius: 14px;
       box-shadow:
-        0 14px 30px rgba(0, 0, 0, 0.5),
-        inset 10px 0 18px rgba(0, 0, 0, 0.14),
-        inset -2px 0 6px rgba(255, 255, 255, 0.7);
+        0 14px 30px rgba(35, 2, 7, 0.55),
+        inset 10px 0 18px rgba(45, 3, 10, 0.16),
+        inset -2px 0 6px rgba(255, 255, 255, 0.75);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -96,7 +96,7 @@
       top: 0;
       bottom: 0;
       width: 14px;
-      background: linear-gradient(90deg, rgba(11, 22, 38, 0.45) 0%, rgba(11, 22, 38, 0.12) 65%, transparent 100%);
+      background: linear-gradient(90deg, rgba(65, 4, 14, 0.45) 0%, rgba(65, 4, 14, 0.12) 65%, transparent 100%);
       pointer-events: none;
       z-index: 20;
     }
@@ -155,11 +155,11 @@
 
     /* Sobres 3D en Kiosko */
     .pack-foil-standard {
-      background: linear-gradient(155deg, #d91634 0%, #990a1f 55%, #660513 100%);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      background: linear-gradient(155deg, #a30b22 0%, #6e0616 55%, #42020c 100%);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45);
     }
     .pack-foil-premium {
-      background: linear-gradient(155deg, #1e293b 0%, #0f172a 45%, #422006 85%, #78350f 100%);
+      background: linear-gradient(155deg, #7a0819 0%, #4d0410 45%, #78350f 85%, #92400e 100%);
       box-shadow: 0 12px 26px rgba(229, 168, 35, 0.35), inset 0 1px 1px rgba(253, 224, 71, 0.65);
     }
 
@@ -189,17 +189,17 @@
   <div id="appShell" class="portrait-9-16-shell text-white select-none">
 
     <!-- CABECERA SUPERIOR -->
-    <header class="shrink-0 bg-[#0b1626] border-b border-white/10 px-3 py-2 flex items-center justify-between z-30">
+    <header class="shrink-0 bg-[#4f0410] border-b border-white/15 px-3 py-2 flex items-center justify-between z-30">
       <div class="flex items-center gap-2 min-w-0">
         <div class="w-8 h-8 rounded-full bg-white p-0.5 shadow flex items-center justify-center shrink-0">
           <svg viewBox="0 0 64 76" class="w-full h-full">
             <path d="M32 2 L44 10 L20 10 Z" fill="#e5a823"/>
-            <circle cx="32" cy="4" r="2.2" fill="#c4122d"/>
-            <path d="M10 12 H54 V42 C54 58 32 72 32 72 C32 72 10 58 10 42 Z" fill="#ffffff" stroke="#c4122d" stroke-width="3"/>
-            <path d="M17 13.5 H23 V61 C20.5 58.5 18.5 56 17 53 Z" fill="#c4122d"/>
-            <path d="M29 13.5 H35 V70 C33 71 31 71 29 70 Z" fill="#c4122d"/>
-            <path d="M41 13.5 H47 V53 C45.5 56 43.5 58.5 41 61 Z" fill="#c4122d"/>
-            <text x="32" y="45" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="16" fill="#0b1626">RSG</text>
+            <circle cx="32" cy="4" r="2.2" fill="#8f091d"/>
+            <path d="M10 12 H54 V42 C54 58 32 72 32 72 C32 72 10 58 10 42 Z" fill="#ffffff" stroke="#8f091d" stroke-width="3"/>
+            <path d="M17 13.5 H23 V61 C20.5 58.5 18.5 56 17 53 Z" fill="#8f091d"/>
+            <path d="M29 13.5 H35 V70 C33 71 31 71 29 70 Z" fill="#8f091d"/>
+            <path d="M41 13.5 H47 V53 C45.5 56 43.5 58.5 41 61 Z" fill="#8f091d"/>
+            <text x="32" y="45" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="16" fill="#4f0410">RSG</text>
           </svg>
         </div>
         <div class="min-w-0">
@@ -207,22 +207,22 @@
             Real Sporting de Gijón
           </h1>
           <div class="flex items-center gap-1.5 mt-1">
-            <div class="w-16 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-              <div id="headerProgressBar" class="h-full bg-gradient-to-r from-[#c4122d] to-amber-400 transition-all duration-300" style="width: 0%"></div>
+            <div class="w-16 h-1.5 bg-white/20 rounded-full overflow-hidden">
+              <div id="headerProgressBar" class="h-full bg-white transition-all duration-300" style="width: 0%"></div>
             </div>
-            <span id="headerProgressText" class="text-[10px] font-bold text-amber-400">0/200</span>
+            <span id="headerProgressText" class="text-[10px] font-bold text-white">0/200</span>
           </div>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
         <!-- Contador PuxaCoins -->
-        <div class="bg-slate-900/90 border border-amber-400/30 rounded-full px-2 py-1 flex items-center gap-1 shadow-inner">
-          <i class="fa-solid fa-coins text-amber-400 text-[10px]"></i>
-          <span id="coinsCount" class="font-display font-bold text-xs text-amber-300">300</span>
+        <div class="bg-white text-[#5c0612] border border-white rounded-full px-2 py-1 flex items-center gap-1 shadow">
+          <i class="fa-solid fa-coins text-[#990b20] text-[10px]"></i>
+          <span id="coinsCount" class="font-display font-bold text-xs text-[#5c0612]">300</span>
         </div>
         <!-- Botón Sonido -->
-        <button onclick="toggleSound()" id="soundToggleBtn" class="w-7 h-7 rounded-full bg-slate-800/90 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white active:scale-95">
+        <button onclick="toggleSound()" id="soundToggleBtn" class="w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white hover:bg-white/25 active:scale-95">
           <i id="soundIcon" class="fa-solid fa-volume-high text-[10px]"></i>
         </button>
       </div>
@@ -240,12 +240,12 @@
         </div>
 
         <!-- Aviso cromos pendientes de pegar -->
-        <div id="unpastedQuickBar" class="hidden shrink-0 mb-1.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 rounded-xl px-2.5 py-1 flex items-center justify-between shadow">
+        <div id="unpastedQuickBar" class="hidden shrink-0 mb-1.5 bg-white text-[#5c0612] rounded-xl px-2.5 py-1 flex items-center justify-between shadow border border-white">
           <span class="text-[10px] font-extrabold uppercase tracking-tight">
-            <i class="fa-solid fa-sparkles mr-1"></i>
+            <i class="fa-solid fa-sparkles mr-1 text-[#990b20]"></i>
             Tienes <span id="unpastedQuickCount">0</span> cromos listos para pegar
           </span>
-          <button onclick="pasteAllAvailableStickers()" class="bg-[#0b1626] text-white text-[9px] font-display font-bold uppercase px-2 py-0.5 rounded-lg shadow active:scale-95">
+          <button onclick="pasteAllAvailableStickers()" class="bg-[#7a0819] text-white text-[9px] font-display font-bold uppercase px-2 py-0.5 rounded-lg shadow active:scale-95">
             Pegar Todos
           </button>
         </div>
@@ -254,21 +254,21 @@
         <div id="albumPageContainer" class="album-single-page flex-1 min-h-0 w-full relative">
           <div class="album-spine-left"></div>
 
-          <!-- FONDO SVG DE 7 ONDAS ROJIBLANCAS SATINADAS (4 ROJAS Y 3 BLANCAS ALTERNAS) -->
+          <!-- FONDO SVG DE 7 ONDAS ROJIBLANCAS SATINADAS (4 ROJO OSCURO Y 3 BLANCAS ALTERNAS) -->
           <svg viewBox="0 0 360 640" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-0">
             <defs>
               <linearGradient id="redWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#d81633"/>
-                <stop offset="50%" stop-color="#c4122d"/>
-                <stop offset="100%" stop-color="#960b20"/>
+                <stop offset="0%" stop-color="#a30b22"/>
+                <stop offset="50%" stop-color="#7a0819"/>
+                <stop offset="100%" stop-color="#520410"/>
               </linearGradient>
               <linearGradient id="whiteWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#f1f5f9"/>
+                <stop offset="0%" stop-color="#f8fafc"/>
                 <stop offset="50%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#e2e8f0"/>
+                <stop offset="100%" stop-color="#f1f5f9"/>
               </linearGradient>
               <filter id="waveRelief" x="-5%" y="-5%" width="110%" height="110%">
-                <feDropShadow dx="0" dy="-2" stdDeviation="2.5" flood-color="#0b1626" flood-opacity="0.18"/>
+                <feDropShadow dx="0" dy="-2" stdDeviation="2.5" flood-color="#330209" flood-opacity="0.22"/>
               </filter>
             </defs>
 
@@ -276,19 +276,19 @@
             <rect x="0" y="0" width="360" height="640" fill="url(#redWaveGrad)"/>
 
             <!-- Onda 2: Blanca -->
-            <path d="M0,78 C95,54 185,104 360,72 L360,640 L0,640 Z" fill="url(#whiteWaveGrad)" stroke="#e5a823" stroke-width="1.2" filter="url(#waveRelief)"/>
+            <path d="M0,78 C95,54 185,104 360,72 L360,640 L0,640 Z" fill="url(#whiteWaveGrad)" stroke="#ffffff" stroke-width="1.2" filter="url(#waveRelief)"/>
 
             <!-- Onda 3: Roja -->
             <path d="M0,170 C120,198 240,142 360,174 L360,640 L0,640 Z" fill="url(#redWaveGrad)" filter="url(#waveRelief)"/>
 
             <!-- Onda 4: Blanca -->
-            <path d="M0,268 C105,240 235,296 360,264 L360,640 L0,640 Z" fill="url(#whiteWaveGrad)" stroke="#e5a823" stroke-width="1.2" filter="url(#waveRelief)"/>
+            <path d="M0,268 C105,240 235,296 360,264 L360,640 L0,640 Z" fill="url(#whiteWaveGrad)" stroke="#ffffff" stroke-width="1.2" filter="url(#waveRelief)"/>
 
             <!-- Onda 5: Roja -->
             <path d="M0,368 C130,398 230,340 360,372 L360,640 L0,640 Z" fill="url(#redWaveGrad)" filter="url(#waveRelief)"/>
 
             <!-- Onda 6: Blanca -->
-            <path d="M0,466 C95,438 245,494 360,462 L360,640 L0,640 Z" fill="url(#whiteWaveGrad)" stroke="#e5a823" stroke-width="1.2" filter="url(#waveRelief)"/>
+            <path d="M0,466 C95,438 245,494 360,462 L360,640 L0,640 Z" fill="url(#whiteWaveGrad)" stroke="#ffffff" stroke-width="1.2" filter="url(#waveRelief)"/>
 
             <!-- Onda 7: Roja inferior -->
             <path d="M0,562 C125,588 235,536 360,564 L360,640 L0,640 Z" fill="url(#redWaveGrad)" filter="url(#waveRelief)"/>
@@ -326,20 +326,20 @@
 
         <!-- BARRA INFERIOR ESTILO PANINI (< SECCIÓN >) -->
         <div class="shrink-0 pt-1.5 flex items-center justify-center gap-2.5">
-          <button onclick="prevAlbumPage()" class="w-8 h-8 rounded-full bg-slate-900 border border-white/15 text-white flex items-center justify-center shadow active:scale-90">
+          <button onclick="prevAlbumPage()" class="w-8 h-8 rounded-full bg-white text-[#5c0612] border border-white/40 flex items-center justify-center shadow active:scale-90">
             <i class="fa-solid fa-chevron-left text-xs"></i>
           </button>
 
-          <div class="flex-1 max-w-[230px] bg-slate-950 border border-white/15 rounded-full px-3 py-1.5 flex items-center justify-between shadow-lg">
+          <div class="flex-1 max-w-[230px] bg-[#45030d] border border-white/25 rounded-full px-3 py-1.5 flex items-center justify-between shadow-lg">
             <span id="paniniBarTitle" class="font-display font-bold text-[11px] uppercase tracking-wider text-white truncate">
               ESCUDOS HISTÓRICOS
             </span>
-            <span id="paniniBarPageIndicator" class="text-[10px] font-bold text-amber-400 ml-2 shrink-0">
+            <span id="paniniBarPageIndicator" class="text-[10px] font-bold text-white/90 ml-2 shrink-0">
               1/23
             </span>
           </div>
 
-          <button onclick="nextAlbumPage()" class="w-8 h-8 rounded-full bg-slate-900 border border-white/15 text-white flex items-center justify-center shadow active:scale-90">
+          <button onclick="nextAlbumPage()" class="w-8 h-8 rounded-full bg-white text-[#5c0612] border border-white/40 flex items-center justify-center shadow active:scale-90">
             <i class="fa-solid fa-chevron-right text-xs"></i>
           </button>
         </div>
@@ -348,14 +348,14 @@
       <!-- ==================== VISTA 2: KIOSKO DE EL MOLINÓN ==================== -->
       <section id="view-kiosko" class="hidden flex-1 min-h-0 flex flex-col px-3 py-2 justify-between overflow-hidden">
         <!-- Banner Kiosko -->
-        <div class="shrink-0 bg-gradient-to-r from-[#c4122d] via-[#9e0c22] to-[#0b1626] rounded-2xl p-2.5 border border-white/15 shadow-lg flex items-center justify-between">
+        <div class="shrink-0 bg-gradient-to-r from-[#8f091d] to-[#4f0410] rounded-2xl p-2.5 border border-white/20 shadow-lg flex items-center justify-between">
           <div>
-            <span class="text-[9px] font-extrabold uppercase tracking-widest text-amber-300">EL MOLINÓN FAN ZONE</span>
-            <h2 class="font-display font-bold text-base uppercase leading-tight">Kiosko Oficial</h2>
+            <span class="text-[9px] font-extrabold uppercase tracking-widest text-white/80">EL MOLINÓN FAN ZONE</span>
+            <h2 class="font-display font-bold text-base uppercase leading-tight text-white">Kiosko Oficial</h2>
           </div>
-          <div class="bg-black/35 rounded-xl px-2.5 py-1 text-right border border-white/10">
-            <div class="text-[9px] text-slate-300 uppercase">Sobres listos</div>
-            <div class="font-display font-bold text-sm text-amber-300">
+          <div class="bg-white text-[#5c0612] rounded-xl px-2.5 py-1 text-right shadow">
+            <div class="text-[9px] text-[#7a0819] font-bold uppercase">Sobres listos</div>
+            <div class="font-display font-bold text-sm text-[#5c0612]">
               <span id="kioskoAvailablePacks">2</span> Sobres
             </div>
           </div>
@@ -404,10 +404,10 @@
 
             <!-- Botones debajo del sobre estándar -->
             <div class="w-full pt-1.5 flex flex-col gap-1 shrink-0">
-              <button onclick="openPack('standard')" class="w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-display font-bold uppercase text-xs py-1.5 rounded-xl shadow active:scale-95">
+              <button onclick="openPack('standard')" class="w-full bg-white hover:bg-slate-100 text-[#6e0616] font-display font-bold uppercase text-xs py-1.5 rounded-xl shadow active:scale-95">
                 ABRIR SOBRE
               </button>
-              <button onclick="buyPackWithCoins('standard')" class="w-full bg-slate-800 hover:bg-slate-700 border border-white/10 text-amber-300 font-display font-bold uppercase text-[10px] py-1 rounded-lg flex items-center justify-center gap-1 active:scale-95">
+              <button onclick="buyPackWithCoins('standard')" class="w-full bg-[#45030d] hover:bg-[#5c0612] border border-white/25 text-white font-display font-bold uppercase text-[10px] py-1 rounded-lg flex items-center justify-center gap-1 active:scale-95">
                 <span>Comprar</span>
                 <i class="fa-solid fa-coins text-[9px]"></i>
                 <span>100</span>
@@ -461,19 +461,19 @@
         </div>
 
         <!-- TARJETA SOBRE GRATIS CADA 12 HORAS -->
-        <div class="shrink-0 bg-slate-900/95 border border-white/10 rounded-2xl p-2.5 flex items-center justify-between shadow-lg">
+        <div class="shrink-0 bg-white text-[#5c0612] border border-white rounded-2xl p-2.5 flex items-center justify-between shadow-lg">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#c4122d] to-rose-700 flex items-center justify-center text-white shrink-0 shadow">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#8f091d] to-[#520410] flex items-center justify-center text-white shrink-0 shadow">
               <i class="fa-solid fa-gift text-base"></i>
             </div>
             <div class="min-w-0">
-              <h4 class="font-display font-bold text-xs uppercase text-white leading-tight">Sobre Gratis</h4>
-              <p id="freePackTimerText" class="text-[10px] text-emerald-400 font-semibold truncate">
+              <h4 class="font-display font-bold text-xs uppercase text-[#5c0612] leading-tight">Sobre Gratis</h4>
+              <p id="freePackTimerText" class="text-[10px] text-[#8f091d] font-semibold truncate">
                 ¡1 sobre gratis disponible cada 12h!
               </p>
             </div>
           </div>
-          <button id="claimFreePackBtn" onclick="claimFreePack12h()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold uppercase text-[11px] px-3 py-2 rounded-xl shadow shrink-0 active:scale-95">
+          <button id="claimFreePackBtn" onclick="claimFreePack12h()" class="bg-[#7a0819] hover:bg-[#990b20] text-white font-display font-bold uppercase text-[11px] px-3 py-2 rounded-xl shadow shrink-0 active:scale-95">
             Reclamar
           </button>
         </div>
@@ -482,14 +482,14 @@
       <!-- ==================== VISTA 3: TRIVIAL ROJIBLANCO ==================== -->
       <section id="view-trivial" class="hidden flex-1 min-h-0 flex flex-col px-3 py-2 overflow-hidden">
         <!-- Cabecera Trivial -->
-        <div class="shrink-0 bg-gradient-to-r from-[#0b1626] via-[#172842] to-[#c4122d] rounded-2xl p-2.5 border border-white/15 shadow flex items-center justify-between mb-2">
+        <div class="shrink-0 bg-gradient-to-r from-[#4f0410] to-[#8f091d] rounded-2xl p-2.5 border border-white/20 shadow flex items-center justify-between mb-2">
           <div>
-            <span class="text-[9px] font-extrabold uppercase tracking-widest text-amber-300">5 PREGUNTAS DIARIAS</span>
-            <h2 class="font-display font-bold text-base uppercase leading-tight">Trivial Rojiblanco</h2>
+            <span class="text-[9px] font-extrabold uppercase tracking-widest text-white/80">5 PREGUNTAS DIARIAS</span>
+            <h2 class="font-display font-bold text-base uppercase leading-tight text-white">Trivial Rojiblanco</h2>
           </div>
-          <div class="bg-black/40 border border-amber-400/30 rounded-xl px-2.5 py-1 text-right">
-            <div class="text-[9px] text-slate-300">Ganado hoy</div>
-            <div class="font-display font-bold text-xs text-amber-300">
+          <div class="bg-white text-[#5c0612] rounded-xl px-2.5 py-1 text-right shadow">
+            <div class="text-[9px] text-[#7a0819] font-bold">Ganado hoy</div>
+            <div class="font-display font-bold text-xs text-[#5c0612]">
               +<span id="triviaDailyEarned">0</span> <i class="fa-solid fa-coins text-[9px]"></i>
             </div>
           </div>
@@ -506,13 +506,124 @@
 
       <!-- ==================== VISTA 4: REPES (INTERCAMBIO) ==================== -->
       <section id="view-repes" class="hidden flex-1 min-h-0 flex flex-col px-3 py-2 overflow-hidden">
-        <div class="shrink-0 bg-slate-900 border border-white/10 rounded-2xl p-2.5 mb-2 flex items-center justify-between">
+        <div class="shrink-0 bg-[#45030d] border border-white/20 rounded-2xl p-2.5 mb-2 flex items-center justify-between">
           <div>
-            <span class="text-[9px] font-extrabold uppercase tracking-widest text-amber-400">MERCADO ROJIBLANCO</span>
-            <h2 class="font-display font-bold text-base uppercase leading-tight">
+            <span class="text-[9px] font-extrabold uppercase tracking-widest text-white/80">MERCADO ROJIBLANCO</span>
+            <h2 class="font-display font-bold text-base uppercase leading-tight text-white">
               Tus Repes (<span id="totalRepesCount">0</span>)
             </h2>
           </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="trade5RepesForPack()" class="bg-[#8f091d] hover:bg-[#a30b22] border border-white/25 text-white font-display font-bold uppercase text-[10px] px-2.5 py-1.5 rounded-xl shadow active:scale-95">
+              5 Repes = 1 Sobre
+            </button>
+            <button onclick="sellAllRepes()" class="bg-white hover:bg-slate-100 text-[#5c0612] font-display font-bold uppercase text-[10px] px-2.5 py-1.5 rounded-xl shadow active:scale-95">
+              Vender (+25)
+            </button>
+          </div>
+        </div>
+
+        <div id="repesGridContainer" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-3 gap-2 content-start pr-0.5">
+          <!-- Lista de repetidos -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- DOCK DE NAVEGACIÓN INFERIOR -->
+    <nav class="shrink-0 bg-[#45030d] border-t border-white/15 px-2 py-1.5 grid grid-cols-4 gap-1 z-30">
+      <button onclick="switchMainTab('album')" id="nav-album" class="nav-tab-btn flex flex-col items-center justify-center py-1 rounded-xl bg-white text-[#6e0616] font-bold transition shadow">
+        <i class="fa-solid fa-book-open text-xs mb-0.5"></i>
+        <span class="font-display font-bold text-[10px] uppercase tracking-wide">Álbum</span>
+      </button>
+
+      <button onclick="switchMainTab('kiosko')" id="nav-kiosko" class="nav-tab-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-white/75 hover:text-white transition">
+        <span id="kioskoNavBadge" class="hidden absolute top-0.5 right-3 w-2 h-2 rounded-full bg-white"></span>
+        <i class="fa-solid fa-store text-xs mb-0.5"></i>
+        <span class="font-display font-bold text-[10px] uppercase tracking-wide">Kiosko</span>
+      </button>
+
+      <button onclick="switchMainTab('trivial')" id="nav-trivial" class="nav-tab-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-white/75 hover:text-white transition">
+        <span id="trivialBadge" class="hidden absolute top-0.5 right-3 w-2 h-2 rounded-full bg-white"></span>
+        <i class="fa-solid fa-circle-question text-xs mb-0.5"></i>
+        <span class="font-display font-bold text-[10px] uppercase tracking-wide">Trivial</span>
+      </button>
+
+      <button onclick="switchMainTab('repes')" id="nav-repes" class="nav-tab-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-white/75 hover:text-white transition">
+        <span id="repesNavBadge" class="hidden absolute top-0.5 right-3 bg-white text-[#5c0612] font-bold text-[8px] px-1 rounded-full">0</span>
+        <i class="fa-solid fa-repeat text-xs mb-0.5"></i>
+        <span class="font-display font-bold text-[10px] uppercase tracking-wide">Repes</span>
+      </button>
+    </nav>
+
+    <!-- ==================== MODAL APERTURA DE SOBRE (5 CROMOS) ==================== -->
+    <div id="packRevealModal" class="hidden absolute inset-0 z-50 bg-[#3b040c]/95 backdrop-blur-md flex flex-col justify-between p-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <span id="revealPackSubtitle" class="text-[9px] font-extrabold uppercase tracking-widest text-white/80">SOBRE DE 5 CROMOS</span>
+          <h3 id="revealPackTitle" class="font-display font-bold text-base uppercase text-white">¡Toca cada cromo para descubrirlo!</h3>
+        </div>
+        <button onclick="revealAllDrawnCards()" class="bg-white/15 hover:bg-white/25 text-white text-[10px] font-display font-bold uppercase px-2.5 py-1 rounded-lg border border-white/20">
+          Revelar Todos
+        </button>
+      </div>
+
+      <!-- 5 Cromos en disposición vertical (3 arriba + 2 abajo) -->
+      <div id="drawnCardsGrid" class="flex-1 min-h-0 flex flex-col justify-center gap-2.5 py-2">
+        <!-- Generado por JS -->
+      </div>
+
+      <button id="collectDrawnBtn" onclick="closePackRevealModal()" class="w-full bg-white text-[#6e0616] font-display font-bold uppercase text-sm py-2.5 rounded-xl shadow-lg active:scale-95">
+        Guardar en el Álbum
+      </button>
+    </div>
+
+    <!-- ==================== MODAL DETALLE DE CROMO ==================== -->
+    <div id="cardDetailModal" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeCardDetailModal()">
+      <div class="bg-[#4f0410] border border-white/25 rounded-2xl w-full max-w-[310px] p-3.5 text-white shadow-2xl flex flex-col items-center">
+        <div class="w-full flex items-center justify-between mb-2">
+          <span id="detailCardNumber" class="font-display font-bold text-sm text-white">#001</span>
+          <span id="detailCardRarity" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white text-[#5c0612]">NORMAL</span>
+          <button onclick="closeCardDetailModal()" class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-xs text-white">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div id="detailCardArtwork" class="my-2 flex items-center justify-center"></div>
+
+        <h3 id="detailCardName" class="font-display font-bold text-lg uppercase text-center leading-tight mt-1">Nombre</h3>
+        <p id="detailCardCategory" class="text-[10px] font-bold uppercase tracking-wider text-white/80 mb-1.5">Categoría</p>
+        <p id="detailCardDesc" class="text-xs text-white/90 text-center leading-relaxed mb-3">Descripción</p>
+
+        <div class="w-full border-t border-white/15 pt-2.5">
+          <label class="block text-[9px] uppercase font-bold text-white/75 mb-1">URL de diseño personalizado (opcional)</label>
+          <div class="flex gap-1.5">
+            <input id="customArtUrlInput" type="text" placeholder="https://..." class="flex-1 bg-[#330209] border border-white/25 rounded-lg px-2 py-1 text-[11px] text-white focus:outline-none focus:border-white">
+            <button onclick="saveCustomCardArt()" class="bg-white text-[#5c0612] font-display font-bold uppercase text-[10px] px-2.5 py-1 rounded-lg">
+              Guardar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL PROBABILIDADES DE SOBRES ==================== -->
+    <div id="oddsModal" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeOddsModal()">
+      <div class="bg-[#4f0410] border border-white/25 rounded-2xl w-full max-w-[300px] p-4 text-white shadow-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="oddsModalTitle" class="font-display font-bold text-base uppercase text-white">Probabilidades</h3>
+          <button onclick="closeOddsModal()" class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-xs text-white">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="oddsModalBody" class="space-y-2.5 text-xs"></div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICACIONES -->
+    <div id="toastBox" class="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-all duration-200">
+      <div id="toastInner" class="bg-white border border-[#7a0819] text-[#5c0612] text-xs font-bold px-3.5 py-2 rounded-full shadow-xl whitespace-nowrap"></div>
+    </div>
           <div class="flex items-center gap-1.5">
             <button onclick="trade5RepesForPack()" class="bg-[#c4122d] hover:bg-[#a00d24] text-white font-display font-bold uppercase text-[10px] px-2.5 py-1.5 rounded-xl shadow active:scale-95">
               5 Repes = 1 Sobre
@@ -1055,8 +1166,8 @@
           <button onclick="jumpToChapter(${ch.startId})"
             class="shrink-0 px-2.5 py-1 rounded-full font-display font-bold text-[10px] uppercase tracking-wide transition ${
               isCurrent
-                ? (isSpecial ? 'bg-amber-400 text-slate-950 shadow' : 'bg-[#c4122d] text-white shadow')
-                : 'bg-slate-900/90 text-slate-300 border border-white/10 hover:text-white'
+                ? 'bg-white text-[#6e0616] shadow'
+                : 'bg-[#45030d]/90 text-white/85 border border-white/20 hover:text-white'
             }">
             ${isSpecial ? '★ ' : ''}${ch.title}
           </button>
@@ -1401,9 +1512,9 @@
 
       if (elapsed >= TWELVE_HOURS_MS) {
         timerEl.textContent = '¡1 sobre gratis disponible ahora!';
-        timerEl.className = 'text-[10px] text-emerald-400 font-semibold truncate';
+        timerEl.className = 'text-[10px] text-[#7a0819] font-bold truncate';
         btn.disabled = false;
-        btn.className = 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold uppercase text-[11px] px-3 py-2 rounded-xl shadow shrink-0 active:scale-95';
+        btn.className = 'bg-[#7a0819] hover:bg-[#990b20] text-white font-display font-bold uppercase text-[11px] px-3 py-2 rounded-xl shadow shrink-0 active:scale-95';
         if (kioskoBadge) kioskoBadge.classList.remove('hidden');
       } else {
         const rem = TWELVE_HOURS_MS - elapsed;
@@ -1411,9 +1522,9 @@
         const mins = Math.floor((rem % 3600000) / 60000);
         const secs = Math.floor((rem % 60000) / 1000);
         timerEl.textContent = `Siguiente en ${String(hrs).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
-        timerEl.className = 'text-[10px] text-slate-400 font-semibold truncate';
+        timerEl.className = 'text-[10px] text-slate-500 font-semibold truncate';
         btn.disabled = true;
-        btn.className = 'bg-slate-800 text-slate-500 font-display font-bold uppercase text-[11px] px-3 py-2 rounded-xl shrink-0 cursor-not-allowed';
+        btn.className = 'bg-slate-200 text-slate-500 font-display font-bold uppercase text-[11px] px-3 py-2 rounded-xl shrink-0 cursor-not-allowed';
         if (kioskoBadge && state.standardPacks === 0 && state.specialChampionPacks === 0) {
           kioskoBadge.classList.add('hidden');
         }
@@ -1544,11 +1655,11 @@
       progressPills.innerHTML = state.trivia.questionIds.map((qId, idx) => {
         const qObj = TRIVIA_BANK.find(item => item.id === qId);
         const userAns = state.trivia.answers[idx];
-        let pillClass = 'bg-slate-800 text-slate-400 border border-white/10';
+        let pillClass = 'bg-[#45030d] text-white/70 border border-white/20';
         if (userAns !== undefined && qObj) {
-          pillClass = userAns === qObj.ans ? 'bg-emerald-500 text-slate-950 font-bold' : 'bg-rose-600 text-white font-bold';
+          pillClass = userAns === qObj.ans ? 'bg-white text-[#5c0612] font-bold' : 'bg-[#8f091d] text-white font-bold border border-white/40';
         } else if (idx === activeTriviaSlotIndex) {
-          pillClass = 'bg-amber-400 text-slate-950 font-bold';
+          pillClass = 'bg-white text-[#5c0612] font-bold ring-2 ring-white/50';
         }
         return `
           <button onclick="selectTriviaSlot(${idx})" class="py-1 rounded-lg font-display text-xs ${pillClass}">
@@ -1672,8 +1783,8 @@
       }
 
       container.innerHTML = dups.map(({ card, extra }) => `
-        <div class="bg-slate-900 border border-white/10 rounded-xl p-1.5 flex flex-col items-center text-center relative">
-          <span class="absolute top-1 right-1 bg-amber-400 text-slate-950 font-display font-bold text-[9px] px-1.5 rounded-full">
+        <div class="bg-[#45030d] border border-white/20 rounded-xl p-1.5 flex flex-col items-center text-center relative">
+          <span class="absolute top-1 right-1 bg-white text-[#5c0612] font-display font-bold text-[9px] px-1.5 rounded-full">
             +${extra}
           </span>
           <div class="w-12 h-14 rounded overflow-hidden my-1">
@@ -1774,8 +1885,8 @@
         if (view) view.classList.toggle('hidden', t !== tab);
         if (btn) {
           btn.className = t === tab
-            ? 'nav-tab-btn relative flex flex-col items-center justify-center py-1 rounded-xl bg-[#c4122d] text-white transition'
-            : 'nav-tab-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-white transition';
+            ? 'nav-tab-btn relative flex flex-col items-center justify-center py-1 rounded-xl bg-white text-[#6e0616] font-bold transition shadow'
+            : 'nav-tab-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-white/75 hover:text-white transition';
         }
       });
 
