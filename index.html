@@ -254,45 +254,8 @@
         <div id="albumPageContainer" class="album-single-page flex-1 min-h-0 w-full relative">
           <div class="album-spine-left"></div>
 
-          <!-- FONDO SVG DE 7 ONDAS ROJIBLANCAS SATINADAS (4 ROJO OSCURO Y 3 BLANCAS ALTERNAS) -->
-          <svg viewBox="0 0 360 640" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-0">
-            <defs>
-              <linearGradient id="redWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#a30b22"/>
-                <stop offset="50%" stop-color="#7a0819"/>
-                <stop offset="100%" stop-color="#520410"/>
-              </linearGradient>
-              <linearGradient id="whiteWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#f8fafc"/>
-                <stop offset="50%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#f1f5f9"/>
-              </linearGradient>
-              <filter id="waveRelief" x="-5%" y="-5%" width="110%" height="110%">
-                <feDropShadow dx="0" dy="-2" stdDeviation="2.5" flood-color="#330209" flood-opacity="0.22"/>
-              </filter>
-            </defs>
-
-            <!-- Onda 1: Roja superior -->
-            <rect x="0" y="0" width="360" height="640" fill="url(#redWaveGrad)"/>
-
-            <!-- Onda 2: Blanca -->
-            <path d="M0,78 C95,54 185,104 360,72 L360,640 L0,640 Z" fill="url(#whiteWaveGrad)" stroke="#ffffff" stroke-width="1.2" filter="url(#waveRelief)"/>
-
-            <!-- Onda 3: Roja -->
-            <path d="M0,170 C120,198 240,142 360,174 L360,640 L0,640 Z" fill="url(#redWaveGrad)" filter="url(#waveRelief)"/>
-
-            <!-- Onda 4: Blanca -->
-            <path d="M0,268 C105,240 235,296 360,264 L360,640 L0,640 Z" fill="url(#whiteWaveGrad)" stroke="#ffffff" stroke-width="1.2" filter="url(#waveRelief)"/>
-
-            <!-- Onda 5: Roja -->
-            <path d="M0,368 C130,398 230,340 360,372 L360,640 L0,640 Z" fill="url(#redWaveGrad)" filter="url(#waveRelief)"/>
-
-            <!-- Onda 6: Blanca -->
-            <path d="M0,466 C95,438 245,494 360,462 L360,640 L0,640 Z" fill="url(#whiteWaveGrad)" stroke="#ffffff" stroke-width="1.2" filter="url(#waveRelief)"/>
-
-            <!-- Onda 7: Roja inferior -->
-            <path d="M0,562 C125,588 235,536 360,564 L360,640 L0,640 Z" fill="url(#redWaveGrad)" filter="url(#waveRelief)"/>
-          </svg>
+          <!-- FONDO DE PÁGINA PAR / IMPAR -->
+          <img id="albumPageBgImage" src="fondo_impares.png" alt="Fondo de página" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover pointer-events-none z-0">
 
           <!-- CABECERA DE LA HOJA -->
           <div class="relative z-10 px-4 pt-2.5 pb-1 flex items-start justify-between">
@@ -1234,12 +1197,19 @@
 
       const page = pages[state.currentPage];
       const totalPages = pages.length;
+      const pageNum = state.currentPage + 1;
+
+      const bgImgEl = document.getElementById('albumPageBgImage');
+      if (bgImgEl) {
+        bgImgEl.style.display = 'block';
+        bgImgEl.src = (pageNum % 2 === 0) ? 'fondo_pares.png' : 'fondo_impares.png';
+      }
 
       document.getElementById('pageChapterTag').textContent = `CAPÍTULO ${page.chapterIndex}`;
       document.getElementById('pageChapterTitle').textContent = page.chapterTitle;
-      document.getElementById('pageNumberClean').textContent = `${state.currentPage + 1}`;
+      document.getElementById('pageNumberClean').textContent = `${pageNum}`;
       document.getElementById('paniniBarTitle').textContent = page.chapterTitle.toUpperCase();
-      document.getElementById('paniniBarPageIndicator').textContent = `${state.currentPage + 1}/${totalPages}`;
+      document.getElementById('paniniBarPageIndicator').textContent = `${pageNum}/${totalPages}`;
 
       const firstId = page.stickerIds[0];
       const lastId = page.stickerIds[page.stickerIds.length - 1];
