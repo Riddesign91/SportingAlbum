@@ -335,9 +335,6 @@
             <h2 class="font-display text-base font-black text-amber-400">CROMOS REPETIDOS</h2>
             <p class="text-[10px] text-amber-100/85">Disponibles: <span id="totalDupesCount" class="font-bold text-white">0</span> cromos repetidos</p>
           </div>
-          <button id="trade5Btn" onclick="trade5Duplicates()" class="px-2.5 py-1.5 rounded-xl bg-amber-400 disabled:opacity-40 text-slate-950 font-black text-[10px] uppercase shadow active:scale-95 transition">
-            Cambiar 5 → 1 Nuevo
-          </button>
         </div>
 
         <div id="dupesListContainer" class="flex-1 overflow-y-auto no-scrollbar grid grid-cols-3 gap-2 content-start pb-2"></div>
@@ -1532,9 +1529,11 @@
           else if (roll < 0.87) targetRarity = "plata";
           else targetRarity = "normal";
         } else {
-          if (roll < 0.04) targetRarity = "holografico";
-          else if (roll < 0.16) targetRarity = "oro";
-          else if (roll < 0.42) targetRarity = "plata";
+          // Sobre normal/estándar: 3% oro, 12% holográfico, 25% plata, 60% normal
+          if (roll < 0.03) targetRarity = "oro";
+          else if (roll < 0.15) targetRarity = "holografico";
+          else if (roll < 0.40) targetRarity = "plata";
+          else targetRarity = "normal";
         }
 
         const pool = STICKERS.filter(s => s.id <= TOTAL_BASE_STICKERS && s.rarity === targetRarity);
@@ -1860,6 +1859,13 @@
     }
 
     /* ---------------- REPES ---------------- */
+    function getDuplicateSellValue(rarity) {
+      if (rarity === "oro") return 100;
+      if (rarity === "holografico") return 75;
+      if (rarity === "plata") return 40;
+      return 20;
+    }
+
     function renderDuplicatesView() {
       const container = document.getElementById("dupesListContainer");
       if (!container) return;
@@ -1867,7 +1873,6 @@
       const total = entries.reduce((acc, [, q]) => acc + q, 0);
 
       document.getElementById("totalDupesCount").textContent = total;
-      document.getElementById("trade5Btn").disabled = total < 5;
 
       if (entries.length === 0) {
         container.innerHTML = `<div class="col-span-3 text-center text-xs text-amber-100/70 py-10">Aún no tienes cromos repetidos.</div>`;
@@ -1878,6 +1883,7 @@
         const id = Number(idStr);
         const st = STICKER_MAP[id];
         if (!st) return "";
+        const sellVal = getDuplicateSellValue(st.rarity);
         return `
           <div class="rounded-xl bg-[#520915]/90 border border-white/15 p-1.5 flex flex-col items-center">
             <div onclick="openCardDetailModal(${id})" class="w-full aspect-[744/1063] rounded-lg overflow-hidden rarity-${st.rarity} relative cursor-pointer">
@@ -1885,7 +1891,7 @@
               <span class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-black/80 text-amber-300 font-black text-[9px]">x${qty}</span>
             </div>
             <button onclick="sellDuplicate(${id})" class="mt-1.5 w-full py-1 rounded-lg bg-white/15 hover:bg-white/25 text-amber-300 font-extrabold text-[9px] uppercase">
-              Vender (+20)
+              Vender (+${sellVal})
             </button>
           </div>
         `;
@@ -1894,44 +1900,15 @@
 
     function sellDuplicate(id) {
       if (!state.duplicates[id] || state.duplicates[id] <= 0) return;
+      const st = STICKER_MAP[id];
+      const sellVal = getDuplicateSellValue(st?.rarity);
       state.duplicates[id]--;
       if (state.duplicates[id] <= 0) delete state.duplicates[id];
-      state.coins += 20;
+      state.coins += sellVal;
       playFx("paste");
       saveCurrentState();
       updateAllUI();
-      showToast("Repe vendido: +20 PuxaCoins");
-    }
-
-    function trade5Duplicates() {
-      const ids = Object.keys(state.duplicates).filter(id => state.duplicates[id] > 0);
-      const total = ids.reduce((acc, id) => acc + state.duplicates[id], 0);
-      if (total < 5) return;
-
-      let removed = 0;
-      for (const id of ids) {
-        while (state.duplicates[id] > 0 && removed < 5) {
-          state.duplicates[id]--;
-          if (state.duplicates[id] <= 0) delete state.duplicates[id];
-          removed++;
-        }
-        if (removed === 5) break;
-      }
-
-      const missing = STICKERS.filter(s => s.id <= TOTAL_BASE_STICKERS && !state.pasted[s.id] && !state.unpasted[s.id]);
-      const pool = missing.length > 0 ? missing : STICKERS.filter(s => s.id <= TOTAL_BASE_STICKERS);
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
-
-      if (!state.pasted[chosen.id] && !state.unpasted[chosen.id]) {
-        state.unpasted[chosen.id] = 1;
-      } else {
-        state.duplicates[chosen.id] = (state.duplicates[chosen.id] || 0) + 1;
-      }
-
-      playFx("gold");
-      saveCurrentState();
-      updateAllUI();
-      showToast(`Intercambio completado: Cromo #${chosen.id} (${chosen.title})`);
+      showToast(`Repe vendido: +${sellVal} PuxaCoins`);
     }
 
     /* ---------------- TRIVIAL DIARIO DE 5 PREGUNTAS DESDE JSON ---------------- */
@@ -2069,10 +2046,10 @@
         : `
           <div class="p-2.5 rounded-xl bg-black/40 border border-white/15 space-y-1.5 text-white">
             <div class="font-bold text-amber-200">Probabilidades por cada cromo (5):</div>
-            <div class="flex justify-between"><span>Cromo Normal</span><span class="font-black">58%</span></div>
-            <div class="flex justify-between"><span>Cromo Plata</span><span class="font-black">26%</span></div>
-            <div class="flex justify-between"><span>Cromo Oro</span><span class="font-black text-amber-300">12%</span></div>
-            <div class="flex justify-between"><span>Cromo Holográfico</span><span class="font-black text-sky-300">4%</span></div>
+            <div class="flex justify-between"><span>Cromo Normal</span><span class="font-black">60%</span></div>
+            <div class="flex justify-between"><span>Cromo Plata</span><span class="font-black">25%</span></div>
+            <div class="flex justify-between"><span>Cromo Holográfico</span><span class="font-black text-sky-300">12%</span></div>
+            <div class="flex justify-between"><span>Cromo Oro</span><span class="font-black text-amber-300">3%</span></div>
           </div>
         `;
       document.getElementById("packOddsModal").classList.remove("hidden");
@@ -2100,15 +2077,151 @@
     function closeChecklistModal() { document.getElementById("checklistModal").classList.add("hidden"); }
 
     const ACHIEVEMENTS = [
-      { id: "first10", title: "Primeros Pasos", desc: "Pega 10 cromos en el álbum", reward: 75, check: () => Object.keys(state.pasted).length >= 10 },
-      { id: "crest9", title: "Escudo Completo", desc: "Completa el mosaico 3×3 del Escudo Actual (Pág. 3)", reward: 120, check: () => [18,19,20,21,22,23,24,25,26].every(id => state.pasted[id]) },
-      { id: "gold5", title: "Buscador de Oro", desc: "Pega 5 cromos de rareza Oro o Holográfico", reward: 150, check: () => Object.keys(state.pasted).filter(id => ["oro","holografico"].includes(STICKER_MAP[id]?.rarity)).length >= 5 },
-      { id: "trivia5", title: "Sabio de El Molinón", desc: "Consigue una racha de 5 aciertos en el Trivial", reward: 100, check: () => state.triviaStreak >= 5 },
-      { id: "half111", title: "Media Colección", desc: "Pega 111 cromos en el álbum", reward: 250, check: () => Object.keys(state.pasted).length >= 111 }
+      // Cadena 1: Progreso total en el álbum
+      {
+        id: "album_25",
+        chain: "album",
+        title: "Primeros pasos",
+        desc: "Pega 25 cromos en el álbum",
+        rewardCoins: 50,
+        rewardLabel: "+50",
+        check: () => Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS).length >= 25
+      },
+      {
+        id: "album_50",
+        chain: "album",
+        requires: "album_25",
+        title: "Sportinguista novato",
+        desc: "Pega 50 cromos en el álbum",
+        rewardCoins: 50,
+        rewardLabel: "+50",
+        check: () => Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS).length >= 50
+      },
+      {
+        id: "album_115",
+        chain: "album",
+        requires: "album_50",
+        title: "Sportinguista medio",
+        desc: "Pega 115 cromos en el álbum",
+        rewardCoins: 100,
+        rewardLabel: "+100",
+        check: () => Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS).length >= 115
+      },
+      {
+        id: "album_200",
+        chain: "album",
+        requires: "album_115",
+        title: "Sportinguista de pro",
+        desc: "Pega 200 cromos en el álbum",
+        rewardPack: "premium",
+        rewardLabel: "Sobre Premium",
+        check: () => Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS).length >= 200
+      },
+
+      // Cadena 2: Escudo Actual
+      {
+        id: "crest9",
+        chain: "crest",
+        title: "Escudo completo",
+        desc: "Completa el mosaico 3×3 del escudo actual",
+        rewardCoins: 100,
+        rewardLabel: "+100",
+        check: () => [18, 19, 20, 21, 22, 23, 24, 25, 26].every(id => state.pasted[id])
+      },
+
+      // Cadena 3: Cromos Dorados
+      {
+        id: "gold_1",
+        chain: "gold",
+        title: "Primer Oro",
+        desc: "Pega tu primer cromo dorado",
+        rewardCoins: 50,
+        rewardLabel: "+50",
+        check: () => Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS && STICKER_MAP[id]?.rarity === "oro").length >= 1
+      },
+      {
+        id: "gold_5",
+        chain: "gold",
+        requires: "gold_1",
+        title: "Cinco de Oros",
+        desc: "Pega cinco cromos dorados",
+        rewardCoins: 100,
+        rewardLabel: "+100",
+        check: () => Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS && STICKER_MAP[id]?.rarity === "oro").length >= 5
+      },
+      {
+        id: "gold_15",
+        chain: "gold",
+        requires: "gold_5",
+        title: "Rey de Oros",
+        desc: "Pega quince cromos dorados",
+        rewardPack: "premium",
+        rewardLabel: "Sobre Premium",
+        check: () => Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS && STICKER_MAP[id]?.rarity === "oro").length >= 15
+      },
+      {
+        id: "gold_all",
+        chain: "gold",
+        requires: "gold_15",
+        title: "As de Oros",
+        desc: "Pega todos los cromos dorados",
+        rewardPack: "premium",
+        rewardLabel: "Sobre Premium",
+        check: () => {
+          const allGoldIds = STICKERS.filter(s => s.id <= TOTAL_BASE_STICKERS && s.rarity === "oro").map(s => s.id);
+          return allGoldIds.length > 0 && allGoldIds.every(id => state.pasted[id]);
+        }
+      },
+
+      // Cadena 4: Jugadores Leyendas (+100 partidos: IDs 82 a 222)
+      {
+        id: "legends_25",
+        chain: "legends",
+        title: "Leyenda de bronce",
+        desc: "Pega 25 cromos de los jugadores leyendas",
+        rewardCoins: 50,
+        rewardLabel: "+50",
+        check: () => Object.keys(state.pasted).filter(id => Number(id) >= 82 && Number(id) <= 222).length >= 25
+      },
+      {
+        id: "legends_50",
+        chain: "legends",
+        requires: "legends_25",
+        title: "Leyenda de plata",
+        desc: "Pega 50 cromos de los jugadores leyendas",
+        rewardCoins: 50,
+        rewardLabel: "+50",
+        check: () => Object.keys(state.pasted).filter(id => Number(id) >= 82 && Number(id) <= 222).length >= 50
+      },
+      {
+        id: "legends_100",
+        chain: "legends",
+        requires: "legends_50",
+        title: "Leyenda de oro",
+        desc: "Pega 100 cromos de los jugadores leyendas",
+        rewardPack: "premium",
+        rewardLabel: "Sobre Premium",
+        check: () => Object.keys(state.pasted).filter(id => Number(id) >= 82 && Number(id) <= 222).length >= 100
+      },
+      {
+        id: "legends_all",
+        chain: "legends",
+        requires: "legends_100",
+        title: "Leyenda de diamante",
+        desc: "Pega todos los jugadores leyendas",
+        rewardPack: "premium",
+        rewardLabel: "Sobre Premium",
+        check: () => Object.keys(state.pasted).filter(id => Number(id) >= 82 && Number(id) <= 222).length >= 141
+      }
     ];
 
+    function getVisibleAchievements() {
+      return ACHIEVEMENTS.filter(a => !a.requires || state.claimedAchievements.includes(a.requires));
+    }
+
     function openAchievementsModal() {
-      document.getElementById("achievementsList").innerHTML = ACHIEVEMENTS.map(a => {
+      const visibleList = getVisibleAchievements();
+      document.getElementById("achievementsList").innerHTML = visibleList.map(a => {
         const done = a.check();
         const claimed = state.claimedAchievements.includes(a.id);
         return `
@@ -2118,10 +2231,10 @@
               <div class="text-[10px] text-amber-100/75">${a.desc}</div>
             </div>
             ${claimed
-              ? `<span class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Reclamado</span>`
+              ? `<span class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold shrink-0">Reclamado</span>`
               : done
-              ? `<button onclick="claimAchievement('${a.id}')" class="px-2.5 py-1 rounded bg-amber-400 text-slate-950 font-black text-[10px] uppercase">+${a.reward}</button>`
-              : `<span class="text-[10px] text-amber-200/70 font-bold">+${a.reward}</span>`
+              ? `<button onclick="claimAchievement('${a.id}')" class="px-2.5 py-1 rounded bg-amber-400 text-slate-950 font-black text-[10px] uppercase shrink-0">${a.rewardLabel}</button>`
+              : `<span class="text-[10px] text-amber-200/70 font-bold shrink-0">${a.rewardLabel}</span>`
             }
           </div>
         `;
@@ -2133,48 +2246,72 @@
     function claimAchievement(id) {
       const ach = ACHIEVEMENTS.find(a => a.id === id);
       if (!ach || !ach.check() || state.claimedAchievements.includes(id)) return;
+      if (ach.requires && !state.claimedAchievements.includes(ach.requires)) return;
+
       state.claimedAchievements.push(id);
-      state.coins += ach.reward;
+      if (ach.rewardCoins) {
+        state.coins += ach.rewardCoins;
+      }
       playFx("gold");
       saveCurrentState();
       updateAllUI();
-      openAchievementsModal();
-      showToast(`Logro reclamado: +${ach.reward} PuxaCoins`);
-    }
 
-    const STREAK_REWARDS = [
-      { day: 1, label: "+50 Monedas", apply: () => { state.coins += 50; } },
-      { day: 2, label: "+75 Monedas", apply: () => { state.coins += 75; } },
-      { day: 3, label: "Sobre Estándar", apply: () => { closeStreakModal(); startPackOpening("standard", "RECOMPENSA DÍA 3"); } },
-      { day: 4, label: "+125 Monedas", apply: () => { state.coins += 125; } },
-      { day: 5, label: "+200 Monedas", apply: () => { state.coins += 200; } },
-      { day: 6, label: "+250 Monedas", apply: () => { state.coins += 250; } },
-      { day: 7, label: "Sobre Premium", apply: () => { closeStreakModal(); startPackOpening("premium", "RECOMPENSA DÍA 7"); } }
-    ];
+      if (ach.rewardPack) {
+        closeAchievementsModal();
+        showToast(`¡Logro "${ach.title}" reclamado!`);
+        startPackOpening(ach.rewardPack, `PREMIO: ${ach.title.toUpperCase()}`);
+      } else {
+        openAchievementsModal();
+        showToast(`Logro reclamado: ${ach.rewardLabel} PuxaCoins`);
+      }
+    }
+    function redeemPromoCode() {
+      const input = document.getElementById("promoCodeInput");
+      const code = input.value.trim().toUpperCase();
+      if (!code) return;
+      const PROMOS = {
+        PUXASPORTING: { coins: 150 },
+        DETIESPERAMOSMAS: { coins: 200 },
+        RSG1905: { coins: 150 },
+        ETERNOQUINI9: { coins: 300 },
+        REALSPORTING1905: { coins: 200 }
+      };
+      if (!PROMOS[code]) { showToast("Código no válido"); return; }
+      if (state.redeemedCodes.includes(code)) { showToast("Este código ya fue canjeado"); return; }
+      state.redeemedCodes.push(code);
+      state.coins += PROMOS[code].coins;
+      input.value = "";
+      playFx("gold");
+      saveCurrentState();
+      updateAllUI();
+      showToast(`¡Código ${code} canjeado! +${PROMOS[code].coins} PuxaCoins`);
+    }
 
     function getTodayKey() {
-      return new Date().toISOString().slice(0, 10);
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
     }
+
+    const STREAK_REWARDS = [50, 75, 100, 125, 200, 250, 500];
 
     function openStreakModal() {
       const today = getTodayKey();
       const claimedToday = state.lastStreakDate === today;
-      const nextDay = (state.streakCount % 7) + 1;
-
-      document.getElementById("streakDaysGrid").innerHTML = STREAK_REWARDS.map(r => {
-        const done = r.day <= (state.streakCount % 7) || (claimedToday && r.day === ((state.streakCount - 1) % 7) + 1);
-        const isCurrent = !claimedToday && r.day === nextDay;
+      const currentDay = (state.streakCount % 7) + (claimedToday ? 0 : 1);
+      document.getElementById("streakDaysGrid").innerHTML = STREAK_REWARDS.map((rew, idx) => {
+        const day = idx + 1;
+        const isCurrent = !claimedToday && day === currentDay;
+        const done = day < currentDay || (claimedToday && day <= currentDay);
         return `
-          <div class="p-2 rounded-xl border text-center ${isCurrent ? "border-white bg-white/25" : done ? "border-white/20 bg-white/10 opacity-65" : "border-white/15 bg-black/40"}">
-            <div class="text-[9px] font-bold text-white/85">Día ${r.day}</div>
-            <div class="text-[10px] font-black text-white mt-0.5">${r.label}</div>
+          <div class="rounded-xl p-2 text-center border ${isCurrent ? "bg-white/25 border-white ring-2 ring-white" : done ? "bg-white/15 border-white/60 text-white" : "bg-black/35 border-white/15 text-amber-100/80"}">
+            <div class="text-[9px] font-black uppercase">Día ${day}</div>
+            <div class="text-xs font-black mt-0.5 text-white">+${rew}</div>
           </div>
         `;
       }).join("");
-
       const btn = document.getElementById("claimStreakBtn");
       btn.disabled = claimedToday;
-      btn.textContent = claimedToday ? "Premio de hoy reclamado" : `Reclamar Día ${nextDay}`;
+      btn.textContent = claimedToday ? "Ya reclamado hoy" : "Reclamar Premio de Hoy";
       document.getElementById("streakModal").classList.remove("hidden");
     }
     function closeStreakModal() { document.getElementById("streakModal").classList.add("hidden"); }
@@ -2182,31 +2319,16 @@
     function claimDailyStreak() {
       const today = getTodayKey();
       if (state.lastStreakDate === today) return;
-      const idx = state.streakCount % 7;
+      const dayIdx = state.streakCount % 7;
+      const reward = STREAK_REWARDS[dayIdx];
       state.streakCount++;
       state.lastStreakDate = today;
-      STREAK_REWARDS[idx].apply();
+      state.coins += reward;
       playFx("gold");
       saveCurrentState();
       updateAllUI();
-      if (!document.getElementById("streakModal").classList.contains("hidden")) openStreakModal();
-      showToast(`¡Recompensa Día ${idx + 1} reclamada!`);
-    }
-
-    function redeemPromoCode() {
-      const input = document.getElementById("promoCodeInput");
-      const code = input.value.trim().toUpperCase();
-      if (!code) return;
-      const PROMOS = { PUXASPORTING: 150, MOLINON1908: 200, MAREO: 125, QUINI9: 300, MAREONA: 150 };
-      if (!PROMOS[code]) { showToast("Código no válido"); return; }
-      if (state.redeemedCodes.includes(code)) { showToast("Este código ya fue canjeado"); return; }
-      state.redeemedCodes.push(code);
-      state.coins += PROMOS[code];
-      input.value = "";
-      playFx("gold");
-      saveCurrentState();
-      updateAllUI();
-      showToast(`¡Código ${code} canjeado! +${PROMOS[code]} PuxaCoins`);
+      openStreakModal();
+      showToast(`Recompensa diaria Día ${dayIdx + 1}: +${reward} PuxaCoins`);
     }
 
     function openBackupModal() {
@@ -2218,7 +2340,7 @@
     function copyBackupCode() {
       const box = document.getElementById("backupCodeBox");
       box.select();
-      navigator.clipboard?.writeText(box.value);
+      document.execCommand("copy");
       showToast("Código de guardado copiado");
     }
 
@@ -2234,23 +2356,21 @@
           showToast("Progreso restaurado correctamente");
         }
       } catch (e) {
-        showToast("Código de respaldo inválido");
+        showToast("Código de copia no válido");
       }
     }
 
-    /* ---------------- NAVEGACIÓN DE PESTAÑAS Y UI ---------------- */
+    /* ---------------- NAVEGACIÓN DE PESTAÑAS Y UI GLOBAL ---------------- */
     function switchMainTab(tabName) {
       ["album", "kiosko", "repes", "trivial"].forEach(t => {
         const view = document.getElementById(`view${t.charAt(0).toUpperCase() + t.slice(1)}`);
         const btn = document.getElementById(`tabBtn-${t}`);
         if (t === tabName) {
           view.classList.remove("hidden");
-          btn.classList.remove("bg-white/10", "text-amber-100/85");
-          btn.classList.add("bg-[#d61534]", "text-white");
+          btn.className = "py-1.5 rounded-xl bg-[#d61534] text-white font-extrabold text-[11px] flex flex-col items-center justify-center gap-0.5 transition";
         } else {
           view.classList.add("hidden");
-          btn.classList.add("bg-white/10", "text-amber-100/85");
-          btn.classList.remove("bg-[#d61534]", "text-white");
+          btn.className = "py-1.5 rounded-xl bg-white/10 text-amber-100/85 font-bold text-[11px] flex flex-col items-center justify-center gap-0.5 transition";
         }
       });
       if (tabName === "repes") renderDuplicatesView();
@@ -2277,7 +2397,7 @@
       const streakReady = state.lastStreakDate !== getTodayKey();
       document.getElementById("streakDot").classList.toggle("hidden", !streakReady);
 
-      const hasUnclaimedAch = ACHIEVEMENTS.some(a => a.check() && !state.claimedAchievements.includes(a.id));
+      const hasUnclaimedAch = getVisibleAchievements().some(a => a.check() && !state.claimedAchievements.includes(a.id));
       document.getElementById("achDot").classList.toggle("hidden", !hasUnclaimedAch);
 
       renderAlbumPage();
