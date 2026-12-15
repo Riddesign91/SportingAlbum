@@ -1455,55 +1455,55 @@
 
       if (page.layout === 'puzzle3x3') {
         // Página 3: 9 cromos juntos sin hueco formando el escudo actual en grande (744x1063)
-        grid.className = "relative z-10 flex-1 min-h-0 px-4 py-2 flex items-center justify-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-3 py-1 flex items-center justify-center";
         grid.innerHTML = `
           <div class="grid grid-cols-3 grid-rows-3 gap-0 rounded-xl overflow-hidden shadow-2xl border-2 border-white bg-white/80">
             ${page.stickerIds.map(id => {
               const card = getCard(id);
-              return card ? renderStickerCardHtml(card, 'w-[70px] h-[100px] aspect-[744/1063]', true) : '';
+              return card ? renderStickerCardHtml(card, 'w-[84px] h-[120px] sm:w-[98px] sm:h-[140px] aspect-[744/1063]', true) : '';
             }).join('')}
           </div>
         `;
       } else if (page.layout === 'coachAnd6') {
         // Página 4: Arriba a la izquierda el entrenador, debajo 2 filas x 3 jugadores actuales (744x1063)
-        grid.className = "relative z-10 flex-1 min-h-0 px-3 py-1 grid grid-cols-3 grid-rows-3 gap-2 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-2.5 py-1 grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center";
         const coachCard = getCard(page.stickerIds[0]);
         const players = page.stickerIds.slice(1).map(getCard);
         grid.innerHTML = `
-          ${coachCard ? renderStickerCardHtml(coachCard, 'w-[66px] h-[94px] aspect-[744/1063]') : '<div></div>'}
-          <div class="col-span-2 w-full h-[94px] rounded-xl bg-[#4f0410]/90 border border-white/25 px-2.5 py-1.5 flex flex-col justify-center text-white shadow">
+          ${coachCard ? renderStickerCardHtml(coachCard, 'w-[80px] h-[114px] sm:w-[92px] sm:h-[131px] aspect-[744/1063]') : '<div></div>'}
+          <div class="col-span-2 w-full h-[114px] sm:h-[131px] rounded-xl bg-[#4f0410]/90 border border-white/25 px-3 py-2 flex flex-col justify-center text-white shadow">
             <span class="text-[8.5px] font-extrabold uppercase tracking-wider text-amber-300">CUERPO TÉCNICO Y PLANTILLA</span>
             <p class="font-display font-bold text-xs uppercase leading-tight mt-0.5">Real Sporting de Gijón</p>
             <p class="text-[8.5px] text-white/85 leading-tight mt-0.5">El Molinón - Enrique Castro 'Quini'</p>
           </div>
-          ${players.map(c => c ? renderStickerCardHtml(c, 'w-[66px] h-[94px] aspect-[744/1063]') : '<div></div>').join('')}
+          ${players.map(c => c ? renderStickerCardHtml(c, 'w-[80px] h-[114px] sm:w-[92px] sm:h-[131px] aspect-[744/1063]') : '<div></div>').join('')}
         `;
       } else if (page.layout === 'grid2x3') {
         // Páginas 5, 6, 7 y 8: 6 cromos (2 filas x 3 columnas) de jugadores actuales (744x1063)
-        grid.className = "relative z-10 flex-1 min-h-0 px-3 py-3 grid grid-cols-3 grid-rows-2 gap-3 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-2.5 py-2 grid grid-cols-3 grid-rows-2 gap-2 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
-          return card ? renderStickerCardHtml(card, 'w-[74px] h-[106px] aspect-[744/1063]') : '<div></div>';
+          return card ? renderStickerCardHtml(card, 'w-[90px] h-[129px] sm:w-[105px] sm:h-[150px] aspect-[744/1063]') : '<div></div>';
         }).join('');
       } else if (page.layout === 'grid4x2') {
         // Página 10 y 11: 8 cromos de partidos en la UEFA (4 filas x 2 columnas horizontales 1063x744)
-        grid.className = "relative z-10 flex-1 min-h-0 px-4 py-1 grid grid-cols-2 grid-rows-4 gap-1.5 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-3 py-1 grid grid-cols-2 grid-rows-4 gap-1.5 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
-          return card ? renderStickerCardHtml(card, 'w-[106px] h-[74px] aspect-[1063/744]') : '<div></div>';
+          return card ? renderStickerCardHtml(card, 'w-[126px] h-[88px] sm:w-[144px] sm:h-[101px] aspect-[1063/744]') : '<div></div>';
         }).join('');
       } else if (page.layout === 'grid3x2') {
         // Hojas especiales: 6 cromos (3 filas x 2 columnas horizontales 1063x744)
-        grid.className = "relative z-10 flex-1 min-h-0 px-4 py-2 grid grid-cols-2 grid-rows-3 gap-2.5 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-3 py-1.5 grid grid-cols-2 grid-rows-3 gap-2 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
-          return card ? renderStickerCardHtml(card, 'w-[116px] h-[81px] aspect-[1063/744]') : '<div></div>';
+          return card ? renderStickerCardHtml(card, 'w-[136px] h-[95px] sm:w-[156px] sm:h-[109px] aspect-[1063/744]') : '<div></div>';
         }).join('');
       } else if (page.layout === 'headerAnd6') {
         // Página 12: encabezado en la primera fila y 6 jugadores de +100 partidos (744x1063)
-        grid.className = "relative z-10 flex-1 min-h-0 px-3 py-1 grid grid-cols-3 grid-rows-3 gap-2 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-2.5 py-1 grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center";
         grid.innerHTML = `
-          <div class="col-span-3 w-full h-[88px] rounded-xl bg-gradient-to-r from-[#5c0612] via-[#8f091d] to-[#5c0612] border border-white/30 px-3 py-2 flex items-center justify-between text-white shadow-md">
+          <div class="col-span-3 w-full h-[96px] sm:h-[108px] rounded-xl bg-gradient-to-r from-[#5c0612] via-[#8f091d] to-[#5c0612] border border-white/30 px-3 py-2 flex items-center justify-between text-white shadow-md">
             <div>
               <span class="text-[8.5px] font-extrabold uppercase tracking-widest text-amber-300">CLUB DE LOS CENTENARIOS</span>
               <h3 class="font-display font-bold text-sm uppercase leading-tight">Más de 100 Partidos Oficiales</h3>
@@ -1515,18 +1515,18 @@
           </div>
           ${page.stickerIds.map(id => {
             const card = getCard(id);
-            return card ? renderStickerCardHtml(card, 'w-[66px] h-[94px] aspect-[744/1063]') : '<div></div>';
+            return card ? renderStickerCardHtml(card, 'w-[80px] h-[114px] sm:w-[92px] sm:h-[131px] aspect-[744/1063]') : '<div></div>';
           }).join('')}
         `;
       } else {
         // grid3x3 por defecto manteniendo proporción exacta 744x1063 (vertical) y 1063x744 (horizontal)
-        grid.className = "relative z-10 flex-1 min-h-0 px-3 py-1 grid grid-cols-3 grid-rows-3 gap-2 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-2.5 py-1 grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
           if (!card) return '<div></div>';
           const dimClasses = card.orientation === 'vertical'
-            ? 'w-[66px] h-[94px] aspect-[744/1063]'
-            : 'w-[94px] h-[66px] aspect-[1063/744]';
+            ? 'w-[80px] h-[114px] sm:w-[92px] sm:h-[131px] aspect-[744/1063]'
+            : 'w-[106px] h-[74px] sm:w-[122px] sm:h-[85px] aspect-[1063/744]';
           return renderStickerCardHtml(card, dimClasses);
         }).join('');
       }
@@ -2149,6 +2149,17 @@
     /* ---------------- DETALLE DE CROMO Y URL PERSONALIZADA ---------------- */
     let activeDetailCardId = null;
 
+    function formatBirthDateDDMMYYYY(rawDate) {
+      if (!rawDate) return '';
+      const str = String(rawDate).trim();
+      const match = str.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+      if (match) {
+        const [, year, month, day] = match;
+        return `${day.padStart(2, '0')}/${month.padStart(2, '0')}/${year}`;
+      }
+      return str;
+    }
+
     function openCardDetailModal(id) {
       const card = STICKER_COLLECTION.find(c => c.id === id);
       if (!card) return;
@@ -2191,7 +2202,7 @@
               <div class="grid grid-cols-2 gap-1.5 text-white/90">
                 <div class="bg-white/5 rounded-lg p-1.5">
                   <div class="text-[9px] text-white/60 uppercase">Nacimiento</div>
-                  <div class="font-semibold">${pData.fecha_nacimiento}</div>
+                  <div class="font-semibold">${formatBirthDateDDMMYYYY(pData.fecha_nacimiento)}</div>
                 </div>
                 <div class="bg-white/5 rounded-lg p-1.5">
                   <div class="text-[9px] text-white/60 uppercase">Lugar</div>
