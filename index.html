@@ -753,7 +753,7 @@
       });
     });
 
-    // PÁGINA 10 (68-75) y PÁGINA 11 (76-81): 14 Partidos del Sporting en la UEFA (Horizontales)
+    // PÁGINA 10 (68-75) y PÁGINA 11 (76-83): 16 Partidos del Sporting en la UEFA (Horizontales)
     const UEFA_CARDS = [
       { name: "Sporting 3-0 Torino (78)", rarity: "oro", desc: "Debut europeo inolvidable en El Molinón en la Copa de la UEFA 1978-79." },
       { name: "Torino 1-0 Sporting (78)", rarity: "plata", desc: "Clasificación histórica en Turín ante el campeón italiano." },
@@ -768,7 +768,9 @@
       { name: "Sporting 1-0 AC Milan (87)", rarity: "oro", desc: "Golazo de Jaime para derrotar al legendario Milan de Arrigo Sacchi." },
       { name: "AC Milan 3-0 Sporting (87)", rarity: "plata", desc: "Partido de vuelta disputado en el estadio de Via del Mare en Lecce." },
       { name: "Partizán vs Sporting (91)", rarity: "holo", desc: "Clasificación épica en la tanda de penaltis en la UEFA 1991-92." },
-      { name: "Steaua vs Sporting (91)", rarity: "plata", desc: "Dieciseisavos de final de la Copa de la UEFA 1991-92 en Bucarest." }
+      { name: "Steaua vs Sporting (91)", rarity: "plata", desc: "Dieciseisavos de final de la Copa de la UEFA 1991-92 en Bucarest." },
+      { name: "Sporting 2-0 Partizán (91)", rarity: "holo", desc: "Gran victoria en El Molinón en la ida de treintaidosavos de la UEFA 91-92." },
+      { name: "Sporting 2-2 Steaua (91)", rarity: "plata", desc: "Intenso empate en Gijón en los dieciseisavos de final de la Copa de la UEFA." }
     ];
     UEFA_CARDS.forEach((c, i) => {
       STICKER_COLLECTION.push({
@@ -782,7 +784,7 @@
       });
     });
 
-    // PÁGINAS 12 A 29 (82-240): 159 Jugadores de +100 Partidos (6 en Pág 12 con encabezado + 17 páginas x 9 = 153) [Verticales]
+    // PÁGINAS 12 A 27 (84-224): 141 Jugadores de +100 Partidos en orden alfabético (6 en Pág 12 con encabezado + 15 páginas x 9 = 135) [Verticales]
     const CENTENARIOS_NAMES = [
       "Joaquín", "Jiménez", "Quini", "Castro", "Ablanedo II", "Mesa",
       "Cundi", "Ciriaco", "Valdés", "Redondo", "Medina", "Ortiz",
@@ -807,21 +809,18 @@
       "Nacho Martín", "Castañer", "Queipo", "Rivero", "Velasco", "Juanele",
       "Lozano", "Luis Morán", "Campuzano", "Isma", "Rubén Suárez", "Avelino",
       "Nani", "Gerardo", "Quirós", "Tronchín", "Pellicer", "Mingo",
-      "Carlos Castro", "Carmelo", "Monchu", "Luis Enrique", "David Villa", "Gregory",
-      "Botía", "Rivera", "Eguren", "André Castro", "Trejo", "Sangoy",
-      "Nikiforov", "Kosolapov", "Popov", "Yekini", "Luhovy", "Iordanov",
-      "Stanic", "Sabou", "Marcelino"
-    ];
+      "Carlos Castro", "Carmelo", "Monchu"
+    ].sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
 
-    for (let i = 0; i < 159; i++) {
+    for (let i = 0; i < 141; i++) {
       const pName = CENTENARIOS_NAMES[i] || `Centenario #${i + 1}`;
       let rarity = "normal";
       if (i < 6) rarity = "oro";
-      else if (i < 24) rarity = "holo";
-      else if (i < 60) rarity = "plata";
+      else if (i < 22) rarity = "holo";
+      else if (i < 55) rarity = "plata";
 
       STICKER_COLLECTION.push({
-        id: 82 + i,
+        id: 84 + i,
         ranking: i + 1,
         name: pName,
         category: "+100 Partidos",
@@ -855,12 +854,22 @@
       data.forEach(player => {
         if (player && typeof player.ranking === 'number') {
           CENTENARIOS_JSON_MAP[player.ranking] = player;
-          const sticker = STICKER_COLLECTION.find(c => c.category === '+100 Partidos' && c.ranking === player.ranking);
-          if (sticker && player.apodo) {
-            sticker.name = player.apodo;
-          }
         }
       });
+
+      const sortedPlayers = [...data]
+        .filter(p => p && (p.apodo || p.nombre_completo))
+        .sort((a, b) => (a.apodo || a.nombre_completo).localeCompare((b.apodo || b.nombre_completo), 'es', { sensitivity: 'base' }));
+
+      const centenarioStickers = STICKER_COLLECTION.filter(c => c.category === '+100 Partidos');
+      centenarioStickers.forEach((sticker, idx) => {
+        const player = sortedPlayers[idx];
+        if (player) {
+          sticker.name = player.apodo || player.nombre_completo;
+          sticker.ranking = player.ranking;
+        }
+      });
+
       renderAlbumPage();
       if (activeDetailCardId) openCardDetailModal(activeDetailCardId);
     }
@@ -882,9 +891,9 @@
       reader.readAsText(file);
     }
 
-    const TOTAL_BASE_STICKERS = 240;
+    const TOTAL_BASE_STICKERS = 224;
 
-    // 10 CROMOS ESPECIALES DESBLOQUEABLES AL COMPLETAR LA COLECCIÓN (241-250)
+    // 10 CROMOS ESPECIALES DESBLOQUEABLES AL COMPLETAR LA COLECCIÓN (225-234)
     const SPECIAL_CHAMPION_CARDS = [
       { name: "Campeón Honor I", desc: "Edición dorada conmemorativa al completar el álbum del Real Sporting." },
       { name: "Campeón Honor II", desc: "Insignia de leyenda rojiblanca exclusiva de coleccionistas." },
@@ -895,11 +904,11 @@
       { name: "Once de Leyenda", desc: "Alineación histórica elegida por el sportinguismo." },
       { name: "Cantera de Mareo", desc: "Tributo dorado a la fábrica de talento rojiblanco." },
       { name: "Gesta Europea", desc: "Noches inolvidables del Sporting por Europa." },
-      { name: "Puxa Sporting", desc: "Cromo final nº 250 de la colección oficial." }
+      { name: "Puxa Sporting", desc: "Cromo final nº 234 de la colección oficial." }
     ];
     SPECIAL_CHAMPION_CARDS.forEach((c, i) => {
       STICKER_COLLECTION.push({
-        id: 241 + i,
+        id: 225 + i,
         name: c.name,
         category: "Edición Campeones",
         type: "special",
@@ -972,15 +981,15 @@
         { chapterIndex: 5, chapterTitle: "Grandes Gestas", layout: "grid3x3", stickerIds: [59, 60, 61, 62, 63, 64, 65, 66, 67] },
         // Página 10 (idx 9): 8 cromos UEFA (4 filas x 2 columnas horizontales)
         { chapterIndex: 6, chapterTitle: "Sporting en la UEFA", layout: "grid4x2", stickerIds: [68, 69, 70, 71, 72, 73, 74, 75] },
-        // Página 11 (idx 10): 6 cromos UEFA restantes (3 filas x 2 columnas horizontales)
-        { chapterIndex: 6, chapterTitle: "Sporting en la UEFA", layout: "grid3x2", stickerIds: [76, 77, 78, 79, 80, 81] },
+        // Página 11 (idx 10): 8 cromos UEFA restantes (4 filas x 2 columnas horizontales)
+        { chapterIndex: 6, chapterTitle: "Sporting en la UEFA", layout: "grid4x2", stickerIds: [76, 77, 78, 79, 80, 81, 82, 83] },
         // Página 12 (idx 11): Encabezado en 1ª fila + 6 jugadores de +100 partidos (2x3 verticales)
-        { chapterIndex: 7, chapterTitle: "+100 Partidos", layout: "headerAnd6", stickerIds: [82, 83, 84, 85, 86, 87] }
+        { chapterIndex: 7, chapterTitle: "+100 Partidos", layout: "headerAnd6", stickerIds: [84, 85, 86, 87, 88, 89] }
       ];
 
-      // Páginas 13 a 29 (idx 12..28): 17 hojas x 9 cromos = 153 jugadores (ids 88..240)
-      let nextId = 88;
-      for (let p = 0; p < 17; p++) {
+      // Páginas 13 a 27 (idx 12..26): 15 hojas x 9 cromos = 135 jugadores (ids 90..224)
+      let nextId = 90;
+      for (let p = 0; p < 15; p++) {
         const ids = [];
         for (let k = 0; k < 9; k++) {
           ids.push(nextId++);
@@ -993,19 +1002,19 @@
         });
       }
 
-      // Hojas especiales desbloqueables al completar los 240 cromos
+      // Hojas especiales desbloqueables al completar los 224 cromos
       if (state.specialUnlocked) {
         pages.push({
           chapterIndex: 8,
           chapterTitle: "Edición Campeones I",
           layout: "grid3x2",
-          stickerIds: [241, 242, 243, 244, 245]
+          stickerIds: [225, 226, 227, 228, 229]
         });
         pages.push({
           chapterIndex: 8,
           chapterTitle: "Edición Campeones II",
           layout: "grid3x2",
-          stickerIds: [246, 247, 248, 249, 250]
+          stickerIds: [230, 231, 232, 233, 234]
         });
       }
 
@@ -1086,11 +1095,13 @@
       const card = STICKER_COLLECTION.find(c => c.id === cardId);
       if (!card) return;
       const cleanName = card.name.trim();
+      const legacyFile = LOCAL_STICKER_IMAGES_84_127[cardId];
       const candidates = [
         `${cardId}_${cleanName}.png`,
         `${cardId}_${cleanName}.jpg`,
         `${cardId} ${cleanName}.png`,
         `${cardId}-${cleanName}.png`,
+        ...(legacyFile ? [legacyFile] : []),
         `${cardId}.png`,
         `${cardId}.jpg`,
         `${cardId}.webp`
@@ -1114,7 +1125,7 @@
       }
 
       if (card.id >= 84 && card.id <= 127) {
-        const initialFile = LOCAL_STICKER_IMAGES_84_127[card.id] || `${card.id}_${card.name}.png`;
+        const initialFile = `${card.id}_${card.name.trim()}.png`;
         return `<img src="${encodeURI(initialFile)}" data-step="0" alt="${card.name}" class="w-full h-full object-cover" onerror="handleStickerImgError(this, ${card.id}, '${size}')">`;
       }
 
@@ -1316,7 +1327,7 @@
       // Renderizar píldoras de capítulos
       const pillsBox = document.getElementById('chapterPills');
       const jumps = [...CHAPTER_JUMPS];
-      if (state.specialUnlocked) jumps.push({ title: "★ Especiales", pageIndex: 29 });
+      if (state.specialUnlocked) jumps.push({ title: "★ Especiales", pageIndex: 27 });
 
       pillsBox.innerHTML = jumps.map((ch) => {
         const isCurrent = page.chapterTitle.toLowerCase().includes(ch.title.replace('★ ', '').toLowerCase());
@@ -1535,7 +1546,7 @@
         if (state.specialChampionPacks > 0) {
           // Entregar los 10 cromos especiales en 2 sobres de 5
           state.specialChampionPacks--;
-          const startId = state.specialChampionPacks === 1 ? 241 : 246;
+          const startId = state.specialChampionPacks === 1 ? 225 : 230;
           currentDrawnCards = STICKER_COLLECTION.filter(c => c.id >= startId && c.id < startId + 5);
         } else if (state.standardPacks > 0) {
           state.standardPacks--;
@@ -2159,7 +2170,7 @@
 
     function updateAllUI() {
       // Progreso del álbum
-      const totalGoal = state.specialUnlocked ? 250 : TOTAL_BASE_STICKERS;
+      const totalGoal = state.specialUnlocked ? 234 : TOTAL_BASE_STICKERS;
       let pastedCount = 0;
       for (let id = 1; id <= totalGoal; id++) {
         if (state.pasted[id]) pastedCount++;
