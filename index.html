@@ -1069,6 +1069,97 @@
       127: "127_Rosas.png"
     };
 
+    const GITHUB_DISCOVERED_STICKERS = {};
+
+    function stripAccentsStr(str) {
+      return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    async function discoverGitHubStickerFiles() {
+      try {
+        const host = window.location.hostname;
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        let owner = '';
+        let repo = '';
+
+        if (host.endsWith('.github.io')) {
+          owner = host.replace('.github.io', '');
+          repo = pathParts[0] || `${owner}.github.io`;
+        } else {
+          return;
+        }
+
+        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !Array.isArray(data.tree)) return;
+
+        data.tree.forEach(item => {
+          if (item.type !== 'blob' || !item.path) return;
+          const fileName = item.path.split('/').pop();
+          const match = fileName.match(/^0*(\d{2,3})[^0-9].*\.(png|jpe?g|webp|gif)$/i) ||
+                        fileName.match(/^0*(\d{2,3})\.(png|jpe?g|webp|gif)$/i);
+          if (match) {
+            const id = parseInt(match[1], 10);
+            if (id >= 84 && id <= 127 && !GITHUB_DISCOVERED_STICKERS[id]) {
+              GITHUB_DISCOVERED_STICKERS[id] = item.path;
+            }
+          }
+        });
+
+        if (Object.keys(GITHUB_DISCOVERED_STICKERS).length > 0) {
+          renderAlbumPage();
+          if (activeDetailCardId) openCardDetailModal(activeDetailCardId);
+        }
+      } catch (e) {}
+    }
+
+    function getStickerCandidateUrls(card) {
+      const id = card.id;
+      const pad3 = String(id).padStart(3, '0');
+      const cleanName = card.name.trim();
+      const noAccentName = stripAccentsStr(cleanName);
+      const underName = cleanName.replace(/\s+/g, '_');
+      const underNoAccent = noAccentName.replace(/\s+/g, '_');
+      const dashName = cleanName.replace(/\s+/g, '-');
+      const dashNoAccent = noAccentName.replace(/\s+/g, '-');
+      const legacyFile = LOCAL_STICKER_IMAGES_84_127[id];
+      const discovered = GITHUB_DISCOVERED_STICKERS[id];
+
+      const prefixes = ['', 'cromos/', 'images/', 'img/', 'assets/'];
+      const baseNames = [
+        `${id}_${cleanName}`,
+        `${id}_${underName}`,
+        `${id}_${noAccentName}`,
+        `${id}_${underNoAccent}`,
+        `${pad3}_${cleanName}`,
+        `${pad3}_${underName}`,
+        `${pad3}_${noAccentName}`,
+        `${pad3}_${underNoAccent}`,
+        `${id} ${cleanName}`,
+        `${id}-${dashName}`,
+        `${id}-${dashNoAccent}`,
+        `${id}`,
+        `${pad3}`
+      ];
+      const exts = ['.png', '.jpg', '.jpeg', '.webp', '.PNG', '.JPG'];
+
+      const list = [];
+      if (discovered) list.push(discovered);
+      if (legacyFile) list.push(legacyFile, `cromos/${legacyFile}`, `images/${legacyFile}`);
+
+      for (const p of prefixes) {
+        for (const b of baseNames) {
+          for (const ext of exts) {
+            list.push(`${p}${b}${ext}`);
+          }
+        }
+      }
+
+      return [...new Set(list)];
+    }
+
     function getFallbackCardVisualHtml(card, size = 'normal') {
       const isLarge = size === 'large';
       const iconSize = isLarge ? 'text-4xl' : 'text-lg';
@@ -1094,21 +1185,11 @@
       const step = parseInt(imgEl.dataset.step || '0', 10);
       const card = STICKER_COLLECTION.find(c => c.id === cardId);
       if (!card) return;
-      const cleanName = card.name.trim();
-      const legacyFile = LOCAL_STICKER_IMAGES_84_127[cardId];
-      const candidates = [
-        `${cardId}_${cleanName}.png`,
-        `${cardId}_${cleanName}.jpg`,
-        `${cardId} ${cleanName}.png`,
-        `${cardId}-${cleanName}.png`,
-        ...(legacyFile ? [legacyFile] : []),
-        `${cardId}.png`,
-        `${cardId}.jpg`,
-        `${cardId}.webp`
-      ];
-      if (step < candidates.length) {
-        imgEl.dataset.step = String(step + 1);
-        imgEl.src = encodeURI(candidates[step]);
+      const candidates = getStickerCandidateUrls(card);
+      const nextIdx = step + 1;
+      if (nextIdx < candidates.length) {
+        imgEl.dataset.step = String(nextIdx);
+        imgEl.src = encodeURI(candidates[nextIdx]);
       } else {
         const parent = imgEl.parentElement;
         if (parent) {
@@ -1125,7 +1206,8 @@
       }
 
       if (card.id >= 84 && card.id <= 127) {
-        const initialFile = `${card.id}_${card.name.trim()}.png`;
+        const candidates = getStickerCandidateUrls(card);
+        const initialFile = candidates[0] || `${card.id}_${card.name.trim()}.png`;
         return `<img src="${encodeURI(initialFile)}" data-step="0" alt="${card.name}" class="w-full h-full object-cover" onerror="handleStickerImgError(this, ${card.id}, '${size}')">`;
       }
 
@@ -2246,6 +2328,7 @@
       initSwipeGestures();
       updateAllUI();
       setInterval(updateFreePackTimer, 1000);
+      discoverGitHubStickerFiles();
       loadTriviaBankFromJson();
       loadCentenariosStatsFromJson();
     });
