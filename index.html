@@ -927,7 +927,6 @@
       specialUnlocked: false,
       owned: {},
       pasted: {},
-      customArt: {},
       currentPage: 0,
       lastFreePackTime: 0,
       trivia: null
@@ -1217,10 +1216,6 @@
 
     function getCardVisualHtml(card, size = 'normal') {
       const isLarge = size === 'large';
-      const customUrl = state.customArt[card.id];
-      if (customUrl) {
-        return `<img src="${customUrl}" alt="${card.name}" class="w-full h-full object-cover" onerror="this.style.display='none'">`;
-      }
 
       if (card.id >= 84 && card.id <= 127) {
         const candidates = getStickerCandidateUrls(card);
@@ -1353,7 +1348,7 @@
       }
 
       if (isPasted) {
-        const isFullArtworkSticker = card.id >= 84 && card.id <= 127 && !state.customArt[card.id];
+        const isFullArtworkSticker = card.id >= 84 && card.id <= 127;
         if (isFullArtworkSticker) {
           return `
             <div onclick="openCardDetailModal(${card.id})"
@@ -1726,7 +1721,7 @@
         }
 
         const isNew = (state.owned[card.id] || 0) === 1;
-        const isFullArtworkSticker = card.id >= 84 && card.id <= 127 && !state.customArt[card.id];
+        const isFullArtworkSticker = card.id >= 84 && card.id <= 127;
         if (isFullArtworkSticker) {
           return `
             <div class="${sizeClass} rounded-xl shadow-xl relative">
@@ -2269,7 +2264,7 @@
       if (!modal || !container) return;
 
       const isVert = card.orientation === 'vertical';
-      const isFullArtworkSticker = card.id >= 84 && card.id <= 127 && !state.customArt[card.id];
+      const isFullArtworkSticker = card.id >= 84 && card.id <= 127;
       const dimClass = isVert
         ? 'w-[245px] h-[350px] aspect-[744/1063]'
         : 'w-[280px] h-[196px] aspect-[1063/744]';
