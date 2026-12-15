@@ -144,6 +144,44 @@
       100% { transform: translateX(60%) translateY(20%); }
     }
 
+    /* Efectos especiales al salir Oro o Holográfico en sobres */
+    @keyframes cardEntrancePop {
+      0% { transform: scale(0.78) translateY(18px); opacity: 0; }
+      65% { transform: scale(1.04) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .pack-card-enter {
+      animation: cardEntrancePop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes goldBurstGlow {
+      0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.95), 0 0 36px rgba(245, 158, 11, 0.9); }
+      50% { box-shadow: 0 0 0 18px rgba(251, 191, 36, 0), 0 0 54px rgba(253, 224, 71, 0.95); }
+      100% { box-shadow: 0 0 28px rgba(251, 191, 36, 0.75); }
+    }
+    .special-oro-effect {
+      animation: goldBurstGlow 1.3s ease-out infinite alternate;
+      border: 2.5px solid #fde047 !important;
+    }
+
+    @keyframes holoPrismGlow {
+      0% { box-shadow: 0 0 24px rgba(56, 189, 248, 0.8), 0 0 42px rgba(232, 121, 249, 0.65); filter: hue-rotate(0deg); }
+      50% { box-shadow: 0 0 32px rgba(244, 114, 182, 0.9), 0 0 50px rgba(167, 139, 250, 0.85); filter: hue-rotate(22deg); }
+      100% { box-shadow: 0 0 24px rgba(56, 189, 248, 0.8), 0 0 42px rgba(232, 121, 249, 0.65); filter: hue-rotate(0deg); }
+    }
+    .special-holo-effect {
+      animation: holoPrismGlow 1.6s ease-in-out infinite;
+      border: 2.5px solid #f0abfc !important;
+    }
+
+    @keyframes sparkleFloat {
+      0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.75; }
+      50% { transform: translateY(-7px) scale(1.25); opacity: 1; }
+    }
+    .sparkle-particle {
+      animation: sparkleFloat 1.2s ease-in-out infinite;
+    }
+
     /* Sobres 3D en Kiosko */
     .pack-foil-standard {
       background: linear-gradient(155deg, #a30b22 0%, #6e0616 55%, #42020c 100%);
@@ -504,32 +542,39 @@
       </button>
 
       <button onclick="switchMainTab('repes')" id="nav-repes" class="nav-tab-btn relative flex flex-col items-center justify-center py-1 rounded-xl text-white/75 hover:text-white transition">
-        <span id="repesNavBadge" class="hidden absolute top-0.5 right-3 bg-white text-[#5c0612] font-bold text-[8px] px-1 rounded-full">0</span>
+        <span id="repesNavBadge" class="hidden absolute top-0.5 right-2.5 min-w-[14px] h-[14px] px-1 rounded-full bg-amber-400 text-slate-950 font-display font-bold text-[8px] flex items-center justify-center">0</span>
         <i class="fa-solid fa-repeat text-xs mb-0.5"></i>
         <span class="font-display font-bold text-[10px] uppercase tracking-wide">Repes</span>
       </button>
     </nav>
 
-    <!-- ==================== MODAL APERTURA DE SOBRE (5 CROMOS) ==================== -->
-    <div id="packRevealModal" class="hidden absolute inset-0 z-50 bg-[#3b040c]/95 backdrop-blur-md flex flex-col justify-between p-3">
+    <!-- ==================== MODAL APERTURA DE SOBRE (5 CROMOS DE UNO EN UNO) ==================== -->
+    <div id="packRevealModal" class="hidden absolute inset-0 z-50 bg-[#3b040c]/95 backdrop-blur-md flex flex-col justify-between p-3.5">
       <div class="flex items-center justify-between">
         <div>
-          <span id="revealPackSubtitle" class="text-[9px] font-extrabold uppercase tracking-widest text-white/80">SOBRE DE 5 CROMOS</span>
-          <h3 id="revealPackTitle" class="font-display font-bold text-base uppercase text-white">¡Toca cada cromo para descubrirlo!</h3>
+          <span id="revealPackSubtitle" class="text-[9.5px] font-extrabold uppercase tracking-widest text-amber-300">CROMO 1 DE 5</span>
+          <h3 id="revealPackTitle" class="font-display font-bold text-base uppercase text-white">Toca para ampliar · Desliza para pasar</h3>
         </div>
-        <button onclick="revealAllDrawnCards()" class="bg-white/15 hover:bg-white/25 text-white text-[10px] font-display font-bold uppercase px-2.5 py-1 rounded-lg border border-white/20">
-          Revelar Todos
-        </button>
+        <span id="revealPackCounterBadge" class="bg-white/15 border border-white/25 text-white font-display font-bold text-xs px-2.5 py-1 rounded-full">
+          1 / 5
+        </span>
       </div>
 
-      <!-- 5 Cromos en disposición vertical (3 arriba + 2 abajo) -->
-      <div id="drawnCardsGrid" class="flex-1 min-h-0 flex flex-col justify-center gap-2.5 py-2">
+      <!-- Indicadores de los 5 cromos -->
+      <div id="packStepDots" class="flex items-center justify-center gap-1.5 pt-1"></div>
+
+      <!-- Contenedor central de 1 solo cromo deslizable -->
+      <div id="drawnCardsGrid" class="flex-1 min-h-0 flex flex-col items-center justify-center py-2 relative overflow-hidden">
         <!-- Generado por JS -->
       </div>
 
-      <button id="collectDrawnBtn" onclick="closePackRevealModal()" class="w-full bg-white text-[#6e0616] font-display font-bold uppercase text-sm py-2.5 rounded-xl shadow-lg active:scale-95">
-        Guardar en el Álbum
-      </button>
+      <!-- Pie de navegación / Guardar -->
+      <div id="packRevealFooter" class="w-full flex flex-col gap-1.5">
+        <button id="collectDrawnBtn" onclick="nextDrawnCardOrClose()" class="w-full bg-white text-[#6e0616] font-display font-bold uppercase text-sm py-2.5 rounded-xl shadow-lg active:scale-95 flex items-center justify-center gap-2">
+          <span>Siguiente Cromo</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
     </div>
 
     <!-- ==================== MODAL DETALLE DE CROMO ==================== -->
@@ -612,6 +657,17 @@
     function sfxFlip() { playTone(380, 'triangle', 0.09, 0.07); }
     function sfxStick() { playTone(560, 'sine', 0.11, 0.09); setTimeout(() => playTone(760, 'sine', 0.14, 0.09), 65); }
     function sfxPackOpen() { playTone(260, 'sawtooth', 0.18, 0.08); setTimeout(() => playTone(520, 'triangle', 0.22, 0.09), 110); }
+    function sfxSpecialGold() {
+      playTone(523.25, 'triangle', 0.14, 0.11);
+      setTimeout(() => playTone(659.25, 'triangle', 0.14, 0.11), 80);
+      setTimeout(() => playTone(783.99, 'triangle', 0.16, 0.12), 160);
+      setTimeout(() => playTone(1046.5, 'sine', 0.28, 0.13), 240);
+    }
+    function sfxSpecialHolo() {
+      playTone(440, 'sine', 0.12, 0.1);
+      setTimeout(() => playTone(659.25, 'sine', 0.14, 0.1), 75);
+      setTimeout(() => playTone(880, 'triangle', 0.24, 0.11), 150);
+    }
 
     function toggleSound() {
       soundEnabled = !soundEnabled;
@@ -1455,53 +1511,53 @@
 
       if (page.layout === 'puzzle3x3') {
         // Página 3: 9 cromos juntos sin hueco formando el escudo actual en grande (744x1063)
-        grid.className = "relative z-10 flex-1 min-h-0 px-2 py-1 flex items-center justify-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-1.5 py-1 flex items-center justify-center";
         grid.innerHTML = `
           <div class="grid grid-cols-3 grid-rows-3 gap-0 rounded-xl overflow-hidden shadow-2xl border-2 border-white bg-white/80">
             ${page.stickerIds.map(id => {
               const card = getCard(id);
-              return card ? renderStickerCardHtml(card, 'w-[92px] h-[132px] sm:w-[108px] sm:h-[154px] aspect-[744/1063]', true) : '';
+              return card ? renderStickerCardHtml(card, 'w-[97px] h-[139px] sm:w-[113px] sm:h-[162px] aspect-[744/1063]', true) : '';
             }).join('')}
           </div>
         `;
       } else if (page.layout === 'coachAnd6') {
         // Página 4: Arriba a la izquierda el entrenador, debajo 2 filas x 3 jugadores actuales (744x1063)
-        grid.className = "relative z-10 flex-1 min-h-0 px-2 py-1 grid grid-cols-3 grid-rows-3 gap-1 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-1.5 py-1 grid grid-cols-3 grid-rows-3 gap-1 place-items-center";
         const coachCard = getCard(page.stickerIds[0]);
         const players = page.stickerIds.slice(1).map(getCard);
         grid.innerHTML = `
-          ${coachCard ? renderStickerCardHtml(coachCard, 'w-[88px] h-[126px] sm:w-[101px] sm:h-[144px] aspect-[744/1063]') : '<div></div>'}
-          <div class="col-span-2 w-full h-[126px] sm:h-[144px] rounded-xl bg-[#4f0410]/90 border border-white/25 px-3 py-2 flex flex-col justify-center text-white shadow">
+          ${coachCard ? renderStickerCardHtml(coachCard, 'w-[92px] h-[132px] sm:w-[106px] sm:h-[151px] aspect-[744/1063]') : '<div></div>'}
+          <div class="col-span-2 w-full h-[132px] sm:h-[151px] rounded-xl bg-[#4f0410]/90 border border-white/25 px-3 py-2 flex flex-col justify-center text-white shadow">
             <span class="text-[8.5px] font-extrabold uppercase tracking-wider text-amber-300">CUERPO TÉCNICO Y PLANTILLA</span>
             <p class="font-display font-bold text-xs uppercase leading-tight mt-0.5">Real Sporting de Gijón</p>
             <p class="text-[8.5px] text-white/85 leading-tight mt-0.5">El Molinón - Enrique Castro 'Quini'</p>
           </div>
-          ${players.map(c => c ? renderStickerCardHtml(c, 'w-[88px] h-[126px] sm:w-[101px] sm:h-[144px] aspect-[744/1063]') : '<div></div>').join('')}
+          ${players.map(c => c ? renderStickerCardHtml(c, 'w-[92px] h-[132px] sm:w-[106px] sm:h-[151px] aspect-[744/1063]') : '<div></div>').join('')}
         `;
       } else if (page.layout === 'grid2x3') {
         // Páginas 5, 6, 7 y 8: 6 cromos (2 filas x 3 columnas) de jugadores actuales (744x1063)
-        grid.className = "relative z-10 flex-1 min-h-0 px-2 py-1.5 grid grid-cols-3 grid-rows-2 gap-1.5 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-1.5 py-1 grid grid-cols-3 grid-rows-2 gap-1 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
-          return card ? renderStickerCardHtml(card, 'w-[99px] h-[142px] sm:w-[116px] sm:h-[165px] aspect-[744/1063]') : '<div></div>';
+          return card ? renderStickerCardHtml(card, 'w-[104px] h-[149px] sm:w-[122px] sm:h-[173px] aspect-[744/1063]') : '<div></div>';
         }).join('');
       } else if (page.layout === 'grid4x2') {
         // Página 10 y 11: 8 cromos de partidos en la UEFA (4 filas x 2 columnas horizontales 1063x744)
-        grid.className = "relative z-10 flex-1 min-h-0 px-2.5 py-1 grid grid-cols-2 grid-rows-4 gap-1.5 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-2 py-1 grid grid-cols-2 grid-rows-4 gap-1 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
-          return card ? renderStickerCardHtml(card, 'w-[139px] h-[97px] sm:w-[158px] sm:h-[111px] aspect-[1063/744]') : '<div></div>';
+          return card ? renderStickerCardHtml(card, 'w-[146px] h-[102px] sm:w-[166px] sm:h-[117px] aspect-[1063/744]') : '<div></div>';
         }).join('');
       } else if (page.layout === 'grid3x2') {
         // Hojas especiales: 6 cromos (3 filas x 2 columnas horizontales 1063x744)
-        grid.className = "relative z-10 flex-1 min-h-0 px-2.5 py-1.5 grid grid-cols-2 grid-rows-3 gap-2 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-2 py-1.5 grid grid-cols-2 grid-rows-3 gap-1.5 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
-          return card ? renderStickerCardHtml(card, 'w-[150px] h-[105px] sm:w-[172px] sm:h-[120px] aspect-[1063/744]') : '<div></div>';
+          return card ? renderStickerCardHtml(card, 'w-[158px] h-[110px] sm:w-[181px] sm:h-[126px] aspect-[1063/744]') : '<div></div>';
         }).join('');
       } else if (page.layout === 'headerAnd6') {
         // Página 12: encabezado en la primera fila y 6 jugadores de +100 partidos (744x1063)
-        grid.className = "relative z-10 flex-1 min-h-0 px-2 py-1 grid grid-cols-3 grid-rows-3 gap-1 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-1.5 py-1 grid grid-cols-3 grid-rows-3 gap-1 place-items-center";
         grid.innerHTML = `
           <div class="col-span-3 w-full h-[104px] sm:h-[118px] rounded-xl bg-gradient-to-r from-[#5c0612] via-[#8f091d] to-[#5c0612] border border-white/30 px-3 py-2 flex items-center justify-between text-white shadow-md">
             <div>
@@ -1515,77 +1571,37 @@
           </div>
           ${page.stickerIds.map(id => {
             const card = getCard(id);
-            return card ? renderStickerCardHtml(card, 'w-[88px] h-[126px] sm:w-[101px] sm:h-[144px] aspect-[744/1063]') : '<div></div>';
+            return card ? renderStickerCardHtml(card, 'w-[92px] h-[132px] sm:w-[106px] sm:h-[151px] aspect-[744/1063]') : '<div></div>';
           }).join('')}
         `;
       } else {
         // grid3x3 por defecto manteniendo proporción exacta 744x1063 (vertical) y 1063x744 (horizontal)
-        grid.className = "relative z-10 flex-1 min-h-0 px-2 py-1 grid grid-cols-3 grid-rows-3 gap-1 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-1.5 py-1 grid grid-cols-3 grid-rows-3 gap-1 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
           if (!card) return '<div></div>';
           const dimClasses = card.orientation === 'vertical'
-            ? 'w-[88px] h-[126px] sm:w-[101px] sm:h-[144px] aspect-[744/1063]'
-            : 'w-[117px] h-[82px] sm:w-[134px] sm:h-[94px] aspect-[1063/744]';
+            ? 'w-[92px] h-[132px] sm:w-[106px] sm:h-[151px] aspect-[744/1063]'
+            : 'w-[123px] h-[86px] sm:w-[141px] sm:h-[99px] aspect-[1063/744]';
           return renderStickerCardHtml(card, dimClasses);
         }).join('');
       }
 
-      document.getElementById('pageCollectedCount').textContent = `${pastedOnThisPage} / ${page.stickerIds.length} pegados`;
-    }
-
-    function jumpToPage(pageIdx) {
-      const pages = buildAlbumPages();
-      if (pageIdx >= 0 && pageIdx < pages.length) {
-        state.currentPage = pageIdx;
-        sfxFlip();
-        renderAlbumPage();
+      const countLabelEl = document.getElementById('pageCollectedCount');
+      if (countLabelEl) {
+        countLabelEl.textContent = `${pastedOnThisPage} / ${page.stickerIds.length} pegados`;
       }
     }
 
-    function prevAlbumPage() {
-      const pages = buildAlbumPages();
-      state.currentPage = (state.currentPage - 1 + pages.length) % pages.length;
-      sfxFlip();
-      renderAlbumPage();
-    }
-
-    function nextAlbumPage() {
-      const pages = buildAlbumPages();
-      state.currentPage = (state.currentPage + 1) % pages.length;
-      sfxFlip();
-      renderAlbumPage();
-    }
-
-    /* ---------------- GESTOS TÁCTILES DE DESLIZAMIENTO ---------------- */
-    function initSwipeGestures() {
-      const pageEl = document.getElementById('albumPageContainer');
-      if (!pageEl) return;
-      let startX = 0;
-
-      pageEl.addEventListener('touchstart', (e) => {
-        startX = e.touches[0].clientX;
-      }, { passive: true });
-
-      pageEl.addEventListener('touchend', (e) => {
-        const endX = e.changedTouches[0].clientX;
-        const diff = endX - startX;
-        if (Math.abs(diff) > 42) {
-          if (diff < 0) nextAlbumPage();
-          else prevAlbumPage();
-        }
-      }, { passive: true });
-    }
-
-    /* ---------------- PEGADO Y COMPROBACIÓN DE COLECCIÓN COMPLETA ---------------- */
     function pasteSingleSticker(id) {
       if ((state.owned[id] || 0) <= 0 || state.pasted[id]) return;
       state.pasted[id] = true;
       sfxStick();
-      saveCurrentState();
       checkCollectionCompletion();
+      saveCurrentState();
       updateAllUI();
-      showToast(`¡Cromo #${id} pegado en el álbum!`);
+      const card = STICKER_COLLECTION.find(c => c.id === id);
+      if (card) showToast(`¡Pegado #${card.id} ${card.name}!`);
     }
 
     function pasteAllAvailableStickers() {
@@ -1598,8 +1614,8 @@
       });
       if (count > 0) {
         sfxStick();
-        saveCurrentState();
         checkCollectionCompletion();
+        saveCurrentState();
         updateAllUI();
         showToast(`¡${count} cromos pegados en el álbum!`);
       }
@@ -1607,21 +1623,65 @@
 
     function checkCollectionCompletion() {
       if (state.specialUnlocked) return;
-      let basePasted = 0;
       for (let id = 1; id <= TOTAL_BASE_STICKERS; id++) {
-        if (state.pasted[id]) basePasted++;
+        if (!state.pasted[id]) return;
       }
-      if (basePasted >= TOTAL_BASE_STICKERS) {
-        state.specialUnlocked = true;
-        state.specialChampionPacks = 2;
+      state.specialUnlocked = true;
+      state.specialChampionPacks = 2;
+      showToast('¡Álbum completado! Has desbloqueado 2 sobres especiales.');
+    }
+
+    function prevAlbumPage() {
+      const pages = buildAlbumPages();
+      state.currentPage = (state.currentPage - 1 + pages.length) % pages.length;
+      sfxFlip();
+      saveCurrentState();
+      renderAlbumPage();
+    }
+
+    function nextAlbumPage() {
+      const pages = buildAlbumPages();
+      state.currentPage = (state.currentPage + 1) % pages.length;
+      sfxFlip();
+      saveCurrentState();
+      renderAlbumPage();
+    }
+
+    function jumpToPage(pageIdx) {
+      const pages = buildAlbumPages();
+      if (pageIdx >= 0 && pageIdx < pages.length) {
+        state.currentPage = pageIdx;
+        sfxFlip();
         saveCurrentState();
-        showToast('¡COLECCIÓN COMPLETA! Desbloqueadas 2 Hojas Especiales y 2 Sobres de Campeón.');
+        renderAlbumPage();
       }
     }
 
-    /* ---------------- SOBRES (5 CROMOS) Y PROBABILIDADES ---------------- */
+    function initSwipeGestures() {
+      const pageEl = document.getElementById('albumPageContainer');
+      if (!pageEl) return;
+      let startX = 0;
+      let startY = 0;
+      pageEl.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      pageEl.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) nextAlbumPage();
+          else prevAlbumPage();
+        }
+      }, { passive: true });
+    }
+
+    /* ---------------- SOBRES (5 CROMOS DE UNO EN UNO) Y PROBABILIDADES ---------------- */
     let currentDrawnCards = [];
-    let revealedFlags = [];
+    let currentDrawnIndex = 0;
+    let drawnNewFlags = [];
 
     function rollCardByOdds(packType) {
       const r = Math.random() * 100;
@@ -1665,10 +1725,12 @@
         currentDrawnCards = Array.from({ length: 5 }, () => rollCardByOdds('premium'));
       }
 
-      currentDrawnCards.forEach(c => {
+      drawnNewFlags = currentDrawnCards.map(c => {
+        const wasZero = (state.owned[c.id] || 0) === 0;
         state.owned[c.id] = (state.owned[c.id] || 0) + 1;
+        return wasZero;
       });
-      revealedFlags = [false, false, false, false, false];
+      currentDrawnIndex = 0;
       sfxPackOpen();
       saveCurrentState();
       updateAllUI();
@@ -1698,85 +1760,200 @@
       openPack('premium');
     }
 
+    function triggerRarityCelebration(card) {
+      if (!card) return;
+      if (card.rarity === 'oro') {
+        sfxSpecialGold();
+      } else if (card.rarity === 'holo') {
+        sfxSpecialHolo();
+      } else {
+        sfxFlip();
+      }
+    }
+
     function renderPackRevealModal() {
       const modal = document.getElementById('packRevealModal');
       const grid = document.getElementById('drawnCardsGrid');
+      const subtitle = document.getElementById('revealPackSubtitle');
+      const counterBadge = document.getElementById('revealPackCounterBadge');
+      const dotsBox = document.getElementById('packStepDots');
+      const actionBtn = document.getElementById('collectDrawnBtn');
       modal.classList.remove('hidden');
 
-      const renderSlot = (card, idx) => {
-        const isRevealed = revealedFlags[idx];
-        const isVertical = card.orientation === 'vertical';
-        const sizeClass = isVertical
-          ? 'w-[82px] h-[117px] aspect-[744/1063]'
-          : 'w-[106px] h-[74px] aspect-[1063/744]';
+      const total = currentDrawnCards.length;
+      const card = currentDrawnCards[currentDrawnIndex];
+      if (!card) return;
 
-        if (!isRevealed) {
-          return `
-            <button onclick="revealSingleDrawnCard(${idx})"
-              class="${sizeClass} rounded-xl pack-foil-standard border-2 border-amber-300/80 shadow-lg flex flex-col items-center justify-center text-white active:scale-95 transition">
-              <i class="fa-solid fa-star text-amber-300 text-lg mb-1"></i>
-              <span class="font-display font-bold text-[10px] uppercase">Tocar</span>
-            </button>
-          `;
+      const isNew = drawnNewFlags[currentDrawnIndex];
+      const isLast = currentDrawnIndex >= total - 1;
+
+      if (subtitle) subtitle.textContent = `CROMO ${currentDrawnIndex + 1} DE ${total}`;
+      if (counterBadge) counterBadge.textContent = `${currentDrawnIndex + 1} / ${total}`;
+
+      if (dotsBox) {
+        dotsBox.innerHTML = currentDrawnCards.map((c, idx) => {
+          const isCurrent = idx === currentDrawnIndex;
+          const isDone = idx < currentDrawnIndex;
+          let dotColor = 'bg-white/25 w-2';
+          if (isCurrent) {
+            dotColor = c.rarity === 'oro' ? 'bg-amber-400 w-6' :
+                       c.rarity === 'holo' ? 'bg-fuchsia-400 w-6' : 'bg-white w-6';
+          } else if (isDone) {
+            dotColor = 'bg-white/70 w-2';
+          }
+          return `<span class="h-2 rounded-full transition-all duration-200 ${dotColor}"></span>`;
+        }).join('');
+      }
+
+      if (actionBtn) {
+        if (isLast) {
+          actionBtn.innerHTML = `<i class="fa-solid fa-check text-xs"></i><span>Guardar Todos en el Álbum</span>`;
+        } else {
+          actionBtn.innerHTML = `<span>Siguiente Cromo (${currentDrawnIndex + 2}/${total})</span><i class="fa-solid fa-arrow-right text-xs"></i>`;
         }
+      }
 
-        const isNew = (state.owned[card.id] || 0) === 1;
-        const isFullArtworkSticker = card.id >= 84 && card.id <= 127;
-        if (isFullArtworkSticker) {
-          return `
-            <div class="${sizeClass} rounded-xl shadow-xl relative">
-              ${isNew
-                ? '<span class="absolute -top-2 -right-1 z-20 bg-emerald-500 text-slate-950 font-display font-bold text-[8px] px-1.5 py-0.5 rounded-full shadow">NUEVO</span>'
-                : '<span class="absolute -top-2 -right-1 z-20 bg-slate-800 text-amber-300 font-display font-bold text-[8px] px-1.5 py-0.5 rounded-full shadow">REPE</span>'
-              }
-              <div class="w-full h-full rounded-xl overflow-hidden">
-                ${getCardVisualHtml(card, 'normal')}
-              </div>
+      const isVertical = card.orientation === 'vertical';
+      const isFullArtworkSticker = card.id >= 84 && card.id <= 127;
+      const isGold = card.rarity === 'oro';
+      const isHolo = card.rarity === 'holo';
+
+      const sizeClass = isVertical
+        ? 'w-[196px] h-[280px] aspect-[744/1063]'
+        : 'w-[260px] h-[182px] aspect-[1063/744]';
+
+      const specialGlowClass = isGold ? 'special-oro-effect' : (isHolo ? 'special-holo-effect' : '');
+
+      const specialBannerHtml = isGold
+        ? `<div class="mb-2.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-300 text-slate-950 font-display font-bold text-xs uppercase tracking-wider shadow-lg flex items-center gap-1.5 animate-bounce">
+             <i class="fa-solid fa-crown"></i> ¡CROMO DE ORO! <i class="fa-solid fa-crown"></i>
+           </div>`
+        : isHolo
+        ? `<div class="mb-2.5 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-400 via-sky-300 to-purple-400 text-slate-950 font-display font-bold text-xs uppercase tracking-wider shadow-lg flex items-center gap-1.5 animate-pulse">
+             <i class="fa-solid fa-wand-magic-sparkles"></i> ¡CROMO HOLOGRÁFICO! <i class="fa-solid fa-wand-magic-sparkles"></i>
+           </div>`
+        : `<div class="mb-2.5 px-3 py-0.5 rounded-full bg-white/10 text-white/85 font-display font-bold text-[10px] uppercase tracking-wider">
+             ${card.category} · ${card.rarity.toUpperCase()}
+           </div>`;
+
+      const sparklesHtml = (isGold || isHolo)
+        ? `
+          <span class="sparkle-particle pointer-events-none absolute -top-3 -left-3 text-lg ${isGold ? 'text-amber-300' : 'text-fuchsia-300'}"><i class="fa-solid fa-sparkles"></i></span>
+          <span class="sparkle-particle pointer-events-none absolute -top-2 -right-4 text-base ${isGold ? 'text-yellow-200' : 'text-sky-300'}" style="animation-delay:0.3s"><i class="fa-solid fa-star"></i></span>
+          <span class="sparkle-particle pointer-events-none absolute -bottom-3 -left-3 text-base ${isGold ? 'text-amber-400' : 'text-purple-300'}" style="animation-delay:0.6s"><i class="fa-solid fa-star"></i></span>
+          <span class="sparkle-particle pointer-events-none absolute -bottom-2 -right-3 text-lg ${isGold ? 'text-yellow-300' : 'text-pink-300'}" style="animation-delay:0.2s"><i class="fa-solid fa-sparkles"></i></span>
+        `
+        : '';
+
+      let cardInnerHtml = '';
+      if (isFullArtworkSticker) {
+        cardInnerHtml = `
+          <div class="w-full h-full rounded-2xl overflow-hidden ${isGold || isHolo ? 'holo-shimmer' : ''}">
+            ${getCardVisualHtml(card, 'large')}
+          </div>
+        `;
+      } else {
+        const rarityClass = isGold ? 'rarity-oro holo-shimmer' :
+                            isHolo ? 'rarity-holo holo-shimmer' :
+                            card.rarity === 'plata' ? 'rarity-plata' : 'bg-white border-2 border-slate-300';
+        cardInnerHtml = `
+          <div class="w-full h-full ${rarityClass} rounded-2xl p-2 flex flex-col justify-between overflow-hidden">
+            <div class="flex-1 min-h-0 w-full rounded-xl overflow-hidden relative">
+              ${getCardVisualHtml(card, 'large')}
+              <span class="absolute top-1.5 left-1.5 bg-black/75 text-white font-display font-bold text-xs px-2 py-0.5 rounded-md">
+                #${String(card.id).padStart(3, '0')}
+              </span>
             </div>
-          `;
-        }
-
-        const rarityClass = card.rarity === 'oro' ? 'rarity-oro holo-shimmer' :
-                            card.rarity === 'holo' ? 'rarity-holo holo-shimmer' :
-                            card.rarity === 'plata' ? 'rarity-plata' : 'bg-white border border-slate-300';
-
-        return `
-          <div class="${sizeClass} ${rarityClass} rounded-xl p-1 shadow-xl flex flex-col justify-between relative">
-            ${isNew
-              ? '<span class="absolute -top-2 -right-1 z-20 bg-emerald-500 text-slate-950 font-display font-bold text-[8px] px-1.5 py-0.5 rounded-full shadow">NUEVO</span>'
-              : '<span class="absolute -top-2 -right-1 z-20 bg-slate-800 text-amber-300 font-display font-bold text-[8px] px-1.5 py-0.5 rounded-full shadow">REPE</span>'
-            }
-            <div class="flex-1 min-h-0 w-full rounded overflow-hidden relative">
-              ${getCardVisualHtml(card, 'normal')}
-              <span class="absolute top-0.5 left-0.5 bg-black/70 text-white font-display font-bold text-[8px] px-1 rounded">#${card.id}</span>
-            </div>
-            <div class="pt-0.5 text-center truncate">
-              <span class="font-display font-bold text-[8.5px] uppercase text-slate-950 block truncate">${card.name}</span>
+            <div class="pt-1.5 text-center truncate">
+              <span class="font-display font-bold text-sm uppercase text-slate-950 block truncate">${card.name}</span>
             </div>
           </div>
         `;
-      };
+      }
 
       grid.innerHTML = `
-        <div class="flex items-center justify-center gap-2">
-          ${[0, 1, 2].map(i => renderSlot(currentDrawnCards[i], i)).join('')}
+        ${specialBannerHtml}
+        <div id="activePackCardWrapper" class="pack-card-enter relative flex items-center justify-center touch-pan-y">
+          ${sparklesHtml}
+          <div onclick="openFullStickerZoom(${card.id})" title="Toca para ampliar"
+            class="${sizeClass} ${specialGlowClass} rounded-2xl shadow-2xl relative cursor-zoom-in transition-transform duration-150">
+            ${isNew
+              ? '<span class="absolute -top-2.5 -right-2 z-20 bg-emerald-500 text-slate-950 font-display font-bold text-[10px] px-2 py-0.5 rounded-full shadow-lg border border-white">NUEVO</span>'
+              : '<span class="absolute -top-2.5 -right-2 z-20 bg-slate-900 text-amber-300 font-display font-bold text-[10px] px-2 py-0.5 rounded-full shadow-lg border border-amber-300/40">REPE</span>'
+            }
+            ${cardInnerHtml}
+            <span class="absolute bottom-2 right-2 z-20 bg-black/70 text-white text-[9.5px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 pointer-events-none">
+              <i class="fa-solid fa-magnifying-glass-plus text-[9px]"></i> Ampliar
+            </span>
+          </div>
         </div>
-        <div class="flex items-center justify-center gap-3">
-          ${[3, 4].map(i => renderSlot(currentDrawnCards[i], i)).join('')}
+        <div class="mt-3 text-center">
+          <p class="font-display font-bold text-sm uppercase text-white tracking-wide">#${String(card.id).padStart(3, '0')} · ${card.name}</p>
+          <p class="text-[10.5px] text-white/75 mt-0.5 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-hand-pointer"></i> Toca el cromo para ampliar · Desliza a un lado para seguir
+          </p>
         </div>
       `;
+
+      triggerRarityCelebration(card);
+      bindActivePackCardSwipe();
     }
 
-    function revealSingleDrawnCard(idx) {
-      revealedFlags[idx] = true;
-      sfxFlip();
-      renderPackRevealModal();
+    function bindActivePackCardSwipe() {
+      const wrapper = document.getElementById('activePackCardWrapper');
+      if (!wrapper) return;
+      let startX = 0;
+      let currentX = 0;
+      let dragging = false;
+
+      const onStart = (x) => {
+        startX = x;
+        currentX = x;
+        dragging = true;
+        wrapper.style.transition = 'none';
+      };
+
+      const onMove = (x) => {
+        if (!dragging) return;
+        currentX = x;
+        const dx = currentX - startX;
+        wrapper.style.transform = `translateX(${dx}px) rotate(${dx * 0.04}deg)`;
+      };
+
+      const onEnd = () => {
+        if (!dragging) return;
+        dragging = false;
+        const dx = currentX - startX;
+        if (Math.abs(dx) > 55) {
+          const dir = dx > 0 ? 1 : -1;
+          wrapper.style.transition = 'transform 0.2s ease-out, opacity 0.2s ease-out';
+          wrapper.style.transform = `translateX(${dir * 280}px) rotate(${dir * 14}deg)`;
+          wrapper.style.opacity = '0';
+          setTimeout(() => {
+            nextDrawnCardOrClose();
+          }, 180);
+        } else {
+          wrapper.style.transition = 'transform 0.22s ease';
+          wrapper.style.transform = 'translateX(0px) rotate(0deg)';
+        }
+      };
+
+      wrapper.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
+      wrapper.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
+      wrapper.addEventListener('touchend', onEnd, { passive: true });
+
+      wrapper.addEventListener('mousedown', (e) => onStart(e.clientX));
+      window.addEventListener('mousemove', (e) => { if (dragging) onMove(e.clientX); });
+      window.addEventListener('mouseup', () => { if (dragging) onEnd(); }, { once: true });
     }
 
-    function revealAllDrawnCards() {
-      revealedFlags = [true, true, true, true, true];
-      sfxFlip();
-      renderPackRevealModal();
+    function nextDrawnCardOrClose() {
+      if (currentDrawnIndex < currentDrawnCards.length - 1) {
+        currentDrawnIndex++;
+        renderPackRevealModal();
+      } else {
+        closePackRevealModal();
+      }
     }
 
     function closePackRevealModal() {
