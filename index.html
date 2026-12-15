@@ -867,6 +867,13 @@
         if (player) {
           sticker.name = player.apodo || player.nombre_completo;
           sticker.ranking = player.ranking;
+          if (player.nivel_cromo) {
+            const lvl = String(player.nivel_cromo).toLowerCase();
+            if (lvl.includes('oro')) sticker.rarity = 'oro';
+            else if (lvl.includes('holo')) sticker.rarity = 'holo';
+            else if (lvl.includes('plata')) sticker.rarity = 'plata';
+            else sticker.rarity = 'normal';
+          }
         }
       });
 
@@ -1089,28 +1096,32 @@
           return;
         }
 
-        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`;
-        const res = await fetch(apiUrl);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data || !Array.isArray(data.tree)) return;
+        const branches = ['HEAD', 'main', 'master'];
+        for (const branch of branches) {
+          const apiUrl = `https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`;
+          const res = await fetch(apiUrl);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (!data || !Array.isArray(data.tree)) continue;
 
-        data.tree.forEach(item => {
-          if (item.type !== 'blob' || !item.path) return;
-          const fileName = item.path.split('/').pop();
-          const match = fileName.match(/^0*(\d{2,3})[^0-9].*\.(png|jpe?g|webp|gif)$/i) ||
-                        fileName.match(/^0*(\d{2,3})\.(png|jpe?g|webp|gif)$/i);
-          if (match) {
-            const id = parseInt(match[1], 10);
-            if (id >= 84 && id <= 127 && !GITHUB_DISCOVERED_STICKERS[id]) {
-              GITHUB_DISCOVERED_STICKERS[id] = item.path;
+          data.tree.forEach(item => {
+            if (item.type !== 'blob' || !item.path) return;
+            const fileName = item.path.split('/').pop();
+            const match = fileName.match(/^0*(\d{2,3})[^0-9].*\.(png|jpe?g|webp|gif)$/i) ||
+                          fileName.match(/^0*(\d{2,3})\.(png|jpe?g|webp|gif)$/i);
+            if (match) {
+              const id = parseInt(match[1], 10);
+              if (id >= 84 && id <= 127 && !GITHUB_DISCOVERED_STICKERS[id]) {
+                GITHUB_DISCOVERED_STICKERS[id] = item.path;
+              }
             }
-          }
-        });
+          });
 
-        if (Object.keys(GITHUB_DISCOVERED_STICKERS).length > 0) {
-          renderAlbumPage();
-          if (activeDetailCardId) openCardDetailModal(activeDetailCardId);
+          if (Object.keys(GITHUB_DISCOVERED_STICKERS).length > 0) {
+            renderAlbumPage();
+            if (activeDetailCardId) openCardDetailModal(activeDetailCardId);
+            return;
+          }
         }
       } catch (e) {}
     }
@@ -1119,43 +1130,48 @@
       const id = card.id;
       const pad3 = String(id).padStart(3, '0');
       const cleanName = card.name.trim();
+      const lowerName = cleanName.toLowerCase();
       const noAccentName = stripAccentsStr(cleanName);
+      const lowerNoAccent = noAccentName.toLowerCase();
       const underName = cleanName.replace(/\s+/g, '_');
+      const underLower = lowerName.replace(/\s+/g, '_');
       const underNoAccent = noAccentName.replace(/\s+/g, '_');
-      const dashName = cleanName.replace(/\s+/g, '-');
-      const dashNoAccent = noAccentName.replace(/\s+/g, '-');
-      const legacyFile = LOCAL_STICKER_IMAGES_84_127[id];
+      const underLowerNoAccent = lowerNoAccent.replace(/\s+/g, '_');
       const discovered = GITHUB_DISCOVERED_STICKERS[id];
 
-      const prefixes = ['', 'cromos/', 'images/', 'img/', 'assets/'];
-      const baseNames = [
-        `${id}_${cleanName}`,
-        `${id}_${underName}`,
-        `${id}_${noAccentName}`,
-        `${id}_${underNoAccent}`,
-        `${pad3}_${cleanName}`,
-        `${pad3}_${underName}`,
-        `${pad3}_${noAccentName}`,
-        `${pad3}_${underNoAccent}`,
-        `${id} ${cleanName}`,
-        `${id}-${dashName}`,
-        `${id}-${dashNoAccent}`,
-        `${id}`,
-        `${pad3}`
-      ];
-      const exts = ['.png', '.jpg', '.jpeg', '.webp', '.PNG', '.JPG'];
+      const rarities = [card.rarity, 'plata', 'normal', 'oro', 'holo', 'bronce'];
+      const nameVariants = [...new Set([
+        underLowerNoAccent,
+        underNoAccent,
+        underLower,
+        underName,
+        lowerNoAccent,
+        noAccentName
+      ])];
 
       const list = [];
       if (discovered) list.push(discovered);
-      if (legacyFile) list.push(legacyFile, `cromos/${legacyFile}`, `images/${legacyFile}`);
 
-      for (const p of prefixes) {
-        for (const b of baseNames) {
-          for (const ext of exts) {
-            list.push(`${p}${b}${ext}`);
-          }
+      // Patrón principal en la raíz: 84_cromo_sporting_abel_plata.png
+      for (const nv of nameVariants) {
+        for (const r of rarities) {
+          list.push(`${id}_cromo_sporting_${nv}_${r}.png`);
+          list.push(`${pad3}_cromo_sporting_${nv}_${r}.png`);
         }
+        list.push(`${id}_cromo_sporting_${nv}.png`);
       }
+
+      // Variantes secundarias por si algún archivo omite el prefijo
+      const fallbacks = [
+        `${id}_${underLowerNoAccent}.png`,
+        `${id}_${underNoAccent}.png`,
+        `${id}_${underName}.png`,
+        `${id}_${cleanName}.png`,
+        `${id}.png`,
+        `${id}.jpg`,
+        `${id}.webp`
+      ];
+      list.push(...fallbacks);
 
       return [...new Set(list)];
     }
