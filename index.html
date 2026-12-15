@@ -8,7 +8,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
   <style>
     :root {
       --rsg-red: #c8102e;
@@ -45,6 +45,9 @@
     }
     .font-display {
       font-family: 'Cinzel', serif;
+    }
+    .font-elegant-sans {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     }
     /* Hoja del álbum con estilo editorial satinado y lomo */
     .album-leaf {
@@ -272,53 +275,53 @@
         </div>
 
         <!-- Sobre Gratis Cada 12h -->
-        <div class="rounded-2xl bg-[#520915]/90 border border-white/20 p-3 flex items-center justify-between gap-3 shadow">
+        <!-- Sobre Gratis Cada 12h (Sin recuadro, acumula hasta 2 sobres) -->
+        <div class="px-1 py-2 flex items-center justify-between gap-3">
           <div>
-            <div class="flex items-center gap-1 text-[10px] font-extrabold uppercase text-amber-300">
-              <i data-lucide="gift" class="w-3.5 h-3.5"></i>
-              <span>Regalo cada 12 horas</span>
+            <div class="text-xl font-black text-white leading-tight drop-shadow">Sobre Gratuito</div>
+            <div class="mt-0.5 flex items-center gap-2 text-xs font-bold text-amber-300">
+              <span id="freePackTimerText">12h 00m 00s</span>
+              <span id="freePackStockText" class="px-1.5 py-0.5 rounded bg-black/40 text-white text-[10px] font-extrabold">0/2 disponibles</span>
             </div>
-            <div class="text-sm font-black text-white mt-0.5">Sobre Gratuito</div>
-            <p class="text-[10px] text-amber-100/75">5 cromos oficiales sin coste.</p>
           </div>
-          <button id="freePackBtn" onclick="claimFreePack()" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-white hover:bg-amber-100 text-[#7f0a1d] font-black text-[11px] uppercase active:scale-95 transition shadow">
+          <button id="freePackBtn" onclick="claimFreePack()" class="shrink-0 px-4 py-2.5 rounded-xl bg-white hover:bg-amber-100 disabled:opacity-45 text-[#7f0a1d] font-black text-xs uppercase active:scale-95 transition shadow-lg">
             Reclamar Gratis
           </button>
         </div>
 
-        <!-- Sobres de Compra con imágenes grandes y botón de información (i) -->
-        <div class="grid grid-cols-2 gap-2.5">
+        <!-- Sobres de Compra sin recuadros alrededor, con imágenes grandes y botón (i) -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
           <!-- Sobre Estándar -->
-          <div class="relative rounded-2xl bg-gradient-to-b from-[#c8102e] to-[#7f0a1d] border-2 border-white/35 p-3 flex flex-col items-center text-center shadow-xl">
-            <button onclick="openPackOddsModal('standard')" class="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/55 hover:bg-black/75 border border-white/60 text-white font-serif font-black text-xs flex items-center justify-center shadow z-10" title="Probabilidades Sobre Estándar">i</button>
-            <div class="w-28 h-36 flex items-center justify-center mb-1.5">
-              <img src="sobre_estandar.png" alt="Sobre Estándar" class="w-full h-full object-contain drop-shadow-xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="hidden w-20 h-28 rounded-xl bg-white text-[#c8102e] font-black flex-col items-center justify-center border-2 border-amber-300 shadow-md">
+          <div class="relative p-2 flex flex-col items-center text-center">
+            <button onclick="openPackOddsModal('standard')" class="absolute top-1 right-2 w-6 h-6 rounded-full bg-black/60 hover:bg-black/80 border border-white/70 text-white font-serif font-black text-xs flex items-center justify-center shadow z-10" title="Probabilidades Sobre Estándar">i</button>
+            <div class="w-32 h-40 flex items-center justify-center mb-1.5">
+              <img src="sobre_estandar.png" alt="Sobre Estándar" class="w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="hidden w-24 h-32 rounded-xl bg-white text-[#c8102e] font-black flex-col items-center justify-center border-2 border-amber-300 shadow-md">
                 <span class="text-[9px] tracking-wider">RSG</span>
                 <span class="text-2xl leading-none my-0.5">5</span>
                 <span class="text-[8px]">CROMOS</span>
               </div>
             </div>
-            <div class="text-xs font-black uppercase text-white">Sobre Estándar</div>
-            <button onclick="buyPack('standard')" class="mt-2 w-full py-2 rounded-xl bg-white hover:bg-slate-100 text-[#990014] font-black text-xs shadow flex items-center justify-center gap-1 active:scale-95 transition">
+            <div class="text-xs font-black uppercase text-white drop-shadow">Sobre Estándar</div>
+            <button onclick="buyPack('standard')" class="mt-2 w-full py-2 rounded-xl bg-white hover:bg-slate-100 text-[#990014] font-black text-xs shadow-lg flex items-center justify-center gap-1 active:scale-95 transition">
               <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-500"></i>
               <span>100</span>
             </button>
           </div>
 
           <!-- Sobre Premium -->
-          <div class="relative rounded-2xl bg-gradient-to-b from-amber-500 via-amber-600 to-red-900 border-2 border-amber-200 p-3 flex flex-col items-center text-center shadow-xl">
-            <button onclick="openPackOddsModal('premium')" class="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/55 hover:bg-black/75 border border-amber-200 text-amber-200 font-serif font-black text-xs flex items-center justify-center shadow z-10" title="Probabilidades Sobre Premium">i</button>
-            <div class="w-28 h-36 flex items-center justify-center mb-1.5">
-              <img src="sobre_premium.png" alt="Sobre Premium" class="w-full h-full object-contain drop-shadow-xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="hidden w-20 h-28 rounded-xl bg-gradient-to-br from-amber-100 to-amber-400 text-red-950 font-black flex-col items-center justify-center border-2 border-white shadow-md">
+          <div class="relative p-2 flex flex-col items-center text-center">
+            <button onclick="openPackOddsModal('premium')" class="absolute top-1 right-2 w-6 h-6 rounded-full bg-black/60 hover:bg-black/80 border border-amber-200 text-amber-200 font-serif font-black text-xs flex items-center justify-center shadow z-10" title="Probabilidades Sobre Premium">i</button>
+            <div class="w-32 h-40 flex items-center justify-center mb-1.5">
+              <img src="sobre_premium.png" alt="Sobre Premium" class="w-full h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="hidden w-24 h-32 rounded-xl bg-gradient-to-br from-amber-100 to-amber-400 text-red-950 font-black flex-col items-center justify-center border-2 border-white shadow-md">
                 <span class="text-[9px] tracking-wider">ELITE</span>
                 <span class="text-2xl leading-none my-0.5">5</span>
                 <span class="text-[8px]">ORO/HOLO</span>
               </div>
             </div>
-            <div class="text-xs font-black uppercase text-amber-100">Sobre Premium</div>
-            <button onclick="buyPack('premium')" class="mt-2 w-full py-2 rounded-xl bg-amber-200 hover:bg-amber-100 text-red-950 font-black text-xs shadow flex items-center justify-center gap-1 active:scale-95 transition">
+            <div class="text-xs font-black uppercase text-amber-200 drop-shadow">Sobre Premium</div>
+            <button onclick="buyPack('premium')" class="mt-2 w-full py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-red-950 font-black text-xs shadow-lg flex items-center justify-center gap-1 active:scale-95 transition">
               <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-700"></i>
               <span>500</span>
             </button>
@@ -1328,19 +1331,19 @@
         if (!state.pasted[id] && (state.unpasted[id] || 0) > 0) readyInPage++;
       });
 
-      // Mismo tamaño visual para todos los cromos del álbum (verticales y horizontales)
-      const uniformSlotCls = "w-[96px] h-[126px] sm:w-[106px] sm:h-[138px]";
+      const portraitSlotCls = "w-[96px] h-[126px] sm:w-[106px] sm:h-[138px]";
+      const landscapeSlotCls = "w-[144px] h-[100px] sm:w-[162px] sm:h-[113px]";
 
       if (pageObj.layout === "grid4x2") {
         grid.innerHTML = `
           <div class="grid grid-cols-2 grid-rows-4 gap-2 place-items-center w-full h-full">
-            ${ids.map(id => buildSlotHtml(id, uniformSlotCls)).join("")}
+            ${ids.map(id => buildSlotHtml(id, landscapeSlotCls)).join("")}
           </div>
         `;
       } else if (pageObj.layout === "grid3x2") {
         grid.innerHTML = `
           <div class="grid grid-cols-2 grid-rows-3 gap-2 place-items-center w-full h-full">
-            ${ids.map(id => buildSlotHtml(id, uniformSlotCls)).join("")}
+            ${ids.map(id => buildSlotHtml(id, landscapeSlotCls)).join("")}
           </div>
         `;
       } else if (pageObj.layout === "puzzle3x3") {
@@ -1354,33 +1357,33 @@
         const playerIds = ids.slice(1);
         grid.innerHTML = `
           <div class="grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center w-full h-full">
-            ${buildSlotHtml(coachId, uniformSlotCls)}
-            <div class="col-span-2 w-full h-[126px] sm:h-[138px] flex items-center justify-center">
-              <span class="font-sans text-5xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)]">25/26</span>
+            ${buildSlotHtml(coachId, portraitSlotCls)}
+            <div class="col-span-2 w-full h-[126px] sm:h-[138px] flex items-center justify-center px-1">
+              <span class="w-full text-center font-elegant-sans text-[3.35rem] sm:text-[4.1rem] leading-none font-extrabold tracking-tight bg-gradient-to-b from-white via-slate-100 to-amber-200 bg-clip-text text-transparent drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">26/27</span>
             </div>
-            ${playerIds.map(id => buildSlotHtml(id, uniformSlotCls)).join("")}
+            ${playerIds.map(id => buildSlotHtml(id, portraitSlotCls)).join("")}
           </div>
         `;
       } else if (pageObj.layout === "grid2x3") {
         grid.innerHTML = `
           <div class="grid grid-cols-3 grid-rows-2 gap-2 place-items-center w-full h-full">
-            ${ids.map(id => buildSlotHtml(id, uniformSlotCls)).join("")}
+            ${ids.map(id => buildSlotHtml(id, portraitSlotCls)).join("")}
           </div>
         `;
       } else if (pageObj.layout === "centenaryHeader6") {
         grid.innerHTML = `
           <div class="grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center w-full h-full">
-            <div class="col-span-3 w-full h-[120px] sm:h-[132px] flex flex-col items-center justify-center text-center px-2">
-              <h3 class="font-sans text-3xl sm:text-4xl font-black tracking-wider text-white drop-shadow-[0_3px_10px_rgba(0,0,0,0.75)]">LEYENDAS</h3>
-              <p class="font-sans text-xs sm:text-sm font-semibold text-white/95 mt-1 drop-shadow">Jugadores con más de cien partidos en el Sporting</p>
+            <div class="col-span-3 w-full h-[120px] sm:h-[132px] flex flex-col items-center justify-center text-center px-1">
+              <h3 class="w-full font-display text-4xl sm:text-5xl font-black tracking-[0.14em] text-white drop-shadow-[0_3px_4px_rgba(0,0,0,0.3)]">LEYENDAS</h3>
+              <p class="w-full font-display text-[11px] sm:text-xs font-bold tracking-wide text-white mt-1 drop-shadow-[0_2px_3px_rgba(0,0,0,0.3)]">Jugadores con más de cien partidos en el Sporting</p>
             </div>
-            ${ids.map(id => buildSlotHtml(id, uniformSlotCls)).join("")}
+            ${ids.map(id => buildSlotHtml(id, portraitSlotCls)).join("")}
           </div>
         `;
       } else {
         grid.innerHTML = `
           <div class="grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center w-full h-full">
-            ${ids.map(id => buildSlotHtml(id, uniformSlotCls)).join("")}
+            ${ids.map(id => buildSlotHtml(id, portraitSlotCls)).join("")}
           </div>
         `;
       }
@@ -1535,11 +1538,17 @@
         const roll = Math.random();
         let targetRarity = "normal";
         if (type === "premium" && i === 0) {
-          targetRarity = roll < 0.35 ? "holografico" : "oro";
+          // 1er cromo: 30% holo, 20% oro, 40% plata, 10% normal
+          if (roll < 0.30) targetRarity = "holografico";
+          else if (roll < 0.50) targetRarity = "oro";
+          else if (roll < 0.90) targetRarity = "plata";
+          else targetRarity = "normal";
         } else if (type === "premium") {
-          if (roll < 0.14) targetRarity = "holografico";
-          else if (roll < 0.45) targetRarity = "oro";
-          else targetRarity = "plata";
+          // Cromos siguientes: 25% holo, 12% oro, 50% plata, 13% normal
+          if (roll < 0.25) targetRarity = "holografico";
+          else if (roll < 0.37) targetRarity = "oro";
+          else if (roll < 0.87) targetRarity = "plata";
+          else targetRarity = "normal";
         } else {
           if (roll < 0.04) targetRarity = "holografico";
           else if (roll < 0.16) targetRarity = "oro";
@@ -1569,15 +1578,55 @@
       startPackOpening(type, type === "premium" ? "SOBRE PREMIUM" : "SOBRE ESTÁNDAR");
     }
 
+    const FREE_PACK_INTERVAL_MS = 12 * 60 * 60 * 1000;
+    const MAX_FREE_PACKS = 2;
+
+    function getAvailableFreePacksCount() {
+      if (!state.lastFreePackTime) {
+        state.lastFreePackTime = Date.now() - FREE_PACK_INTERVAL_MS;
+        saveCurrentState();
+      }
+      const elapsed = Math.max(0, Date.now() - state.lastFreePackTime);
+      return Math.min(MAX_FREE_PACKS, Math.floor(elapsed / FREE_PACK_INTERVAL_MS));
+    }
+
+    function updateFreePackTimerUI() {
+      const timerEl = document.getElementById("freePackTimerText");
+      const stockEl = document.getElementById("freePackStockText");
+      const btnEl = document.getElementById("freePackBtn");
+      if (!timerEl || !stockEl || !btnEl) return;
+
+      const available = getAvailableFreePacksCount();
+      stockEl.textContent = `${available}/2 disponibles`;
+      btnEl.disabled = available <= 0;
+
+      if (available >= MAX_FREE_PACKS) {
+        timerEl.textContent = "12h (Máx. 2/2)";
+      } else {
+        const elapsed = Math.max(0, Date.now() - state.lastFreePackTime);
+        const rem = FREE_PACK_INTERVAL_MS - (elapsed % FREE_PACK_INTERVAL_MS);
+        const hrs = Math.floor(rem / 3600000);
+        const mins = Math.floor((rem % 3600000) / 60000);
+        const secs = Math.floor((rem % 60000) / 1000);
+        timerEl.textContent = `12h • Próx: ${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+    }
+
     function claimFreePack() {
-      const now = Date.now();
-      const cooldown = 12 * 60 * 60 * 1000;
-      if (now - state.lastFreePackTime < cooldown) {
-        showToast("Aún debes esperar para el siguiente sobre gratis");
+      const available = getAvailableFreePacksCount();
+      if (available <= 0) {
+        showToast("Aún no tienes sobres gratuitos acumulados");
         return;
       }
-      state.lastFreePackTime = now;
-      startPackOpening("standard", "SOBRE GRATIS 12H");
+      if (available >= MAX_FREE_PACKS) {
+        // Al reclamar teniendo 2 acumulados, queda 1 disponible y reinicia la cuenta de 12h para el siguiente
+        state.lastFreePackTime = Date.now() - FREE_PACK_INTERVAL_MS;
+      } else {
+        state.lastFreePackTime += FREE_PACK_INTERVAL_MS;
+      }
+      saveCurrentState();
+      updateFreePackTimerUI();
+      startPackOpening("standard", "SOBRE GRATUITO");
     }
 
     function startPackOpening(type, label) {
@@ -1968,15 +2017,18 @@
       document.getElementById("packOddsBody").innerHTML = isPremium
         ? `
           <div class="p-2.5 rounded-xl bg-black/40 border border-amber-400/30 space-y-1.5 text-white">
-            <div class="font-bold text-amber-300">1er cromo garantizado Oro o Holográfico:</div>
-            <div class="flex justify-between"><span>Cromo Oro</span><span class="font-black text-amber-300">65%</span></div>
-            <div class="flex justify-between"><span>Cromo Holográfico</span><span class="font-black text-sky-300">35%</span></div>
+            <div class="font-bold text-amber-300">1er cromo del sobre:</div>
+            <div class="flex justify-between"><span>Cromo Holográfico</span><span class="font-black text-sky-300">30%</span></div>
+            <div class="flex justify-between"><span>Cromo Oro</span><span class="font-black text-amber-300">20%</span></div>
+            <div class="flex justify-between"><span>Cromo Plata</span><span class="font-black">40%</span></div>
+            <div class="flex justify-between"><span>Cromo Normal</span><span class="font-black text-white/75">10%</span></div>
           </div>
           <div class="p-2.5 rounded-xl bg-black/40 border border-white/15 space-y-1.5 text-white">
-            <div class="font-bold text-amber-200">Resto de cromos del sobre (4):</div>
-            <div class="flex justify-between"><span>Cromo Plata</span><span class="font-black">55%</span></div>
-            <div class="flex justify-between"><span>Cromo Oro</span><span class="font-black text-amber-300">31%</span></div>
-            <div class="flex justify-between"><span>Cromo Holográfico</span><span class="font-black text-sky-300">14%</span></div>
+            <div class="font-bold text-amber-200">Cromos siguientes (4):</div>
+            <div class="flex justify-between"><span>Cromo Holográfico</span><span class="font-black text-sky-300">25%</span></div>
+            <div class="flex justify-between"><span>Cromo Oro</span><span class="font-black text-amber-300">12%</span></div>
+            <div class="flex justify-between"><span>Cromo Plata</span><span class="font-black">50%</span></div>
+            <div class="flex justify-between"><span>Cromo Normal</span><span class="font-black text-white/75">13%</span></div>
           </div>
         `
         : `
@@ -2195,6 +2247,7 @@
 
       renderAlbumPage();
       renderDuplicatesView();
+      updateFreePackTimerUI();
       lucide.createIcons();
     }
 
@@ -2216,6 +2269,7 @@
       initRevealSwipe();
       renderTriviaQuestion();
       updateAllUI();
+      setInterval(updateFreePackTimerUI, 1000);
       loadExternalDataAndGitHub();
       if (state.lastStreakDate !== getTodayKey()) {
         setTimeout(() => openStreakModal(), 350);
