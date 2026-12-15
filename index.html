@@ -28,8 +28,10 @@
       padding: 0;
       width: 100%;
       height: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
       overflow: hidden;
-      background-color: #2b0208;
+      background-color: #45030d;
       font-family: 'Inter', sans-serif;
     }
 
@@ -40,10 +42,12 @@
     /* Contenedor a pantalla completa */
     .portrait-9-16-shell {
       position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
       background: linear-gradient(180deg, #690715 0%, #45030d 100%);
       display: flex;
       flex-direction: column;
@@ -546,17 +550,7 @@
         <p id="detailCardDesc" class="text-xs text-white/90 text-center leading-relaxed mb-3">Descripción</p>
 
         <!-- Contenedor de estadísticas oficiales para jugadores de +100 partidos -->
-        <div id="detailPlayerStatsContainer" class="hidden w-full mb-3"></div>
-
-        <div class="w-full border-t border-white/15 pt-2.5">
-          <label class="block text-[9px] uppercase font-bold text-white/75 mb-1">URL de diseño personalizado (opcional)</label>
-          <div class="flex gap-1.5">
-            <input id="customArtUrlInput" type="text" placeholder="https://..." class="flex-1 bg-[#330209] border border-white/25 rounded-lg px-2 py-1 text-[11px] text-white focus:outline-none focus:border-white">
-            <button onclick="saveCustomCardArt()" class="bg-white text-[#5c0612] font-display font-bold uppercase text-[10px] px-2.5 py-1 rounded-lg">
-              Guardar
-            </button>
-          </div>
-        </div>
+        <div id="detailPlayerStatsContainer" class="hidden w-full mb-1"></div>
       </div>
     </div>
 
@@ -2170,7 +2164,6 @@
       document.getElementById('detailCardName').textContent = card.name;
       document.getElementById('detailCardCategory').textContent = card.category;
       document.getElementById('detailCardDesc').textContent = card.desc;
-      document.getElementById('customArtUrlInput').value = state.customArt[id] || '';
 
       const isVert = card.orientation === 'vertical';
       const box = document.getElementById('detailCardArtwork');
@@ -2318,21 +2311,6 @@
       if (modal) modal.classList.add('hidden');
     }
 
-    function saveCustomCardArt() {
-      if (!activeDetailCardId) return;
-      const url = document.getElementById('customArtUrlInput').value.trim();
-      if (url) {
-        state.customArt[activeDetailCardId] = url;
-        showToast('Diseño personalizado guardado');
-      } else {
-        delete state.customArt[activeDetailCardId];
-        showToast('Diseño restaurado');
-      }
-      saveCurrentState();
-      openCardDetailModal(activeDetailCardId);
-      renderAlbumPage();
-    }
-
     /* ---------------- NAVEGACIÓN PRINCIPAL Y ACTUALIZACIÓN GLOBAL ---------------- */
     function switchMainTab(tabName) {
       const views = ['album', 'kiosko', 'trivial', 'repes'];
@@ -2433,8 +2411,8 @@
     function fitPortrait916Shell() {
       const shell = document.getElementById('appShell');
       if (!shell) return;
-      shell.style.width = '100vw';
-      shell.style.height = '100dvh';
+      shell.style.width = '100%';
+      shell.style.height = '100%';
     }
 
     window.addEventListener('resize', fitPortrait916Shell);
