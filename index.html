@@ -31,7 +31,7 @@
       min-height: 100vh;
       min-height: 100dvh;
       overflow: hidden;
-      background-color: #45030d;
+      background: radial-gradient(circle at top, #5a0613 0%, #260106 100%);
       font-family: 'Inter', sans-serif;
     }
 
@@ -39,19 +39,26 @@
       font-family: 'Oswald', sans-serif;
     }
 
-    /* Contenedor a pantalla completa */
+    /* Contenedor principal adaptable: pantalla completa en móvil y centrado en escritorio */
     .portrait-9-16-shell {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
+      margin: 0 auto;
       width: 100%;
+      max-width: 480px;
       height: 100%;
       background: linear-gradient(180deg, #690715 0%, #45030d 100%);
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      box-shadow: 0 0 45px rgba(0, 0, 0, 0.75);
+    }
+
+    @media (min-width: 500px) {
+      .portrait-9-16-shell {
+        border-left: 1px solid rgba(255, 255, 255, 0.14);
+        border-right: 1px solid rgba(255, 255, 255, 0.14);
+      }
     }
 
     /* Franjas rojiblancas */
@@ -65,19 +72,50 @@
       );
     }
 
-    /* Hoja única del álbum */
+    /* Hoja única del álbum con respaldo visual rojiblanco por si no cargan los PNG */
     .album-single-page {
       position: relative;
-      background: #ffffff;
+      background: linear-gradient(160deg, #7d0819 0%, #4d040f 55%, #34020a 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
       border-radius: 14px;
       box-shadow:
         0 14px 30px rgba(35, 2, 7, 0.55),
-        inset 10px 0 18px rgba(45, 3, 10, 0.16),
-        inset -2px 0 6px rgba(255, 255, 255, 0.75);
+        inset 10px 0 18px rgba(25, 1, 5, 0.35),
+        inset -2px 0 6px rgba(255, 255, 255, 0.18);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       touch-action: pan-y;
+      transition: transform 0.24s ease, opacity 0.24s ease;
+    }
+
+    .page-flip-next {
+      animation: pageFlipNext 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .page-flip-prev {
+      animation: pageFlipPrev 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes pageFlipNext {
+      0% { transform: perspective(900px) rotateY(-12deg) translateX(18px); opacity: 0.65; }
+      100% { transform: perspective(900px) rotateY(0deg) translateX(0); opacity: 1; }
+    }
+    @keyframes pageFlipPrev {
+      0% { transform: perspective(900px) rotateY(12deg) translateX(-18px); opacity: 0.65; }
+      100% { transform: perspective(900px) rotateY(0deg) translateX(0); opacity: 1; }
+    }
+
+    /* Esquina inferior derecha doblada */
+    .page-curl-corner {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 26px;
+      height: 26px;
+      background: linear-gradient(135deg, transparent 48%, rgba(255, 255, 255, 0.32) 50%, rgba(255, 255, 255, 0.85) 100%);
+      border-top-left-radius: 6px;
+      box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.35);
+      z-index: 25;
+      cursor: pointer;
     }
 
     /* Lomo lateral izquierdo simulando encuadernación */
@@ -87,7 +125,7 @@
       top: 0;
       bottom: 0;
       width: 14px;
-      background: linear-gradient(90deg, rgba(65, 4, 14, 0.45) 0%, rgba(65, 4, 14, 0.12) 65%, transparent 100%);
+      background: linear-gradient(90deg, rgba(25, 1, 5, 0.55) 0%, rgba(45, 3, 10, 0.18) 65%, transparent 100%);
       pointer-events: none;
       z-index: 20;
     }
@@ -182,6 +220,22 @@
       animation: sparkleFloat 1.2s ease-in-out infinite;
     }
 
+    /* Confeti rojiblanco */
+    @keyframes confettiDrop {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(520px) rotate(540deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      top: 0;
+      width: 8px;
+      height: 14px;
+      border-radius: 2px;
+      animation: confettiDrop 1.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      pointer-events: none;
+      z-index: 65;
+    }
+
     /* Sobres 3D en Kiosko */
     .pack-foil-standard {
       background: linear-gradient(155deg, #a30b22 0%, #6e0616 55%, #42020c 100%);
@@ -214,13 +268,14 @@
 </head>
 <body>
 
-  <!-- CONTENEDOR PRINCIPAL VERTICAL 9:16 -->
+  <!-- CONTENEDOR PRINCIPAL -->
   <div id="appShell" class="portrait-9-16-shell text-white select-none">
 
     <!-- CABECERA SUPERIOR -->
-    <header class="shrink-0 bg-[#4f0410] border-b border-white/15 px-3 py-2 flex items-center justify-between z-30">
+    <header class="shrink-0 bg-[#4f0410] border-b border-white/15 px-2.5 py-2 flex items-center justify-between gap-1 z-30">
       <div class="flex items-center gap-2 min-w-0">
-        <div class="w-8 h-8 rounded-full bg-white p-0.5 shadow flex items-center justify-center shrink-0">
+        <!-- Escudo clicable para volver a la portada -->
+        <button onclick="openCoverModal()" title="Ver Portada del Álbum" class="w-8 h-8 rounded-full bg-white p-0.5 shadow flex items-center justify-center shrink-0 active:scale-95">
           <svg viewBox="0 0 64 76" class="w-full h-full">
             <path d="M32 2 L44 10 L20 10 Z" fill="#e5a823"/>
             <circle cx="32" cy="4" r="2.2" fill="#8f091d"/>
@@ -230,28 +285,55 @@
             <path d="M41 13.5 H47 V53 C45.5 56 43.5 58.5 41 61 Z" fill="#8f091d"/>
             <text x="32" y="45" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="16" fill="#4f0410">RSG</text>
           </svg>
-        </div>
+        </button>
         <div class="min-w-0">
           <h1 class="font-display font-bold text-xs tracking-wide uppercase leading-none text-white truncate">
-            Real Sporting de Gijón
+            Real Sporting
           </h1>
           <div class="flex items-center gap-1.5 mt-1">
-            <div class="w-16 h-1.5 bg-white/20 rounded-full overflow-hidden">
+            <div class="w-12 sm:w-16 h-1.5 bg-white/20 rounded-full overflow-hidden">
               <div id="headerProgressBar" class="h-full bg-white transition-all duration-300" style="width: 0%"></div>
             </div>
-            <span id="headerProgressText" class="text-[10px] font-bold text-white">0/200</span>
+            <span id="headerProgressText" class="text-[10px] font-bold text-white">0/224</span>
           </div>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
+      <div class="flex items-center gap-1 shrink-0">
         <!-- Contador PuxaCoins -->
-        <div class="bg-white text-[#5c0612] border border-white rounded-full px-2 py-1 flex items-center gap-1 shadow">
+        <div class="bg-white text-[#5c0612] border border-white rounded-full px-2 py-0.5 flex items-center gap-1 shadow">
           <i class="fa-solid fa-coins text-[#990b20] text-[10px]"></i>
           <span id="coinsCount" class="font-display font-bold text-xs text-[#5c0612]">300</span>
         </div>
+
+        <!-- Pasar Lista (1..224) -->
+        <button onclick="openChecklistModal()" title="Pasar Lista (1-224)" class="w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white hover:bg-white/25 active:scale-95">
+          <i class="fa-solid fa-table-cells text-[10px]"></i>
+        </button>
+
+        <!-- Logros / Insignias -->
+        <button onclick="openAchievementsModal()" title="Logros e Insignias" class="relative w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-amber-300 hover:bg-white/25 active:scale-95">
+          <span id="achievementsHeaderDot" class="hidden absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-400"></span>
+          <i class="fa-solid fa-trophy text-[10px]"></i>
+        </button>
+
+        <!-- Contraportada Estadísticas -->
+        <button onclick="openBackCoverModal()" title="Estadísticas de Colección" class="w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white hover:bg-white/25 active:scale-95">
+          <i class="fa-solid fa-chart-pie text-[10px]"></i>
+        </button>
+
+        <!-- Copia de seguridad -->
+        <button onclick="openBackupModal()" title="Guardar / Restaurar Progreso" class="w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white hover:bg-white/25 active:scale-95">
+          <i class="fa-solid fa-floppy-disk text-[10px]"></i>
+        </button>
+
+        <!-- Ambiente El Molinón -->
+        <button onclick="toggleStadiumAmbience()" id="stadiumAmbienceBtn" title="Ambiente El Molinón" class="w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white/70 hover:bg-white/25 active:scale-95">
+          <i class="fa-solid fa-bullhorn text-[10px]"></i>
+        </button>
+
         <!-- Botón Sonido -->
-        <button onclick="toggleSound()" id="soundToggleBtn" class="w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white hover:bg-white/25 active:scale-95">
+        <button onclick="toggleSound()" id="soundToggleBtn" title="Sonido" class="w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white hover:bg-white/25 active:scale-95">
           <i id="soundIcon" class="fa-solid fa-volume-high text-[10px]"></i>
         </button>
       </div>
@@ -279,15 +361,16 @@
           </button>
         </div>
 
-        <!-- HOJA ÚNICA DEL ÁLBUM (9 CROMOS 3x3) -->
+        <!-- HOJA ÚNICA DEL ÁLBUM -->
         <div id="albumPageContainer" class="album-single-page flex-1 min-h-0 w-full relative">
           <div class="album-spine-left"></div>
+          <div onclick="nextAlbumPage()" title="Siguiente página" class="page-curl-corner"></div>
 
           <!-- FONDO DE PÁGINA PAR / IMPAR -->
           <img id="albumPageBgImage" src="fondo_impares.png" alt="Fondo de página" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover pointer-events-none z-0">
 
           <!-- CABECERA DE LA HOJA -->
-          <div class="relative z-10 px-4 pt-2.5 pb-1 flex items-start justify-between">
+          <div class="relative z-10 px-4 pt-2 pb-1 flex items-start justify-between shrink-0">
             <div class="min-w-0 pr-2">
               <div class="flex items-center gap-1.5">
                 <span id="pageChapterTag" class="text-[9px] font-extrabold uppercase tracking-widest text-amber-300 drop-shadow">
@@ -295,7 +378,7 @@
                 </span>
               </div>
               <h2 id="pageChapterTitle" class="font-display font-bold text-base uppercase leading-tight text-white drop-shadow truncate">
-                Escudos Históricos
+                El Molinón
               </h2>
             </div>
             <!-- Número de página limpio sin recuadro -->
@@ -305,12 +388,12 @@
           </div>
 
           <!-- CUADRÍCULA DINÁMICA SEGÚN ESQUEMA DE PÁGINA -->
-          <div id="albumGrid3x3" class="relative z-10 flex-1 min-h-0 px-3 py-1 grid grid-cols-3 grid-rows-3 gap-2 place-items-center">
+          <div id="albumGrid3x3" class="relative z-10 flex-1 min-h-0 w-full overflow-hidden">
             <!-- Casillas generadas por JS según diseño de cada página -->
           </div>
 
           <!-- PIE DE LA HOJA -->
-          <div class="relative z-10 px-4 py-1.5 flex items-center justify-between text-[9px] font-bold text-white/95 drop-shadow">
+          <div class="relative z-10 px-4 py-1.5 pr-7 flex items-center justify-between text-[9px] font-bold text-white/95 drop-shadow shrink-0">
             <span id="pageRangeLabel">Cromos 1 - 9</span>
             <span id="pageCollectedCount">0 / 9 pegados</span>
           </div>
@@ -327,7 +410,7 @@
               EL MOLINÓN
             </span>
             <span id="paniniBarPageIndicator" class="text-[10px] font-bold text-white/90 ml-2 shrink-0">
-              1/29
+              1/27
             </span>
           </div>
 
@@ -338,7 +421,7 @@
       </section>
 
       <!-- ==================== VISTA 2: KIOSKO DE EL MOLINÓN ==================== -->
-      <section id="view-kiosko" class="hidden flex-1 min-h-0 flex flex-col px-3 py-2 justify-between overflow-hidden">
+      <section id="view-kiosko" class="hidden flex-1 min-h-0 flex flex-col px-3 py-2 gap-2 overflow-y-auto no-scrollbar">
         <!-- Banner Kiosko -->
         <div class="shrink-0 bg-gradient-to-r from-[#8f091d] to-[#4f0410] rounded-2xl p-2.5 border border-white/20 shadow-lg flex items-center justify-between">
           <div>
@@ -354,11 +437,11 @@
         </div>
 
         <!-- DOS SOBRES GRANDES LADO A LADO -->
-        <div class="flex-1 min-h-0 grid grid-cols-2 gap-2.5 py-2 items-center">
+        <div class="shrink-0 grid grid-cols-2 gap-2.5">
 
           <!-- SOBRE ESTÁNDAR -->
-          <div class="h-full max-h-[300px] flex flex-col items-center justify-between">
-            <div class="relative w-full flex-1 min-h-0 rounded-2xl pack-foil-standard border border-white/25 flex flex-col justify-between overflow-hidden">
+          <div class="flex flex-col items-center justify-between">
+            <div class="relative w-full h-[190px] rounded-2xl pack-foil-standard border border-white/25 flex flex-col justify-between overflow-hidden">
               <div class="pack-crimp-top h-2.5 w-full shrink-0"></div>
 
               <!-- Icono info esquina superior izquierda -->
@@ -373,7 +456,7 @@
 
               <!-- Interior del Sobre Estándar -->
               <div class="flex-1 flex flex-col items-center justify-center px-2 text-center">
-                <div class="w-16 h-16 rounded-full bg-white/95 p-1.5 shadow-lg mb-2 flex items-center justify-center">
+                <div class="w-14 h-14 rounded-full bg-white/95 p-1.5 shadow-lg mb-1.5 flex items-center justify-center">
                   <svg viewBox="0 0 64 76" class="w-full h-full">
                     <path d="M32 2 L44 10 L20 10 Z" fill="#e5a823"/>
                     <path d="M10 12 H54 V42 C54 58 32 72 32 72 C32 72 10 58 10 42 Z" fill="#ffffff" stroke="#c4122d" stroke-width="3"/>
@@ -408,8 +491,8 @@
           </div>
 
           <!-- SOBRE PREMIUM -->
-          <div class="h-full max-h-[300px] flex flex-col items-center justify-between">
-            <div class="relative w-full flex-1 min-h-0 rounded-2xl pack-foil-premium border border-amber-400/60 flex flex-col justify-between overflow-hidden holo-shimmer">
+          <div class="flex flex-col items-center justify-between">
+            <div class="relative w-full h-[190px] rounded-2xl pack-foil-premium border border-amber-400/60 flex flex-col justify-between overflow-hidden holo-shimmer">
               <div class="pack-crimp-top h-2.5 w-full shrink-0"></div>
 
               <!-- Icono info esquina superior izquierda -->
@@ -424,15 +507,15 @@
 
               <!-- Interior del Sobre Premium -->
               <div class="flex-1 flex flex-col items-center justify-center px-2 text-center">
-                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-amber-200 via-amber-400 to-yellow-600 p-1 shadow-lg mb-2 flex items-center justify-center">
+                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-amber-200 via-amber-400 to-yellow-600 p-1 shadow-lg mb-1.5 flex items-center justify-center">
                   <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center">
-                    <i class="fa-solid fa-crown text-amber-400 text-2xl"></i>
+                    <i class="fa-solid fa-crown text-amber-400 text-xl"></i>
                   </div>
                 </div>
                 <h3 class="font-display font-bold text-sm uppercase tracking-wide text-amber-300 leading-tight drop-shadow">
                   Sobre Premium
                 </h3>
-                <p class="text-[9.5px] font-medium text-amber-100/90 mt-1 leading-tight px-1">
+                <p class="text-[9px] font-medium text-amber-100/90 mt-0.5 leading-tight px-1">
                   5 cromos con altas probabilidades especiales
                 </p>
               </div>
@@ -455,18 +538,45 @@
         <!-- TARJETA SOBRE GRATIS CADA 12 HORAS -->
         <div class="shrink-0 bg-white text-[#5c0612] border border-white rounded-2xl p-2.5 flex items-center justify-between shadow-lg">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#8f091d] to-[#520410] flex items-center justify-center text-white shrink-0 shadow">
-              <i class="fa-solid fa-gift text-base"></i>
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#8f091d] to-[#520410] flex items-center justify-center text-white shrink-0 shadow">
+              <i class="fa-solid fa-gift text-sm"></i>
             </div>
             <div class="min-w-0">
-              <h4 class="font-display font-bold text-xs uppercase text-[#5c0612] leading-tight">Sobre Gratis</h4>
+              <h4 class="font-display font-bold text-xs uppercase text-[#5c0612] leading-tight">Sobre Gratis (12h)</h4>
               <p id="freePackTimerText" class="text-[10px] text-[#8f091d] font-semibold truncate">
-                ¡1 sobre gratis disponible cada 12h!
+                ¡1 sobre gratis disponible ahora!
               </p>
             </div>
           </div>
-          <button id="claimFreePackBtn" onclick="claimFreePack12h()" class="bg-[#7a0819] hover:bg-[#990b20] text-white font-display font-bold uppercase text-[11px] px-3 py-2 rounded-xl shadow shrink-0 active:scale-95">
+          <button id="claimFreePackBtn" onclick="claimFreePack12h()" class="bg-[#7a0819] hover:bg-[#990b20] text-white font-display font-bold uppercase text-[11px] px-3 py-1.5 rounded-xl shadow shrink-0 active:scale-95">
             Reclamar
+          </button>
+        </div>
+
+        <!-- RULETA DE LA MAREONA (24H) -->
+        <div class="shrink-0 bg-gradient-to-r from-[#5c0612] to-[#3b040c] border border-amber-400/40 rounded-2xl p-2.5 flex items-center justify-between shadow-lg">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 shadow">
+              <i class="fa-solid fa-dharmachakra text-base"></i>
+            </div>
+            <div class="min-w-0">
+              <h4 class="font-display font-bold text-xs uppercase text-amber-300 leading-tight">Ruleta de la Mareona</h4>
+              <p id="wheelStatusText" class="text-[10px] text-white/85 font-semibold truncate">
+                ¡1 tirada gratis cada 24h!
+              </p>
+            </div>
+          </div>
+          <button onclick="openWheelModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-bold uppercase text-[11px] px-3 py-1.5 rounded-xl shadow shrink-0 active:scale-95">
+            Girar
+          </button>
+        </div>
+
+        <!-- CÓDIGO PROMOCIONAL / PEÑAS -->
+        <div class="shrink-0 bg-[#45030d] border border-white/20 rounded-2xl p-2.5 flex items-center gap-2">
+          <input id="promoCodeInput" type="text" placeholder="Código de peña (ej. PUXASPORTING)"
+            class="flex-1 min-w-0 bg-white/10 border border-white/20 rounded-xl px-2.5 py-1.5 text-xs text-white placeholder-white/50 uppercase focus:outline-none focus:border-amber-300">
+          <button onclick="redeemPromoCode()" class="bg-white text-[#5c0612] font-display font-bold uppercase text-[11px] px-3 py-1.5 rounded-xl shadow shrink-0 active:scale-95">
+            Canjear
           </button>
         </div>
       </section>
@@ -548,22 +658,22 @@
       </button>
     </nav>
 
-    <!-- ==================== MODAL APERTURA DE SOBRE (5 CROMOS DE UNO EN UNO) ==================== -->
+    <!-- ==================== MODAL APERTURA DE SOBRE (RASGAR + 5 CROMOS DE UNO EN UNO) ==================== -->
     <div id="packRevealModal" class="hidden absolute inset-0 z-50 bg-[#3b040c]/95 backdrop-blur-md flex flex-col justify-between p-3.5">
       <div class="flex items-center justify-between">
         <div>
-          <span id="revealPackSubtitle" class="text-[9.5px] font-extrabold uppercase tracking-widest text-amber-300">CROMO 1 DE 5</span>
-          <h3 id="revealPackTitle" class="font-display font-bold text-base uppercase text-white">Toca para ampliar · Desliza para pasar</h3>
+          <span id="revealPackSubtitle" class="text-[9.5px] font-extrabold uppercase tracking-widest text-amber-300">RASGA EL SOBRE</span>
+          <h3 id="revealPackTitle" class="font-display font-bold text-base uppercase text-white">Desliza para abrir</h3>
         </div>
         <span id="revealPackCounterBadge" class="bg-white/15 border border-white/25 text-white font-display font-bold text-xs px-2.5 py-1 rounded-full">
-          1 / 5
+          SOBRE
         </span>
       </div>
 
       <!-- Indicadores de los 5 cromos -->
       <div id="packStepDots" class="flex items-center justify-center gap-1.5 pt-1"></div>
 
-      <!-- Contenedor central de 1 solo cromo deslizable -->
+      <!-- Contenedor central: Sobre sellado para rasgar o cromo individual -->
       <div id="drawnCardsGrid" class="flex-1 min-h-0 flex flex-col items-center justify-center py-2 relative overflow-hidden">
         <!-- Generado por JS -->
       </div>
@@ -571,9 +681,144 @@
       <!-- Pie de navegación / Guardar -->
       <div id="packRevealFooter" class="w-full flex flex-col gap-1.5">
         <button id="collectDrawnBtn" onclick="nextDrawnCardOrClose()" class="w-full bg-white text-[#6e0616] font-display font-bold uppercase text-sm py-2.5 rounded-xl shadow-lg active:scale-95 flex items-center justify-center gap-2">
-          <span>Siguiente Cromo</span>
-          <i class="fa-solid fa-arrow-right text-xs"></i>
+          <span>Rasgar Sobre</span>
+          <i class="fa-solid fa-scissors text-xs"></i>
         </button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL PORTADA DEL ÁLBUM ==================== -->
+    <div id="coverModal" class="hidden absolute inset-0 z-50 bg-[#2d0208] flex flex-col items-center justify-between p-5 text-white">
+      <div class="w-full flex items-center justify-between">
+        <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">COLECCIÓN OFICIAL</span>
+        <span class="text-[10px] font-bold bg-white/15 px-2.5 py-0.5 rounded-full">1905 · GIJÓN</span>
+      </div>
+
+      <div class="w-full max-w-[300px] flex-1 my-3 rounded-2xl bg-gradient-to-br from-[#990b20] via-[#690715] to-[#3b040c] border-2 border-amber-400/70 shadow-2xl p-5 flex flex-col items-center justify-between relative overflow-hidden">
+        <div class="absolute inset-y-0 left-0 w-4 bg-black/35"></div>
+        <div class="text-center z-10">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">ÁLBUM HISTÓRICO DE CROMOS</span>
+          <h2 class="font-display font-bold text-2xl uppercase tracking-wide text-white mt-1 leading-tight">
+            Real Sporting de Gijón
+          </h2>
+        </div>
+
+        <div class="w-28 h-28 rounded-full bg-white p-2.5 shadow-2xl flex items-center justify-center z-10 border-4 border-amber-400">
+          <svg viewBox="0 0 64 76" class="w-full h-full">
+            <path d="M32 2 L44 10 L20 10 Z" fill="#e5a823"/>
+            <circle cx="32" cy="4" r="2.2" fill="#8f091d"/>
+            <path d="M10 12 H54 V42 C54 58 32 72 32 72 C32 72 10 58 10 42 Z" fill="#ffffff" stroke="#8f091d" stroke-width="3"/>
+            <path d="M17 13.5 H23 V61 C20.5 58.5 18.5 56 17 53 Z" fill="#8f091d"/>
+            <path d="M29 13.5 H35 V70 C33 71 31 71 29 70 Z" fill="#8f091d"/>
+            <path d="M41 13.5 H47 V53 C45.5 56 43.5 58.5 41 61 Z" fill="#8f091d"/>
+            <text x="32" y="45" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="16" fill="#4f0410">RSG</text>
+          </svg>
+        </div>
+
+        <div class="text-center z-10">
+          <p class="text-xs font-semibold text-white/90">El Molinón · Leyendas · +100 Partidos</p>
+          <p id="coverProgressSummary" class="text-[11px] font-bold text-amber-300 mt-1">0 / 224 Cromos Pegados</p>
+        </div>
+      </div>
+
+      <button onclick="closeCoverModal()" class="w-full max-w-[300px] bg-white hover:bg-slate-100 text-[#5c0612] font-display font-bold uppercase text-sm py-3 rounded-xl shadow-xl active:scale-95 flex items-center justify-center gap-2">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Abrir Álbum</span>
+      </button>
+    </div>
+
+    <!-- ==================== MODAL CONTRAPORTADA / ESTADÍSTICAS ==================== -->
+    <div id="backCoverModal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeBackCoverModal()">
+      <div class="bg-[#4f0410] border border-amber-400/50 rounded-2xl w-full max-w-[320px] p-4 text-white shadow-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display font-bold text-base uppercase text-amber-300">Contraportada · Estadísticas</h3>
+          <button onclick="closeBackCoverModal()" class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-xs text-white">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="backCoverStatsBody" class="space-y-2.5 text-xs"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL PASAR LISTA (1 AL 224) ==================== -->
+    <div id="checklistModal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3.5" onclick="if(event.target===this) closeChecklistModal()">
+      <div class="bg-[#4f0410] border border-white/25 rounded-2xl w-full max-w-[350px] max-h-[88%] flex flex-col p-3.5 text-white shadow-2xl">
+        <div class="flex items-center justify-between mb-2 shrink-0">
+          <div>
+            <h3 class="font-display font-bold text-base uppercase text-white">Pasar Lista (1 - 224)</h3>
+            <p class="text-[10px] text-white/75">Toca un número para ir directo a su página</p>
+          </div>
+          <button onclick="closeChecklistModal()" class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-xs text-white">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="flex items-center gap-3 text-[9.5px] font-bold mb-2 shrink-0">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> Pegado</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span> Listo</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-white/15 inline-block"></span> Falta</span>
+        </div>
+        <div id="checklistNumbersGrid" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-7 gap-1 pr-0.5"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL LOGROS E INSIGNIAS ==================== -->
+    <div id="achievementsModal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3.5" onclick="if(event.target===this) closeAchievementsModal()">
+      <div class="bg-[#4f0410] border border-white/25 rounded-2xl w-full max-w-[340px] max-h-[86%] flex flex-col p-3.5 text-white shadow-2xl">
+        <div class="flex items-center justify-between mb-2.5 shrink-0">
+          <h3 class="font-display font-bold text-base uppercase text-amber-300">Logros Sportinguistas</h3>
+          <button onclick="closeAchievementsModal()" class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-xs text-white">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="achievementsListContainer" class="flex-1 min-h-0 overflow-y-auto space-y-2 pr-0.5"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL RULETA DE LA MAREONA ==================== -->
+    <div id="wheelModal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeWheelModal()">
+      <div class="bg-[#4f0410] border border-amber-400/50 rounded-2xl w-full max-w-[310px] p-4 text-white shadow-2xl flex flex-col items-center text-center">
+        <div class="w-full flex items-center justify-between mb-2">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">PREMIO DIARIO</span>
+          <button onclick="closeWheelModal()" class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-xs text-white">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <h3 class="font-display font-bold text-lg uppercase text-white mb-3">Ruleta de la Mareona</h3>
+        <div class="relative w-44 h-44 flex items-center justify-center my-2">
+          <div class="absolute -top-2 z-20 text-amber-300 text-lg drop-shadow"><i class="fa-solid fa-caret-down"></i></div>
+          <div id="mareonaWheelDisk" class="w-40 h-40 rounded-full border-4 border-amber-400 shadow-xl flex items-center justify-center transition-transform duration-[2600ms] ease-out"
+            style="background: conic-gradient(#8f091d 0deg 60deg, #ffffff 60deg 120deg, #8f091d 120deg 180deg, #e5a823 180deg 240deg, #8f091d 240deg 300deg, #ffffff 300deg 360deg);">
+            <div class="w-12 h-12 rounded-full bg-[#3b040c] border-2 border-amber-300 flex items-center justify-center font-display font-bold text-xs text-white">
+              RSG
+            </div>
+          </div>
+        </div>
+        <p id="wheelResultLabel" class="text-xs text-white/85 my-2 min-h-[20px]">Premios: +50, +100, +250 PuxaCoins o Sobre Estándar</p>
+        <button id="spinWheelBtn" onclick="spinMareonaWheel()" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-bold uppercase text-xs py-2.5 rounded-xl shadow-lg active:scale-95">
+          Girar Ruleta Gratis
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL COPIA DE SEGURIDAD ==================== -->
+    <div id="backupModal" class="hidden absolute inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeBackupModal()">
+      <div class="bg-[#4f0410] border border-white/25 rounded-2xl w-full max-w-[320px] p-4 text-white shadow-2xl">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="font-display font-bold text-base uppercase text-white">Copia de Seguridad</h3>
+          <button onclick="closeBackupModal()" class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-xs text-white">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <p class="text-[11px] text-white/80 mb-2">Copia tu código de guardado o pega uno anterior para restaurar tu álbum:</p>
+        <textarea id="backupCodeBox" rows="4" class="w-full bg-black/35 border border-white/20 rounded-xl p-2 text-[10px] font-mono text-amber-200 focus:outline-none mb-2.5"></textarea>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="copyBackupCode()" class="bg-white text-[#5c0612] font-display font-bold uppercase text-xs py-2 rounded-xl shadow active:scale-95">
+            Copiar Código
+          </button>
+          <button onclick="restoreBackupCode()" class="bg-[#8f091d] border border-white/25 text-white font-display font-bold uppercase text-xs py-2 rounded-xl shadow active:scale-95">
+            Restaurar
+          </button>
+        </div>
       </div>
     </div>
 
@@ -633,6 +878,8 @@
     /* ---------------- AUDIO WEB API SINTÉTICO ---------------- */
     let audioCtx = null;
     let soundEnabled = true;
+    let stadiumAmbienceNodes = null;
+    let stadiumAmbienceOn = false;
 
     function playTone(freq, type = 'sine', duration = 0.12, vol = 0.08) {
       if (!soundEnabled) return;
@@ -654,9 +901,34 @@
       } catch (e) {}
     }
 
-    function sfxFlip() { playTone(380, 'triangle', 0.09, 0.07); }
+    function playPaperSound(duration = 0.18, vol = 0.09) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.45));
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1800;
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    function sfxFlip() { playPaperSound(0.14, 0.08); playTone(380, 'triangle', 0.08, 0.05); }
     function sfxStick() { playTone(560, 'sine', 0.11, 0.09); setTimeout(() => playTone(760, 'sine', 0.14, 0.09), 65); }
-    function sfxPackOpen() { playTone(260, 'sawtooth', 0.18, 0.08); setTimeout(() => playTone(520, 'triangle', 0.22, 0.09), 110); }
+    function sfxPackOpen() { playPaperSound(0.28, 0.14); playTone(260, 'sawtooth', 0.18, 0.07); setTimeout(() => playTone(520, 'triangle', 0.22, 0.09), 110); }
     function sfxSpecialGold() {
       playTone(523.25, 'triangle', 0.14, 0.11);
       setTimeout(() => playTone(659.25, 'triangle', 0.14, 0.11), 80);
@@ -675,12 +947,75 @@
       if (icon) {
         icon.className = soundEnabled ? 'fa-solid fa-volume-high text-[10px]' : 'fa-solid fa-volume-xmark text-[10px] text-white/50';
       }
+      if (!soundEnabled && stadiumAmbienceOn) {
+        toggleStadiumAmbience();
+      }
       showToast(soundEnabled ? 'Sonido activado' : 'Sonido silenciado');
     }
 
-    /* ---------------- BASE DE DATOS DE 242 CROMOS + 10 ESPECIALES ---------------- */
+    function toggleStadiumAmbience() {
+      const btn = document.getElementById('stadiumAmbienceBtn');
+      if (stadiumAmbienceOn) {
+        stadiumAmbienceOn = false;
+        try {
+          if (stadiumAmbienceNodes?.source) stadiumAmbienceNodes.source.stop();
+        } catch (e) {}
+        stadiumAmbienceNodes = null;
+        if (btn) btn.className = 'w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white/70 hover:bg-white/25 active:scale-95';
+        showToast('Ambiente de El Molinón silenciado');
+        return;
+      }
+      try {
+        if (!soundEnabled) soundEnabled = true;
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const bufferSize = audioCtx.sampleRate * 3;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          data[i] = (b0 + b1 + b2) * 0.18;
+        }
+        const source = audioCtx.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 420;
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0.05;
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        source.start();
+        stadiumAmbienceNodes = { source, gain };
+        stadiumAmbienceOn = true;
+        if (btn) btn.className = 'w-7 h-7 rounded-full bg-amber-400 border border-amber-300 flex items-center justify-center text-slate-950 shadow active:scale-95';
+        showToast('Ambiente de El Molinón activado');
+      } catch (e) {}
+    }
+
+    function launchRojiblancoConfetti() {
+      const shell = document.getElementById('appShell');
+      if (!shell) return;
+      for (let i = 0; i < 34; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 96}%`;
+        piece.style.backgroundColor = i % 2 === 0 ? '#c4122d' : '#ffffff';
+        piece.style.animationDelay = `${Math.random() * 0.35}s`;
+        shell.appendChild(piece);
+        setTimeout(() => piece.remove(), 2300);
+      }
+    }
+
+    /* ---------------- BASE DE DATOS DE 224 CROMOS + 10 ESPECIALES ---------------- */
     const STICKER_COLLECTION = [];
-    let CENTENARIOS_JSON_MAP = {}; // ranking -> datos del JSON externo
+    let CENTENARIOS_JSON_MAP = {};
 
     // PÁGINA 1 (1-9): 9 cromos de El Molinón (3x3 Horizontales)
     const MOLINON_CARDS = [
@@ -756,7 +1091,6 @@
       desc: "Director técnico al frente del banquillo de El Molinón."
     });
 
-    // PÁGINAS 4 (parte inferior: 29-34) + PÁGINAS 5, 6, 7 y 8 (35-58): 30 Jugadores Plantilla Actual (Verticales)
     const CURRENT_SQUAD_NAMES = [
       "Rubén Yáñez", "Christian Joel", "Guille Rosas", "Cote", "Diego Sánchez", "Róber Pier",
       "Nikola Maraš", "Eric Curbelo", "Pablo García", "Lander Olaetxea", "Nacho Méndez", "Nacho Martín",
@@ -831,7 +1165,7 @@
       });
     });
 
-    // PÁGINAS 12 A 27 (84-224): 141 Jugadores de +100 Partidos en orden alfabético (6 en Pág 12 con encabezado + 15 páginas x 9 = 135) [Verticales]
+    // PÁGINAS 12 A 27 (84-224): 141 Jugadores de +100 Partidos en orden alfabético
     const CENTENARIOS_NAMES = [
       "Joaquín", "Jiménez", "Quini", "Castro", "Ablanedo II", "Mesa",
       "Cundi", "Ciriaco", "Valdés", "Redondo", "Medina", "Ortiz",
@@ -973,8 +1307,9 @@
     });
 
     /* ---------------- ESTADO GLOBAL Y PERSISTENCIA ---------------- */
-    const STORAGE_KEY = 'rsg_album_vertical_v3';
+    const STORAGE_KEY = 'rsg_album_vertical_v4';
     const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
+    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
     let state = {
       coins: 300,
@@ -985,6 +1320,11 @@
       pasted: {},
       currentPage: 0,
       lastFreePackTime: 0,
+      lastWheelSpinTime: 0,
+      completedPagesRewarded: {},
+      claimedAchievements: {},
+      redeemedCodes: {},
+      coverSeen: false,
       trivia: null
     };
 
@@ -1004,7 +1344,7 @@
       } catch (e) {}
     }
 
-    /* ---------------- ESTRUCTURA DE LAS 29 PÁGINAS (+2 ESPECIALES) ---------------- */
+    /* ---------------- ESTRUCTURA DE LAS 27 PÁGINAS (+2 ESPECIALES) ---------------- */
     const CHAPTER_JUMPS = [
       { title: "El Molinón", pageIndex: 0 },
       { title: "Escudos", pageIndex: 1 },
@@ -1055,7 +1395,6 @@
         });
       }
 
-      // Hojas especiales desbloqueables al completar los 224 cromos
       if (state.specialUnlocked) {
         pages.push({
           chapterIndex: 8,
@@ -1075,53 +1414,6 @@
     }
 
     /* ---------------- ILUSTRACIÓN DE CROMOS ---------------- */
-    const LOCAL_STICKER_IMAGES_84_127 = {
-      84: "84_Quini.png",
-      85: "85_Castro.png",
-      86: "86_Ablanedo II.png",
-      87: "87_Mesa.png",
-      88: "88_Cundi.png",
-      89: "89_Ciriaco.png",
-      90: "90_Valdés.png",
-      91: "91_Redondo.png",
-      92: "92_Medina.png",
-      93: "93_Ortiz.png",
-      94: "94_Ferrero.png",
-      95: "95_Tamayo.png",
-      96: "96_Sastre.png",
-      97: "97_Canella.png",
-      98: "98_Molinucu.png",
-      99: "99_José Manuel.png",
-      100: "100_Churruca.png",
-      101: "101_Sánchez.png",
-      102: "102_Carmona.png",
-      103: "103_Maceda.png",
-      104: "104_Eloy.png",
-      105: "105_Abel.png",
-      106: "106_Lora.png",
-      107: "107_Cholo Dindurra.png",
-      108: "108_Pablo.png",
-      109: "109_Montes.png",
-      110: "110_Altisent.png",
-      111: "111_Puente.png",
-      112: "112_Sión.png",
-      113: "113_Cuéllar.png",
-      114: "114_Alonso.png",
-      115: "115_Lediakhov.png",
-      116: "116_Djurdjević.png",
-      117: "117_Biempica.png",
-      118: "118_Pocholo.png",
-      119: "119_Mariño.png",
-      120: "120_Esteban.png",
-      121: "121_Nacho Méndez.png",
-      122: "122_Uría.png",
-      123: "123_Doria.png",
-      124: "124_Barral.png",
-      125: "125_Abelardo.png",
-      126: "126_Bilić.png",
-      127: "127_Rosas.png"
-    };
-
     const GITHUB_DISCOVERED_STICKERS = {};
 
     function stripAccentsStr(str) {
@@ -1185,7 +1477,6 @@
       const underLowerNoAccent = lowerNoAccent.replace(/\s+/g, '_');
       const discovered = GITHUB_DISCOVERED_STICKERS[id];
 
-      // También probar solo el apellido o primera palabra (ej. "Cervigón" -> "cervigon", "Ablanedo II" -> "ablanedo")
       const firstWord = underLowerNoAccent.split('_')[0];
       const lastWord = underLowerNoAccent.split('_').pop();
 
@@ -1207,7 +1498,6 @@
         list.push('./' + discovered);
       }
 
-      // Patrón principal en la raíz: 84_cromo_sporting_abel_plata.png
       for (const nv of nameVariants) {
         for (const r of rarities) {
           list.push(`${id}_cromo_sporting_${nv}_${r}.png`);
@@ -1217,7 +1507,6 @@
         list.push(`${id}_cromo_sporting_${nv}.png`);
       }
 
-      // Variantes secundarias por si algún archivo omite el prefijo
       const fallbacks = [
         `${id}_${underLowerNoAccent}.png`,
         `${id}_${underNoAccent}.png`,
@@ -1326,19 +1615,6 @@
         `;
       }
 
-      if (card.type === 'jersey') {
-        return `
-          <div class="w-full h-full bg-gradient-to-br from-slate-900 to-[#0b1626] flex items-center justify-center p-1">
-            <svg viewBox="0 0 80 80" class="${isLarge ? 'w-28 h-28' : 'w-11 h-11'}">
-              <path d="M22 14 L32 10 H48 L58 14 L70 28 L60 36 L54 30 V68 H26 V30 L20 36 L10 28 Z" fill="#ffffff" stroke="#c4122d" stroke-width="2.5"/>
-              <rect x="30" y="11" width="5" height="56" fill="#c4122d"/>
-              <rect x="38" y="11" width="5" height="56" fill="#c4122d"/>
-              <rect x="46" y="11" width="5" height="56" fill="#c4122d"/>
-            </svg>
-          </div>
-        `;
-      }
-
       if (card.type === 'player') {
         return `
           <div class="w-full h-full bg-gradient-to-b from-[#c4122d] to-[#7a091a] flex flex-col items-center justify-end relative overflow-hidden">
@@ -1370,7 +1646,7 @@
       `;
     }
 
-    /* ---------------- RENDERIZADO DEL ÁLBUM (UNA HOJA) ---------------- */
+    /* ---------------- RENDERIZADO DEL ÁLBUM (UNA HOJA RESPONSIVA) ---------------- */
     function renderStickerCardHtml(card, dimClasses, isPuzzle = false) {
       const isPasted = !!state.pasted[card.id];
       const isOwned = (state.owned[card.id] || 0) > 0;
@@ -1428,7 +1704,7 @@
               </span>
             </div>
             <div class="pt-0.5 text-center leading-none truncate">
-              <span class="font-display font-bold text-[8.5px] uppercase text-slate-950 block truncate">
+              <span class="font-display font-bold text-[8px] uppercase text-slate-950 block truncate">
                 ${card.name}
               </span>
             </div>
@@ -1441,8 +1717,8 @@
           <div onclick="pasteSingleSticker(${card.id})"
             class="sticker-slot sticker-ready-pulse ${dimClasses} rounded-lg bg-amber-100 border-2 border-amber-400 p-1 flex flex-col items-center justify-center text-center cursor-pointer relative">
             <span class="font-display font-bold text-xs text-slate-900 leading-none">#${card.id}</span>
-            <span class="text-[8px] font-bold text-slate-800 line-clamp-1 my-0.5 px-0.5">${card.name}</span>
-            <span class="bg-[#8f091d] text-white font-display font-bold text-[8px] uppercase px-1.5 py-0.5 rounded shadow">
+            <span class="text-[7.5px] font-bold text-slate-800 line-clamp-1 my-0.5 px-0.5">${card.name}</span>
+            <span class="bg-[#8f091d] text-white font-display font-bold text-[7.5px] uppercase px-1.5 py-0.5 rounded shadow">
               PEGAR
             </span>
           </div>
@@ -1451,8 +1727,8 @@
 
       return `
         <div onclick="openCardDetailModal(${card.id})" class="${dimClasses} rounded-lg bg-white/90 border border-dashed border-[#8f091d]/60 p-1 flex flex-col items-center justify-center text-center shadow-inner cursor-pointer">
-          <span class="font-display font-bold text-sm text-[#8f091d]/75 leading-none">${card.id}</span>
-          <span class="text-[7.5px] font-bold uppercase text-slate-600 line-clamp-2 leading-tight mt-1 px-0.5">
+          <span class="font-display font-bold text-xs sm:text-sm text-[#8f091d]/75 leading-none">${card.id}</span>
+          <span class="text-[7px] font-bold uppercase text-slate-600 line-clamp-2 leading-tight mt-0.5 px-0.5">
             ${card.name}
           </span>
         </div>
@@ -1484,7 +1760,6 @@
       const lastId = page.stickerIds[page.stickerIds.length - 1];
       document.getElementById('pageRangeLabel').textContent = `Cromos ${firstId} - ${lastId}`;
 
-      // Renderizar píldoras de capítulos
       const pillsBox = document.getElementById('chapterPills');
       const jumps = [...CHAPTER_JUMPS];
       if (state.specialUnlocked) jumps.push({ title: "★ Especiales", pageIndex: 27 });
@@ -1510,79 +1785,72 @@
       const getCard = (id) => STICKER_COLLECTION.find(c => c.id === id);
 
       if (page.layout === 'puzzle3x3') {
-        // Página 3: 9 cromos juntos sin hueco formando el escudo actual en grande (744x1063)
-        grid.className = "relative z-10 flex-1 min-h-0 px-1.5 py-1 flex items-center justify-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-3 py-1 flex items-center justify-center";
         grid.innerHTML = `
-          <div class="grid grid-cols-3 grid-rows-3 gap-0 rounded-xl overflow-hidden shadow-2xl border-2 border-white bg-white/80">
+          <div class="h-full max-h-full aspect-[744/1063] grid grid-cols-3 grid-rows-3 gap-0 rounded-xl overflow-hidden shadow-2xl border-2 border-white bg-white/80">
             ${page.stickerIds.map(id => {
               const card = getCard(id);
-              return card ? renderStickerCardHtml(card, 'w-[97px] h-[139px] sm:w-[113px] sm:h-[162px] aspect-[744/1063]', true) : '';
+              return card ? renderStickerCardHtml(card, 'w-full h-full aspect-[744/1063]', true) : '';
             }).join('')}
           </div>
         `;
       } else if (page.layout === 'coachAnd6') {
-        // Página 4: Arriba a la izquierda el entrenador, debajo 2 filas x 3 jugadores actuales (744x1063)
-        grid.className = "relative z-10 flex-1 min-h-0 px-1.5 py-1 grid grid-cols-3 grid-rows-3 gap-1 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-2.5 py-1 grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center";
         const coachCard = getCard(page.stickerIds[0]);
         const players = page.stickerIds.slice(1).map(getCard);
         grid.innerHTML = `
-          ${coachCard ? renderStickerCardHtml(coachCard, 'w-[92px] h-[132px] sm:w-[106px] sm:h-[151px] aspect-[744/1063]') : '<div></div>'}
-          <div class="col-span-2 w-full h-[132px] sm:h-[151px] rounded-xl bg-[#4f0410]/90 border border-white/25 px-3 py-2 flex flex-col justify-center text-white shadow">
-            <span class="text-[8.5px] font-extrabold uppercase tracking-wider text-amber-300">CUERPO TÉCNICO Y PLANTILLA</span>
+          ${coachCard ? renderStickerCardHtml(coachCard, 'h-full max-h-full w-auto max-w-full aspect-[744/1063]') : '<div></div>'}
+          <div class="col-span-2 w-full h-full rounded-xl bg-[#4f0410]/90 border border-white/25 px-3 py-1.5 flex flex-col justify-center text-white shadow">
+            <span class="text-[8px] font-extrabold uppercase tracking-wider text-amber-300">CUERPO TÉCNICO Y PLANTILLA</span>
             <p class="font-display font-bold text-xs uppercase leading-tight mt-0.5">Real Sporting de Gijón</p>
-            <p class="text-[8.5px] text-white/85 leading-tight mt-0.5">El Molinón - Enrique Castro 'Quini'</p>
+            <p class="text-[8px] text-white/85 leading-tight mt-0.5">El Molinón - Enrique Castro 'Quini'</p>
           </div>
-          ${players.map(c => c ? renderStickerCardHtml(c, 'w-[92px] h-[132px] sm:w-[106px] sm:h-[151px] aspect-[744/1063]') : '<div></div>').join('')}
+          ${players.map(c => c ? renderStickerCardHtml(c, 'h-full max-h-full w-auto max-w-full aspect-[744/1063]') : '<div></div>').join('')}
         `;
       } else if (page.layout === 'grid2x3') {
-        // Páginas 5, 6, 7 y 8: 6 cromos (2 filas x 3 columnas) de jugadores actuales (744x1063)
-        grid.className = "relative z-10 flex-1 min-h-0 px-1.5 py-1 grid grid-cols-3 grid-rows-2 gap-1 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-2.5 py-1.5 grid grid-cols-3 grid-rows-2 gap-2 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
-          return card ? renderStickerCardHtml(card, 'w-[104px] h-[149px] sm:w-[122px] sm:h-[173px] aspect-[744/1063]') : '<div></div>';
+          return card ? renderStickerCardHtml(card, 'h-full max-h-full w-auto max-w-full aspect-[744/1063]') : '<div></div>';
         }).join('');
       } else if (page.layout === 'grid4x2') {
-        // Página 10 y 11: 8 cromos de partidos en la UEFA (4 filas x 2 columnas horizontales 1063x744)
-        grid.className = "relative z-10 flex-1 min-h-0 px-2 py-1 grid grid-cols-2 grid-rows-4 gap-1 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-3 py-1 grid grid-cols-2 grid-rows-4 gap-1.5 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
-          return card ? renderStickerCardHtml(card, 'w-[146px] h-[102px] sm:w-[166px] sm:h-[117px] aspect-[1063/744]') : '<div></div>';
+          return card ? renderStickerCardHtml(card, 'h-full max-h-full w-auto max-w-full aspect-[1063/744]') : '<div></div>';
         }).join('');
       } else if (page.layout === 'grid3x2') {
-        // Hojas especiales: 6 cromos (3 filas x 2 columnas horizontales 1063x744)
-        grid.className = "relative z-10 flex-1 min-h-0 px-2 py-1.5 grid grid-cols-2 grid-rows-3 gap-1.5 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-3 py-1.5 grid grid-cols-2 grid-rows-3 gap-2 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
-          return card ? renderStickerCardHtml(card, 'w-[158px] h-[110px] sm:w-[181px] sm:h-[126px] aspect-[1063/744]') : '<div></div>';
+          return card ? renderStickerCardHtml(card, 'h-full max-h-full w-auto max-w-full aspect-[1063/744]') : '<div></div>';
         }).join('');
       } else if (page.layout === 'headerAnd6') {
-        // Página 12: encabezado en la primera fila y 6 jugadores de +100 partidos (744x1063)
-        grid.className = "relative z-10 flex-1 min-h-0 px-1.5 py-1 grid grid-cols-3 grid-rows-3 gap-1 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-2.5 py-1 grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center";
         grid.innerHTML = `
-          <div class="col-span-3 w-full h-[104px] sm:h-[118px] rounded-xl bg-gradient-to-r from-[#5c0612] via-[#8f091d] to-[#5c0612] border border-white/30 px-3 py-2 flex items-center justify-between text-white shadow-md">
-            <div>
-              <span class="text-[8.5px] font-extrabold uppercase tracking-widest text-amber-300">CLUB DE LOS CENTENARIOS</span>
-              <h3 class="font-display font-bold text-sm uppercase leading-tight">Más de 100 Partidos Oficiales</h3>
-              <p class="text-[8.5px] text-white/85 leading-tight mt-0.5">Leyendas históricas que superaron el centenar de encuentros rojiblancos.</p>
+          <div class="col-span-3 w-full h-full rounded-xl bg-gradient-to-r from-[#5c0612] via-[#8f091d] to-[#5c0612] border border-white/30 px-3 py-1.5 flex items-center justify-between text-white shadow-md">
+            <div class="min-w-0 pr-2">
+              <span class="text-[8px] font-extrabold uppercase tracking-widest text-amber-300">CLUB DE LOS CENTENARIOS</span>
+              <h3 class="font-display font-bold text-xs sm:text-sm uppercase leading-tight truncate">Más de 100 Partidos Oficiales</h3>
+              <p class="text-[8px] text-white/85 leading-tight mt-0.5 line-clamp-2">Leyendas históricas que superaron el centenar de encuentros rojiblancos.</p>
             </div>
-            <div class="w-10 h-10 rounded-full bg-white text-[#6e0616] font-display font-bold text-xs flex items-center justify-center shrink-0 shadow">
+            <div class="w-9 h-9 rounded-full bg-white text-[#6e0616] font-display font-bold text-xs flex items-center justify-center shrink-0 shadow">
               100+
             </div>
           </div>
           ${page.stickerIds.map(id => {
             const card = getCard(id);
-            return card ? renderStickerCardHtml(card, 'w-[92px] h-[132px] sm:w-[106px] sm:h-[151px] aspect-[744/1063]') : '<div></div>';
+            return card ? renderStickerCardHtml(card, 'h-full max-h-full w-auto max-w-full aspect-[744/1063]') : '<div></div>';
           }).join('')}
         `;
       } else {
-        // grid3x3 por defecto manteniendo proporción exacta 744x1063 (vertical) y 1063x744 (horizontal)
-        grid.className = "relative z-10 flex-1 min-h-0 px-1.5 py-1 grid grid-cols-3 grid-rows-3 gap-1 place-items-center";
+        grid.className = "relative z-10 flex-1 min-h-0 px-2.5 py-1 grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
           if (!card) return '<div></div>';
           const dimClasses = card.orientation === 'vertical'
-            ? 'w-[92px] h-[132px] sm:w-[106px] sm:h-[151px] aspect-[744/1063]'
-            : 'w-[123px] h-[86px] sm:w-[141px] sm:h-[99px] aspect-[1063/744]';
+            ? 'h-full max-h-full w-auto max-w-full aspect-[744/1063]'
+            : 'w-full max-w-full h-auto max-h-full aspect-[1063/744]';
           return renderStickerCardHtml(card, dimClasses);
         }).join('');
       }
@@ -1593,27 +1861,48 @@
       }
     }
 
+    function checkPageCompletionBonus(cardId) {
+      const pages = buildAlbumPages();
+      const pageIdx = pages.findIndex(p => p.stickerIds.includes(cardId));
+      if (pageIdx === -1 || state.completedPagesRewarded[pageIdx]) return;
+      const page = pages[pageIdx];
+      const allDone = page.stickerIds.every(id => !!state.pasted[id]);
+      if (allDone) {
+        state.completedPagesRewarded[pageIdx] = true;
+        state.coins += 50;
+        launchRojiblancoConfetti();
+        sfxSpecialGold();
+        showToast(`¡Hoja ${pageIdx + 1} completada! +50 PuxaCoins`);
+      }
+    }
+
     function pasteSingleSticker(id) {
       if ((state.owned[id] || 0) <= 0 || state.pasted[id]) return;
       state.pasted[id] = true;
       sfxStick();
+      checkPageCompletionBonus(id);
       checkCollectionCompletion();
       saveCurrentState();
       updateAllUI();
       const card = STICKER_COLLECTION.find(c => c.id === id);
-      if (card) showToast(`¡Pegado #${card.id} ${card.name}!`);
+      if (card && !state.completedPagesRewarded[state.currentPage]) {
+        showToast(`¡Pegado #${card.id} ${card.name}!`);
+      }
     }
 
     function pasteAllAvailableStickers() {
       let count = 0;
+      const newlyPastedIds = [];
       STICKER_COLLECTION.forEach(c => {
         if ((state.owned[c.id] || 0) > 0 && !state.pasted[c.id]) {
           state.pasted[c.id] = true;
+          newlyPastedIds.push(c.id);
           count++;
         }
       });
       if (count > 0) {
         sfxStick();
+        newlyPastedIds.forEach(id => checkPageCompletionBonus(id));
         checkCollectionCompletion();
         saveCurrentState();
         updateAllUI();
@@ -1628,13 +1917,23 @@
       }
       state.specialUnlocked = true;
       state.specialChampionPacks = 2;
+      launchRojiblancoConfetti();
       showToast('¡Álbum completado! Has desbloqueado 2 sobres especiales.');
+    }
+
+    function animatePageTurn(direction) {
+      const pageEl = document.getElementById('albumPageContainer');
+      if (!pageEl) return;
+      pageEl.classList.remove('page-flip-next', 'page-flip-prev');
+      void pageEl.offsetWidth;
+      pageEl.classList.add(direction === 'next' ? 'page-flip-next' : 'page-flip-prev');
     }
 
     function prevAlbumPage() {
       const pages = buildAlbumPages();
       state.currentPage = (state.currentPage - 1 + pages.length) % pages.length;
       sfxFlip();
+      animatePageTurn('prev');
       saveCurrentState();
       renderAlbumPage();
     }
@@ -1643,6 +1942,7 @@
       const pages = buildAlbumPages();
       state.currentPage = (state.currentPage + 1) % pages.length;
       sfxFlip();
+      animatePageTurn('next');
       saveCurrentState();
       renderAlbumPage();
     }
@@ -1652,6 +1952,7 @@
       if (pageIdx >= 0 && pageIdx < pages.length) {
         state.currentPage = pageIdx;
         sfxFlip();
+        animatePageTurn('next');
         saveCurrentState();
         renderAlbumPage();
       }
@@ -1671,30 +1972,30 @@
         if (!e.changedTouches || !e.changedTouches[0]) return;
         const dx = e.changedTouches[0].clientX - startX;
         const dy = e.changedTouches[0].clientY - startY;
-        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
           if (dx < 0) nextAlbumPage();
           else prevAlbumPage();
         }
       }, { passive: true });
     }
 
-    /* ---------------- SOBRES (5 CROMOS DE UNO EN UNO) Y PROBABILIDADES ---------------- */
+    /* ---------------- SOBRES (RASGAR + 5 CROMOS DE UNO EN UNO) ---------------- */
     let currentDrawnCards = [];
     let currentDrawnIndex = 0;
     let drawnNewFlags = [];
+    let packTornOpen = false;
+    let currentOpeningPackType = 'standard';
 
     function rollCardByOdds(packType) {
       const r = Math.random() * 100;
       let targetRarity = 'normal';
 
       if (packType === 'premium') {
-        // Normal 30%, Plata 30%, Holográfica 25%, Oro 15%
         if (r < 15) targetRarity = 'oro';
         else if (r < 40) targetRarity = 'holo';
         else if (r < 70) targetRarity = 'plata';
         else targetRarity = 'normal';
       } else {
-        // Estándar: Normal 60%, Plata 25%, Holográfica 12%, Oro 3%
         if (r < 3) targetRarity = 'oro';
         else if (r < 15) targetRarity = 'holo';
         else if (r < 40) targetRarity = 'plata';
@@ -1708,9 +2009,9 @@
     }
 
     function openPack(packType) {
+      currentOpeningPackType = packType;
       if (packType === 'standard') {
         if (state.specialChampionPacks > 0) {
-          // Entregar los 10 cromos especiales en 2 sobres de 5
           state.specialChampionPacks--;
           const startId = state.specialChampionPacks === 1 ? 225 : 230;
           currentDrawnCards = STICKER_COLLECTION.filter(c => c.id >= startId && c.id < startId + 5);
@@ -1731,9 +2032,88 @@
         return wasZero;
       });
       currentDrawnIndex = 0;
-      sfxPackOpen();
+      packTornOpen = false;
       saveCurrentState();
       updateAllUI();
+      renderPackTearStage();
+    }
+
+    function renderPackTearStage() {
+      const modal = document.getElementById('packRevealModal');
+      const grid = document.getElementById('drawnCardsGrid');
+      const subtitle = document.getElementById('revealPackSubtitle');
+      const title = document.getElementById('revealPackTitle');
+      const counterBadge = document.getElementById('revealPackCounterBadge');
+      const dotsBox = document.getElementById('packStepDots');
+      const actionBtn = document.getElementById('collectDrawnBtn');
+      modal.classList.remove('hidden');
+
+      const isPrem = currentOpeningPackType === 'premium';
+      if (subtitle) subtitle.textContent = isPrem ? 'SOBRE PREMIUM · 5 CROMOS' : 'SOBRE ESTÁNDAR · 5 CROMOS';
+      if (title) title.textContent = 'Desliza por la línea superior para rasgar';
+      if (counterBadge) counterBadge.textContent = 'SELLADO';
+      if (dotsBox) dotsBox.innerHTML = '';
+      if (actionBtn) {
+        actionBtn.innerHTML = `<i class="fa-solid fa-scissors text-xs"></i><span>Rasgar Sobre</span>`;
+      }
+
+      grid.innerHTML = `
+        <div class="w-[215px] h-[305px] rounded-2xl ${isPrem ? 'pack-foil-premium border-2 border-amber-400' : 'pack-foil-standard border-2 border-white/30'} flex flex-col justify-between overflow-hidden shadow-2xl relative">
+          <div class="pack-crimp-top h-3 w-full"></div>
+
+          <!-- Zona de rasgado interactivo -->
+          <div id="tearStripZone" class="relative h-12 bg-black/35 border-y-2 border-dashed border-amber-300 flex items-center justify-center px-3 cursor-ew-resize touch-none">
+            <div id="tearProgressFill" class="absolute inset-y-0 left-0 bg-amber-400/35 w-0 transition-all duration-75"></div>
+            <span class="relative z-10 text-[10px] font-display font-bold uppercase tracking-wider text-amber-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-scissors"></i> Desliza aquí para abrir <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center p-4 text-center">
+            <div class="w-20 h-20 rounded-full bg-white p-2 shadow-xl mb-3 flex items-center justify-center">
+              <i class="fa-solid ${isPrem ? 'fa-crown text-amber-500' : 'fa-shield-halved text-[#8f091d]'} text-3xl"></i>
+            </div>
+            <h4 class="font-display font-bold text-lg uppercase text-white">${isPrem ? 'Sobre Premium' : 'Sobre Oficial'}</h4>
+            <p class="text-[11px] text-white/80 mt-1">Contiene 5 cromos del Real Sporting</p>
+          </div>
+
+          <div class="pack-crimp-bottom h-3 w-full"></div>
+        </div>
+      `;
+
+      const tearZone = document.getElementById('tearStripZone');
+      const fill = document.getElementById('tearProgressFill');
+      if (!tearZone) return;
+
+      let startX = null;
+      const onStart = (x) => { startX = x; };
+      const onMove = (x) => {
+        if (startX === null || packTornOpen) return;
+        const pct = Math.min(100, Math.max(0, ((x - startX) / 150) * 100));
+        if (fill) fill.style.width = `${pct}%`;
+        if (pct >= 75) {
+          completePackTear();
+        }
+      };
+      const onEnd = () => {
+        if (!packTornOpen && fill) fill.style.width = '0%';
+        startX = null;
+      };
+
+      tearZone.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
+      tearZone.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
+      tearZone.addEventListener('touchend', onEnd, { passive: true });
+      tearZone.addEventListener('mousedown', (e) => onStart(e.clientX));
+      window.addEventListener('mousemove', (e) => { if (startX !== null) onMove(e.clientX); });
+      window.addEventListener('mouseup', () => { if (startX !== null) onEnd(); });
+    }
+
+    function completePackTear() {
+      if (packTornOpen) return;
+      packTornOpen = true;
+      sfxPackOpen();
+      const title = document.getElementById('revealPackTitle');
+      if (title) title.textContent = 'Toca para ampliar · Desliza para pasar';
       renderPackRevealModal();
     }
 
@@ -1819,20 +2199,20 @@
       const isHolo = card.rarity === 'holo';
 
       const sizeClass = isVertical
-        ? 'w-[196px] h-[280px] aspect-[744/1063]'
-        : 'w-[260px] h-[182px] aspect-[1063/744]';
+        ? 'w-[186px] h-[266px] aspect-[744/1063]'
+        : 'w-[248px] h-[174px] aspect-[1063/744]';
 
       const specialGlowClass = isGold ? 'special-oro-effect' : (isHolo ? 'special-holo-effect' : '');
 
       const specialBannerHtml = isGold
-        ? `<div class="mb-2.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-300 text-slate-950 font-display font-bold text-xs uppercase tracking-wider shadow-lg flex items-center gap-1.5 animate-bounce">
+        ? `<div class="mb-2 px-3 py-1 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-300 text-slate-950 font-display font-bold text-xs uppercase tracking-wider shadow-lg flex items-center gap-1.5 animate-bounce">
              <i class="fa-solid fa-crown"></i> ¡CROMO DE ORO! <i class="fa-solid fa-crown"></i>
            </div>`
         : isHolo
-        ? `<div class="mb-2.5 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-400 via-sky-300 to-purple-400 text-slate-950 font-display font-bold text-xs uppercase tracking-wider shadow-lg flex items-center gap-1.5 animate-pulse">
+        ? `<div class="mb-2 px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-400 via-sky-300 to-purple-400 text-slate-950 font-display font-bold text-xs uppercase tracking-wider shadow-lg flex items-center gap-1.5 animate-pulse">
              <i class="fa-solid fa-wand-magic-sparkles"></i> ¡CROMO HOLOGRÁFICO! <i class="fa-solid fa-wand-magic-sparkles"></i>
            </div>`
-        : `<div class="mb-2.5 px-3 py-0.5 rounded-full bg-white/10 text-white/85 font-display font-bold text-[10px] uppercase tracking-wider">
+        : `<div class="mb-2 px-3 py-0.5 rounded-full bg-white/10 text-white/85 font-display font-bold text-[10px] uppercase tracking-wider">
              ${card.category} · ${card.rarity.toUpperCase()}
            </div>`;
 
@@ -1887,10 +2267,10 @@
             </span>
           </div>
         </div>
-        <div class="mt-3 text-center">
+        <div class="mt-2.5 text-center">
           <p class="font-display font-bold text-sm uppercase text-white tracking-wide">#${String(card.id).padStart(3, '0')} · ${card.name}</p>
-          <p class="text-[10.5px] text-white/75 mt-0.5 flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-hand-pointer"></i> Toca el cromo para ampliar · Desliza a un lado para seguir
+          <p class="text-[10px] text-white/75 mt-0.5">
+            Toca el cromo para ampliar · Desliza a un lado para seguir
           </p>
         </div>
       `;
@@ -1948,6 +2328,10 @@
     }
 
     function nextDrawnCardOrClose() {
+      if (!packTornOpen) {
+        completePackTear();
+        return;
+      }
       if (currentDrawnIndex < currentDrawnCards.length - 1) {
         currentDrawnIndex++;
         renderPackRevealModal();
@@ -2003,7 +2387,7 @@
         timerEl.textContent = '¡1 sobre gratis disponible ahora!';
         timerEl.className = 'text-[10px] text-[#7a0819] font-bold truncate';
         btn.disabled = false;
-        btn.className = 'bg-[#7a0819] hover:bg-[#990b20] text-white font-display font-bold uppercase text-[11px] px-3 py-2 rounded-xl shadow shrink-0 active:scale-95';
+        btn.className = 'bg-[#7a0819] hover:bg-[#990b20] text-white font-display font-bold uppercase text-[11px] px-3 py-1.5 rounded-xl shadow shrink-0 active:scale-95';
         if (kioskoBadge) kioskoBadge.classList.remove('hidden');
       } else {
         const rem = TWELVE_HOURS_MS - elapsed;
@@ -2013,9 +2397,23 @@
         timerEl.textContent = `Siguiente en ${String(hrs).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
         timerEl.className = 'text-[10px] text-slate-500 font-semibold truncate';
         btn.disabled = true;
-        btn.className = 'bg-slate-200 text-slate-500 font-display font-bold uppercase text-[11px] px-3 py-2 rounded-xl shrink-0 cursor-not-allowed';
+        btn.className = 'bg-slate-200 text-slate-500 font-display font-bold uppercase text-[11px] px-3 py-1.5 rounded-xl shrink-0 cursor-not-allowed';
         if (kioskoBadge && state.standardPacks === 0 && state.specialChampionPacks === 0) {
           kioskoBadge.classList.add('hidden');
+        }
+      }
+
+      // Actualizar estado de la Ruleta de la Mareona (24h)
+      const wheelEl = document.getElementById('wheelStatusText');
+      if (wheelEl) {
+        const wElapsed = now - (state.lastWheelSpinTime || 0);
+        if (wElapsed >= TWENTY_FOUR_HOURS_MS) {
+          wheelEl.textContent = '¡1 tirada gratis disponible!';
+        } else {
+          const wRem = TWENTY_FOUR_HOURS_MS - wElapsed;
+          const wHrs = Math.floor(wRem / 3600000);
+          const wMins = Math.floor((wRem % 3600000) / 60000);
+          wheelEl.textContent = `Próxima tirada en ${wHrs}h ${wMins}m`;
         }
       }
     }
@@ -2029,6 +2427,264 @@
       saveCurrentState();
       updateAllUI();
       showToast('¡Has reclamado 1 Sobre Gratis!');
+    }
+
+    /* ---------------- CÓDIGOS PROMOCIONALES / PEÑAS ---------------- */
+    const PROMO_CODES = {
+      PUXASPORTING: { coins: 150, packs: 1, msg: '¡Código PUXASPORTING: +150 PuxaCoins y 1 Sobre!' },
+      MOLINON1908: { coins: 200, packs: 0, msg: '¡Código MOLINON1908: +200 PuxaCoins!' },
+      MAREO: { coins: 100, packs: 1, msg: '¡Código MAREO: +100 PuxaCoins y 1 Sobre!' },
+      QUINI9: { coins: 250, packs: 1, msg: '¡Eterno Quini: +250 PuxaCoins y 1 Sobre!' },
+      MAREONA: { coins: 150, packs: 0, msg: '¡La Mareona: +150 PuxaCoins!' }
+    };
+
+    function redeemPromoCode() {
+      const input = document.getElementById('promoCodeInput');
+      if (!input) return;
+      const code = input.value.trim().toUpperCase();
+      if (!code) {
+        showToast('Introduce un código promocional.');
+        return;
+      }
+      if (state.redeemedCodes[code]) {
+        showToast('Este código ya fue canjeado.');
+        return;
+      }
+      const reward = PROMO_CODES[code];
+      if (!reward) {
+        showToast('Código no válido.');
+        return;
+      }
+      state.redeemedCodes[code] = true;
+      state.coins += reward.coins;
+      state.standardPacks += reward.packs;
+      input.value = '';
+      sfxSpecialGold();
+      saveCurrentState();
+      updateAllUI();
+      showToast(reward.msg);
+    }
+
+    /* ---------------- RULETA DE LA MAREONA ---------------- */
+    let wheelSpinning = false;
+    function openWheelModal() {
+      document.getElementById('wheelModal').classList.remove('hidden');
+    }
+    function closeWheelModal() {
+      document.getElementById('wheelModal').classList.add('hidden');
+    }
+
+    function spinMareonaWheel() {
+      if (wheelSpinning) return;
+      const now = Date.now();
+      if (now - (state.lastWheelSpinTime || 0) < TWENTY_FOUR_HOURS_MS) {
+        showToast('Ya usaste tu tirada gratis de hoy.');
+        return;
+      }
+      wheelSpinning = true;
+      const disk = document.getElementById('mareonaWheelDisk');
+      const resLabel = document.getElementById('wheelResultLabel');
+      const prizes = [
+        { label: '+100 PuxaCoins', apply: () => { state.coins += 100; } },
+        { label: '+1 Sobre Estándar', apply: () => { state.standardPacks += 1; } },
+        { label: '+250 PuxaCoins', apply: () => { state.coins += 250; } },
+        { label: '+50 PuxaCoins', apply: () => { state.coins += 50; } },
+        { label: '+150 PuxaCoins', apply: () => { state.coins += 150; } },
+        { label: '+2 Sobres Estándar', apply: () => { state.standardPacks += 2; } }
+      ];
+      const chosen = prizes[Math.floor(Math.random() * prizes.length)];
+      const deg = 1440 + Math.floor(Math.random() * 360);
+      if (disk) disk.style.transform = `rotate(${deg}deg)`;
+      sfxFlip();
+
+      setTimeout(() => {
+        state.lastWheelSpinTime = Date.now();
+        chosen.apply();
+        wheelSpinning = false;
+        if (resLabel) resLabel.textContent = `¡Has ganado: ${chosen.label}!`;
+        sfxSpecialGold();
+        launchRojiblancoConfetti();
+        saveCurrentState();
+        updateAllUI();
+        showToast(`¡Premio: ${chosen.label}!`);
+      }, 2650);
+    }
+
+    /* ---------------- PORTADA, CONTRAPORTADA, LISTA 1-224, LOGROS Y BACKUP ---------------- */
+    function openCoverModal() {
+      let pasted = 0;
+      for (let i = 1; i <= TOTAL_BASE_STICKERS; i++) if (state.pasted[i]) pasted++;
+      const el = document.getElementById('coverProgressSummary');
+      if (el) el.textContent = `${pasted} / ${TOTAL_BASE_STICKERS} Cromos Pegados`;
+      document.getElementById('coverModal').classList.remove('hidden');
+    }
+    function closeCoverModal() {
+      state.coverSeen = true;
+      saveCurrentState();
+      document.getElementById('coverModal').classList.add('hidden');
+    }
+
+    function openBackCoverModal() {
+      let pasted = 0, oro = 0, holo = 0, plata = 0, normal = 0;
+      for (let i = 1; i <= TOTAL_BASE_STICKERS; i++) {
+        if (state.pasted[i]) {
+          pasted++;
+          const c = STICKER_COLLECTION.find(x => x.id === i);
+          if (c?.rarity === 'oro') oro++;
+          else if (c?.rarity === 'holo') holo++;
+          else if (c?.rarity === 'plata') plata++;
+          else normal++;
+        }
+      }
+      const pct = Math.round((pasted / TOTAL_BASE_STICKERS) * 100);
+      const body = document.getElementById('backCoverStatsBody');
+      if (body) {
+        body.innerHTML = `
+          <div class="bg-black/30 rounded-xl p-3 text-center border border-white/15">
+            <div class="font-display font-bold text-2xl text-amber-300">${pct}%</div>
+            <div class="text-[10px] uppercase tracking-wider text-white/80">${pasted} de ${TOTAL_BASE_STICKERS} cromos pegados</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-white/10 rounded-xl p-2 flex justify-between"><span>Oro</span><span class="font-bold text-amber-300">${oro}</span></div>
+            <div class="bg-white/10 rounded-xl p-2 flex justify-between"><span>Holográficos</span><span class="font-bold text-fuchsia-300">${holo}</span></div>
+            <div class="bg-white/10 rounded-xl p-2 flex justify-between"><span>Plata</span><span class="font-bold text-sky-300">${plata}</span></div>
+            <div class="bg-white/10 rounded-xl p-2 flex justify-between"><span>Normales</span><span class="font-bold text-white">${normal}</span></div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-2 flex justify-between">
+            <span>Hojas completadas</span>
+            <span class="font-bold text-emerald-300">${Object.keys(state.completedPagesRewarded).length} / 27</span>
+          </div>
+        `;
+      }
+      document.getElementById('backCoverModal').classList.remove('hidden');
+    }
+    function closeBackCoverModal() {
+      document.getElementById('backCoverModal').classList.add('hidden');
+    }
+
+    function openChecklistModal() {
+      const grid = document.getElementById('checklistNumbersGrid');
+      const pages = buildAlbumPages();
+      if (grid) {
+        let html = '';
+        for (let id = 1; id <= TOTAL_BASE_STICKERS; id++) {
+          const isPasted = !!state.pasted[id];
+          const isReady = !isPasted && (state.owned[id] || 0) > 0;
+          const cls = isPasted
+            ? 'bg-emerald-500 text-slate-950 font-bold'
+            : isReady
+            ? 'bg-amber-400 text-slate-950 font-bold'
+            : 'bg-white/10 text-white/75 hover:bg-white/20';
+          html += `<button onclick="jumpToStickerNumber(${id})" class="py-1.5 rounded-lg font-display text-[10px] ${cls}">${id}</button>`;
+        }
+        grid.innerHTML = html;
+      }
+      document.getElementById('checklistModal').classList.remove('hidden');
+    }
+    function closeChecklistModal() {
+      document.getElementById('checklistModal').classList.add('hidden');
+    }
+    function jumpToStickerNumber(id) {
+      const pages = buildAlbumPages();
+      const idx = pages.findIndex(p => p.stickerIds.includes(id));
+      closeChecklistModal();
+      switchMainTab('album');
+      if (idx !== -1) jumpToPage(idx);
+    }
+
+    function getAchievementsList() {
+      let pastedTotal = 0;
+      let goldPasted = 0;
+      for (let i = 1; i <= TOTAL_BASE_STICKERS; i++) {
+        if (state.pasted[i]) {
+          pastedTotal++;
+          const c = STICKER_COLLECTION.find(x => x.id === i);
+          if (c?.rarity === 'oro') goldPasted++;
+        }
+      }
+      const shieldComplete = [19, 20, 21, 22, 23, 24, 25, 26, 27].every(id => !!state.pasted[id]);
+      const molinonComplete = [1, 2, 3, 4, 5, 6, 7, 8, 9].every(id => !!state.pasted[id]);
+      const pagesDone = Object.keys(state.completedPagesRewarded).length;
+
+      return [
+        { id: 'first_page', title: 'Primera Hoja Llena', desc: 'Completa cualquier página del álbum', reward: 100, done: pagesDone >= 1 },
+        { id: 'molinon_100', title: 'Templo de El Molinón', desc: 'Pega los 9 cromos de El Molinón', reward: 150, done: molinonComplete },
+        { id: 'shield_mosaic', title: 'Escudo del Sporting', desc: 'Completa el mosaico de 9 piezas del escudo', reward: 200, done: shieldComplete },
+        { id: 'pasted_25', title: 'Coleccionista Novato', desc: 'Pega 25 cromos en tu álbum', reward: 100, done: pastedTotal >= 25 },
+        { id: 'pasted_100', title: 'Centenario Rojiblanco', desc: 'Pega 100 cromos en tu álbum', reward: 250, done: pastedTotal >= 100 },
+        { id: 'gold_5', title: 'Fiebre del Oro', desc: 'Pega 5 cromos de rareza Oro', reward: 200, done: goldPasted >= 5 }
+      ];
+    }
+
+    function openAchievementsModal() {
+      const container = document.getElementById('achievementsListContainer');
+      const list = getAchievementsList();
+      if (container) {
+        container.innerHTML = list.map(a => {
+          const claimed = !!state.claimedAchievements[a.id];
+          let actionHtml = `<span class="text-[9.5px] text-white/50 font-bold">Bloqueado</span>`;
+          if (claimed) {
+            actionHtml = `<span class="text-[9.5px] text-emerald-300 font-bold"><i class="fa-solid fa-check"></i> Reclamado</span>`;
+          } else if (a.done) {
+            actionHtml = `<button onclick="claimAchievement('${a.id}', ${a.reward})" class="bg-amber-400 text-slate-950 font-display font-bold uppercase text-[10px] px-2.5 py-1 rounded-lg shadow active:scale-95">+${a.reward}</button>`;
+          }
+          return `
+            <div class="bg-black/30 border ${a.done ? 'border-amber-400/50' : 'border-white/10'} rounded-xl p-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h4 class="font-display font-bold text-xs uppercase text-white truncate">${a.title}</h4>
+                <p class="text-[10px] text-white/75 leading-tight">${a.desc}</p>
+              </div>
+              <div class="shrink-0">${actionHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('achievementsModal').classList.remove('hidden');
+    }
+    function closeAchievementsModal() {
+      document.getElementById('achievementsModal').classList.add('hidden');
+    }
+    function claimAchievement(id, reward) {
+      if (state.claimedAchievements[id]) return;
+      state.claimedAchievements[id] = true;
+      state.coins += reward;
+      sfxSpecialGold();
+      saveCurrentState();
+      updateAllUI();
+      openAchievementsModal();
+      showToast(`¡Logro reclamado: +${reward} PuxaCoins!`);
+    }
+
+    function openBackupModal() {
+      const box = document.getElementById('backupCodeBox');
+      if (box) box.value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      document.getElementById('backupModal').classList.remove('hidden');
+    }
+    function closeBackupModal() {
+      document.getElementById('backupModal').classList.add('hidden');
+    }
+    function copyBackupCode() {
+      const box = document.getElementById('backupCodeBox');
+      if (!box) return;
+      box.select();
+      document.execCommand('copy');
+      showToast('¡Código de progreso copiado!');
+    }
+    function restoreBackupCode() {
+      const box = document.getElementById('backupCodeBox');
+      if (!box || !box.value.trim()) return;
+      try {
+        const jsonStr = decodeURIComponent(escape(atob(box.value.trim())));
+        const parsed = JSON.parse(jsonStr);
+        if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+        state = { ...state, ...parsed };
+        saveCurrentState();
+        updateAllUI();
+        closeBackupModal();
+        showToast('¡Progreso restaurado correctamente!');
+      } catch (e) {
+        showToast('El código pegado no es válido.');
+      }
     }
 
     /* ---------------- TRIVIAL ROJIBLANCO (LECTURA EXTERNA JSON) ---------------- */
@@ -2140,7 +2796,6 @@
         else badgeEl.classList.add('hidden');
       }
 
-      // Render píldoras 1..5
       progressPills.innerHTML = state.trivia.questionIds.map((qId, idx) => {
         const qObj = TRIVIA_BANK.find(item => item.id === qId);
         const userAns = state.trivia.answers[idx];
@@ -2323,7 +2978,7 @@
       showToast(`¡Vendidos ${totalExtra} repes por +${gained} PuxaCoins!`);
     }
 
-    /* ---------------- DETALLE DE CROMO Y URL PERSONALIZADA ---------------- */
+    /* ---------------- DETALLE DE CROMO Y ESTADÍSTICAS ---------------- */
     let activeDetailCardId = null;
 
     function formatBirthDateDDMMYYYY(rawDate) {
@@ -2519,7 +3174,6 @@
     }
 
     function updateAllUI() {
-      // Progreso del álbum
       const totalGoal = state.specialUnlocked ? 234 : TOTAL_BASE_STICKERS;
       let pastedCount = 0;
       for (let id = 1; id <= totalGoal; id++) {
@@ -2531,7 +3185,6 @@
       if (barEl) barEl.style.width = `${pct}%`;
       if (txtEl) txtEl.textContent = `${pastedCount}/${totalGoal}`;
 
-      // Monedas y sobres
       const coinsEl = document.getElementById('coinsCount');
       if (coinsEl) coinsEl.textContent = state.coins;
 
@@ -2541,7 +3194,6 @@
       if (kioskoAvailEl) kioskoAvailEl.textContent = totalPacks;
       if (stdBadgeEl) stdBadgeEl.textContent = totalPacks;
 
-      // Barra rápida de cromos sin pegar
       let unpastedCount = 0;
       STICKER_COLLECTION.forEach(c => {
         if ((state.owned[c.id] || 0) > 0 && !state.pasted[c.id]) unpastedCount++;
@@ -2557,7 +3209,6 @@
         }
       }
 
-      // Badge de repetidos en navegación
       const dups = getDuplicatesList();
       const totalExtra = dups.reduce((acc, item) => acc + item.extra, 0);
       const repesBadge = document.getElementById('repesNavBadge');
@@ -2568,6 +3219,14 @@
         } else {
           repesBadge.classList.add('hidden');
         }
+      }
+
+      // Indicador de logros pendientes de reclamar
+      const achDot = document.getElementById('achievementsHeaderDot');
+      if (achDot) {
+        const hasUnclaimed = getAchievementsList().some(a => a.done && !state.claimedAchievements[a.id]);
+        if (hasUnclaimed) achDot.classList.remove('hidden');
+        else achDot.classList.add('hidden');
       }
 
       updateFreePackTimer();
@@ -2591,20 +3250,13 @@
     }
 
     /* ---------------- INICIALIZACIÓN ---------------- */
-    function fitPortrait916Shell() {
-      const shell = document.getElementById('appShell');
-      if (!shell) return;
-      shell.style.width = '100%';
-      shell.style.height = '100%';
-    }
-
-    window.addEventListener('resize', fitPortrait916Shell);
-
     window.addEventListener('DOMContentLoaded', () => {
-      fitPortrait916Shell();
       loadSavedState();
       initSwipeGestures();
       updateAllUI();
+      if (!state.coverSeen) {
+        openCoverModal();
+      }
       setInterval(updateFreePackTimer, 1000);
       discoverGitHubStickerFiles();
       loadTriviaBankFromJson();
