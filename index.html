@@ -406,23 +406,26 @@
     <!-- MODAL 2: APERTURA DE SOBRE (RASGAR + 1 A 1 CON EFECTOS ORO/HOLO) -->
     <div id="packOpeningModal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4">
       <div id="packTearStage" class="w-full max-w-xs flex flex-col items-center text-center">
-        <div class="text-xs font-black uppercase tracking-widest text-amber-300 mb-2">Desliza para rasgar el sobre</div>
-        <div id="packEnvelope" class="relative w-56 h-80 rounded-2xl bg-gradient-to-b from-[#c8102e] via-[#8c0b20] to-[#4a0510] border-2 border-amber-300 shadow-2xl flex flex-col justify-between overflow-hidden">
-          <div id="tearStrip" class="relative h-14 bg-amber-400 text-red-950 flex items-center justify-center gap-1.5 font-black text-xs uppercase tracking-wider border-b-2 border-dashed border-red-900 cursor-pointer touch-none">
-            <i data-lucide="scissors" class="w-4 h-4"></i>
-            <span>Desliza para abrir</span>
-            <div id="tearProgressBar" class="absolute left-0 top-0 bottom-0 bg-white/55 w-0 pointer-events-none"></div>
+        <div class="text-xs font-black uppercase tracking-widest text-amber-300 mb-3">Desliza sobre el sobre para abrirlo</div>
+        <div id="packEnvelope" class="relative w-64 h-[355px] flex flex-col items-center justify-between select-none touch-none">
+          <!-- Barra superior de corte interactiva -->
+          <div id="tearStrip" class="relative z-20 w-full h-11 rounded-xl bg-amber-400 text-red-950 flex items-center justify-center gap-1.5 font-black text-xs uppercase tracking-wider border-2 border-dashed border-red-900 shadow-lg cursor-grab active:cursor-grabbing overflow-hidden">
+            <i data-lucide="scissors" class="w-4 h-4 shrink-0"></i>
+            <span>Desliza para rasgar</span>
+            <div id="tearProgressBar" class="absolute left-0 top-0 bottom-0 bg-white/65 w-0 pointer-events-none transition-[width] duration-75"></div>
           </div>
 
-          <div class="p-4 flex-1 flex flex-col items-center justify-center">
-            <div class="w-16 h-16 rounded-full bg-white text-[#c8102e] font-black text-xl flex items-center justify-center border-2 border-amber-300 shadow-lg mb-2">
-              RSG
+          <!-- Imagen real del sobre (sobre_estandar.png o sobre_premium.png) -->
+          <div id="packArtContainer" class="relative flex-1 w-full my-2 flex items-center justify-center cursor-grab active:cursor-grabbing">
+            <img id="packArtImg" src="sobre_estandar.png" alt="Sobre" class="max-h-[245px] w-auto object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.85)] pointer-events-none transition-transform duration-150" onerror="this.style.display='none'; document.getElementById('packArtFallback').style.display='flex';" />
+            <div id="packArtFallback" class="hidden w-48 h-60 rounded-2xl bg-gradient-to-b from-[#c8102e] via-[#8c0b20] to-[#4a0510] border-2 border-amber-300 shadow-2xl flex-col items-center justify-center p-4">
+              <div class="w-14 h-14 rounded-full bg-white text-[#c8102e] font-black text-lg flex items-center justify-center border-2 border-amber-300 mb-2">RSG</div>
+              <div id="packTitleLabel" class="font-display text-base font-black text-white">SOBRE ESTÁNDAR</div>
+              <div class="text-[11px] text-amber-200 mt-1">5 Cromos Oficiales</div>
             </div>
-            <div id="packTitleLabel" class="font-display text-lg font-black text-white">SOBRE ESTÁNDAR</div>
-            <div class="text-[11px] text-amber-200 mt-1">5 Cromos Oficiales</div>
           </div>
 
-          <button onclick="completePackTear()" class="m-3 py-1.5 rounded-lg bg-black/35 text-[10px] font-bold text-white/85 uppercase">
+          <button onclick="completePackTear()" class="w-full py-2 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-bold text-amber-200 uppercase tracking-wide">
             O pulsa aquí para abrir
           </button>
         </div>
@@ -1643,7 +1646,20 @@
       currentRevealIdx = 0;
       packTorn = false;
 
-      document.getElementById("packTitleLabel").textContent = label;
+      const isPremium = type === "premium";
+      const packImg = document.getElementById("packArtImg");
+      const packFallback = document.getElementById("packArtFallback");
+      if (packImg) {
+        packImg.style.display = "block";
+        packImg.style.transform = "scale(1) rotate(0deg)";
+        packImg.src = isPremium ? "sobre_premium.png" : "sobre_estandar.png";
+      }
+      if (packFallback) {
+        packFallback.style.display = "none";
+      }
+
+      const titleLabel = document.getElementById("packTitleLabel");
+      if (titleLabel) titleLabel.textContent = label;
       document.getElementById("tearProgressBar").style.width = "0%";
       document.getElementById("packTearStage").classList.remove("hidden");
       document.getElementById("packRevealStage").classList.add("hidden");
@@ -1652,21 +1668,65 @@
     }
 
     function setupPackTearGesture() {
-      const strip = document.getElementById("tearStrip");
+      const envelope = document.getElementById("packEnvelope");
       const bar = document.getElementById("tearProgressBar");
+      const packImg = document.getElementById("packArtImg");
       let dragging = false;
       let startX = 0;
+      let startY = 0;
 
-      const onMove = clientX => {
-        if (!dragging || packTorn) return;
-        const pct = Math.min(100, Math.max(0, ((clientX - startX) / 170) * 100));
-        bar.style.width = `${pct}%`;
-        if (pct >= 88) completePackTear();
+      const startDrag = (x, y) => {
+        if (packTorn) return;
+        dragging = true;
+        startX = x;
+        startY = y;
       };
 
-      strip.addEventListener("pointerdown", e => { dragging = true; startX = e.clientX; });
-      window.addEventListener("pointermove", e => onMove(e.clientX));
-      window.addEventListener("pointerup", () => { dragging = false; });
+      const updateDrag = (x, y) => {
+        if (!dragging || packTorn) return;
+        const dist = Math.hypot(x - startX, y - startY);
+        const pct = Math.min(100, Math.max(0, (dist / 120) * 100));
+        bar.style.width = `${pct}%`;
+        if (packImg) {
+          const tilt = Math.max(-8, Math.min(8, (x - startX) * 0.06));
+          packImg.style.transform = `scale(${1 + pct * 0.0008}) rotate(${tilt}deg)`;
+        }
+        if (pct >= 85) {
+          dragging = false;
+          completePackTear();
+        }
+      };
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (!packTorn) {
+          bar.style.width = "0%";
+          if (packImg) packImg.style.transform = "scale(1) rotate(0deg)";
+        }
+      };
+
+      // Soporte unificado para táctil y ratón en toda el área del sobre
+      envelope.addEventListener("touchstart", e => {
+        if (e.target.closest("button")) return;
+        const t = e.touches[0];
+        startDrag(t.clientX, t.clientY);
+      }, { passive: true });
+
+      envelope.addEventListener("touchmove", e => {
+        if (!dragging) return;
+        const t = e.touches[0];
+        updateDrag(t.clientX, t.clientY);
+      }, { passive: true });
+
+      envelope.addEventListener("touchend", endDrag, { passive: true });
+
+      envelope.addEventListener("mousedown", e => {
+        if (e.target.closest("button")) return;
+        startDrag(e.clientX, e.clientY);
+      });
+      window.addEventListener("mousemove", e => updateDrag(e.clientX, e.clientY));
+      window.addEventListener("mouseup", endDrag);
     }
 
     function completePackTear() {
