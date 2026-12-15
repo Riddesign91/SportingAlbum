@@ -1013,11 +1013,109 @@
     }
 
     /* ---------------- ILUSTRACIÓN DE CROMOS ---------------- */
+    const LOCAL_STICKER_IMAGES_84_127 = {
+      84: "84_Quini.png",
+      85: "85_Castro.png",
+      86: "86_Ablanedo II.png",
+      87: "87_Mesa.png",
+      88: "88_Cundi.png",
+      89: "89_Ciriaco.png",
+      90: "90_Valdés.png",
+      91: "91_Redondo.png",
+      92: "92_Medina.png",
+      93: "93_Ortiz.png",
+      94: "94_Ferrero.png",
+      95: "95_Tamayo.png",
+      96: "96_Sastre.png",
+      97: "97_Canella.png",
+      98: "98_Molinucu.png",
+      99: "99_José Manuel.png",
+      100: "100_Churruca.png",
+      101: "101_Sánchez.png",
+      102: "102_Carmona.png",
+      103: "103_Maceda.png",
+      104: "104_Eloy.png",
+      105: "105_Abel.png",
+      106: "106_Lora.png",
+      107: "107_Cholo Dindurra.png",
+      108: "108_Pablo.png",
+      109: "109_Montes.png",
+      110: "110_Altisent.png",
+      111: "111_Puente.png",
+      112: "112_Sión.png",
+      113: "113_Cuéllar.png",
+      114: "114_Alonso.png",
+      115: "115_Lediakhov.png",
+      116: "116_Djurdjević.png",
+      117: "117_Biempica.png",
+      118: "118_Pocholo.png",
+      119: "119_Mariño.png",
+      120: "120_Esteban.png",
+      121: "121_Nacho Méndez.png",
+      122: "122_Uría.png",
+      123: "123_Doria.png",
+      124: "124_Barral.png",
+      125: "125_Abelardo.png",
+      126: "126_Bilić.png",
+      127: "127_Rosas.png"
+    };
+
+    function getFallbackCardVisualHtml(card, size = 'normal') {
+      const isLarge = size === 'large';
+      const iconSize = isLarge ? 'text-4xl' : 'text-lg';
+      if (card.type === 'player') {
+        return `
+          <div class="w-full h-full bg-gradient-to-b from-[#c4122d] to-[#7a091a] flex flex-col items-center justify-end relative overflow-hidden">
+            <div class="absolute inset-0 opacity-20 sporting-stripes"></div>
+            <div class="${isLarge ? 'w-12 h-12 mb-1' : 'w-5 h-5 mb-0.5'} rounded-full bg-amber-100 border border-slate-800 z-10"></div>
+            <div class="${isLarge ? 'w-24 h-16' : 'w-10 h-6'} rounded-t-xl sporting-stripes border-t-2 border-white z-10 flex items-center justify-center">
+              <span class="bg-[#0b1626] text-white font-display font-bold ${isLarge ? 'text-xs px-1.5' : 'text-[7px] px-1'} rounded">RSG</span>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="w-full h-full bg-gradient-to-br from-[#0b1626] via-[#1b2e4b] to-[#c4122d] flex items-center justify-center">
+          <i class="fa-solid fa-shield-halved ${iconSize} text-white drop-shadow"></i>
+        </div>
+      `;
+    }
+
+    function handleStickerImgError(imgEl, cardId, size) {
+      const step = parseInt(imgEl.dataset.step || '0', 10);
+      const card = STICKER_COLLECTION.find(c => c.id === cardId);
+      if (!card) return;
+      const cleanName = card.name.trim();
+      const candidates = [
+        `${cardId}_${cleanName}.png`,
+        `${cardId}_${cleanName}.jpg`,
+        `${cardId} ${cleanName}.png`,
+        `${cardId}-${cleanName}.png`,
+        `${cardId}.png`,
+        `${cardId}.jpg`,
+        `${cardId}.webp`
+      ];
+      if (step < candidates.length) {
+        imgEl.dataset.step = String(step + 1);
+        imgEl.src = encodeURI(candidates[step]);
+      } else {
+        const parent = imgEl.parentElement;
+        if (parent) {
+          parent.innerHTML = getFallbackCardVisualHtml(card, size);
+        }
+      }
+    }
+
     function getCardVisualHtml(card, size = 'normal') {
       const isLarge = size === 'large';
       const customUrl = state.customArt[card.id];
       if (customUrl) {
         return `<img src="${customUrl}" alt="${card.name}" class="w-full h-full object-cover" onerror="this.style.display='none'">`;
+      }
+
+      if (card.id >= 84 && card.id <= 127) {
+        const initialFile = LOCAL_STICKER_IMAGES_84_127[card.id] || `${card.id}_${card.name}.png`;
+        return `<img src="${encodeURI(initialFile)}" data-step="0" alt="${card.name}" class="w-full h-full object-cover" onerror="handleStickerImgError(this, ${card.id}, '${size}')">`;
       }
 
       const iconSize = isLarge ? 'text-4xl' : 'text-lg';
