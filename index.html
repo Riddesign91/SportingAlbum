@@ -1139,23 +1139,33 @@
       const underLowerNoAccent = lowerNoAccent.replace(/\s+/g, '_');
       const discovered = GITHUB_DISCOVERED_STICKERS[id];
 
-      const rarities = [card.rarity, 'plata', 'normal', 'oro', 'holo', 'bronce'];
+      // También probar solo el apellido o primera palabra (ej. "Cervigón" -> "cervigon", "Ablanedo II" -> "ablanedo")
+      const firstWord = underLowerNoAccent.split('_')[0];
+      const lastWord = underLowerNoAccent.split('_').pop();
+
+      const rarities = [...new Set([card.rarity, 'plata', 'oro', 'holo', 'normal', 'bronce'])];
       const nameVariants = [...new Set([
         underLowerNoAccent,
+        firstWord,
+        lastWord,
         underNoAccent,
         underLower,
         underName,
         lowerNoAccent,
         noAccentName
-      ])];
+      ])].filter(Boolean);
 
       const list = [];
-      if (discovered) list.push(discovered);
+      if (discovered) {
+        list.push(discovered);
+        list.push('./' + discovered);
+      }
 
       // Patrón principal en la raíz: 84_cromo_sporting_abel_plata.png
       for (const nv of nameVariants) {
         for (const r of rarities) {
           list.push(`${id}_cromo_sporting_${nv}_${r}.png`);
+          list.push(`./${id}_cromo_sporting_${nv}_${r}.png`);
           list.push(`${pad3}_cromo_sporting_${nv}_${r}.png`);
         }
         list.push(`${id}_cromo_sporting_${nv}.png`);
@@ -1224,7 +1234,7 @@
       if (card.id >= 84 && card.id <= 127) {
         const candidates = getStickerCandidateUrls(card);
         const initialFile = candidates[0] || `${card.id}_${card.name.trim()}.png`;
-        return `<img src="${encodeURI(initialFile)}" data-step="0" alt="${card.name}" class="w-full h-full object-cover" onerror="handleStickerImgError(this, ${card.id}, '${size}')">`;
+        return `<img src="${encodeURI(initialFile)}" data-step="0" alt="${card.name}" class="w-full h-full object-contain bg-transparent" onerror="handleStickerImgError(this, ${card.id}, '${size}')">`;
       }
 
       const iconSize = isLarge ? 'text-4xl' : 'text-lg';
@@ -1327,7 +1337,7 @@
         if (isPasted) {
           return `
             <div onclick="openCardDetailModal(${card.id})"
-              class="sticker-slot ${dimClasses} relative overflow-hidden cursor-pointer border border-white/15">
+              class="sticker-slot ${dimClasses} cursor-pointer relative overflow-hidden bg-transparent">
               ${getCardVisualHtml(card, 'normal')}
             </div>
           `;
@@ -1335,23 +1345,33 @@
         if (isOwned && !isPasted) {
           return `
             <div onclick="pasteSingleSticker(${card.id})"
-              class="sticker-slot sticker-ready-pulse ${dimClasses} bg-amber-100 border border-amber-400 flex flex-col items-center justify-center text-center cursor-pointer relative">
-              <span class="font-display font-bold text-xs text-slate-900 leading-none">#${card.id}</span>
-              <span class="bg-[#8f091d] text-white font-display font-bold text-[8px] uppercase px-1.5 py-0.5 rounded mt-1 shadow">
+              class="sticker-slot sticker-ready-pulse ${dimClasses} bg-amber-100/95 border border-amber-400 flex flex-col items-center justify-center text-center cursor-pointer relative">
+              <span class="font-display font-bold text-[10px] text-slate-900 leading-none">#${card.id}</span>
+              <span class="bg-[#8f091d] text-white font-display font-bold text-[7px] uppercase px-1 py-0.5 rounded mt-0.5 shadow">
                 PEGAR
               </span>
             </div>
           `;
         }
         return `
-          <div onclick="openCardDetailModal(${card.id})" class="${dimClasses} bg-white/90 border border-dashed border-[#8f091d]/50 flex flex-col items-center justify-center text-center cursor-pointer">
-            <span class="font-display font-bold text-sm text-[#8f091d]/75 leading-none">${card.id}</span>
-            <span class="text-[7px] font-bold uppercase text-slate-500 mt-0.5">Pieza ${(card.puzzleIndex || 0) + 1}/9</span>
+          <div onclick="openCardDetailModal(${card.id})"
+            class="${dimClasses} bg-white/85 border border-dashed border-[#8f091d]/40 flex flex-col items-center justify-center text-center cursor-pointer">
+            <span class="font-display font-bold text-xs text-[#8f091d]/60 leading-none">${card.id}</span>
           </div>
         `;
       }
 
       if (isPasted) {
+        const isFullArtworkSticker = card.id >= 84 && card.id <= 127 && !state.customArt[card.id];
+        if (isFullArtworkSticker) {
+          return `
+            <div onclick="openCardDetailModal(${card.id})"
+              class="sticker-slot ${dimClasses} rounded-lg shadow-md cursor-pointer relative overflow-hidden bg-transparent">
+              ${getCardVisualHtml(card, 'normal')}
+            </div>
+          `;
+        }
+
         const rarityClass = card.rarity === 'oro' ? 'rarity-oro holo-shimmer' :
                             card.rarity === 'holo' ? 'rarity-holo holo-shimmer' :
                             card.rarity === 'plata' ? 'rarity-plata' : 'bg-white border border-slate-300';
@@ -1448,56 +1468,56 @@
       const getCard = (id) => STICKER_COLLECTION.find(c => c.id === id);
 
       if (page.layout === 'puzzle3x3') {
-        // Página 3: 9 cromos juntos sin hueco formando el escudo actual en grande
+        // Página 3: 9 cromos juntos sin hueco formando el escudo actual en grande (744x1063)
         grid.className = "relative z-10 flex-1 min-h-0 px-4 py-2 flex items-center justify-center";
         grid.innerHTML = `
           <div class="grid grid-cols-3 grid-rows-3 gap-0 rounded-xl overflow-hidden shadow-2xl border-2 border-white bg-white/80">
             ${page.stickerIds.map(id => {
               const card = getCard(id);
-              return card ? renderStickerCardHtml(card, 'w-[76px] h-[98px]', true) : '';
+              return card ? renderStickerCardHtml(card, 'w-[70px] h-[100px] aspect-[744/1063]', true) : '';
             }).join('')}
           </div>
         `;
       } else if (page.layout === 'coachAnd6') {
-        // Página 4: Arriba a la izquierda el entrenador, debajo 2 filas x 3 jugadores actuales
+        // Página 4: Arriba a la izquierda el entrenador, debajo 2 filas x 3 jugadores actuales (744x1063)
         grid.className = "relative z-10 flex-1 min-h-0 px-3 py-1 grid grid-cols-3 grid-rows-3 gap-2 place-items-center";
         const coachCard = getCard(page.stickerIds[0]);
         const players = page.stickerIds.slice(1).map(getCard);
         grid.innerHTML = `
-          ${coachCard ? renderStickerCardHtml(coachCard, 'w-[68px] h-[92px]') : '<div></div>'}
-          <div class="col-span-2 w-full h-[92px] rounded-xl bg-[#4f0410]/90 border border-white/25 px-2.5 py-1.5 flex flex-col justify-center text-white shadow">
+          ${coachCard ? renderStickerCardHtml(coachCard, 'w-[66px] h-[94px] aspect-[744/1063]') : '<div></div>'}
+          <div class="col-span-2 w-full h-[94px] rounded-xl bg-[#4f0410]/90 border border-white/25 px-2.5 py-1.5 flex flex-col justify-center text-white shadow">
             <span class="text-[8.5px] font-extrabold uppercase tracking-wider text-amber-300">CUERPO TÉCNICO Y PLANTILLA</span>
             <p class="font-display font-bold text-xs uppercase leading-tight mt-0.5">Real Sporting de Gijón</p>
             <p class="text-[8.5px] text-white/85 leading-tight mt-0.5">El Molinón - Enrique Castro 'Quini'</p>
           </div>
-          ${players.map(c => c ? renderStickerCardHtml(c, 'w-[68px] h-[92px]') : '<div></div>').join('')}
+          ${players.map(c => c ? renderStickerCardHtml(c, 'w-[66px] h-[94px] aspect-[744/1063]') : '<div></div>').join('')}
         `;
       } else if (page.layout === 'grid2x3') {
-        // Páginas 5, 6, 7 y 8: 6 cromos (2 filas x 3 columnas) de jugadores actuales
+        // Páginas 5, 6, 7 y 8: 6 cromos (2 filas x 3 columnas) de jugadores actuales (744x1063)
         grid.className = "relative z-10 flex-1 min-h-0 px-3 py-3 grid grid-cols-3 grid-rows-2 gap-3 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
-          return card ? renderStickerCardHtml(card, 'w-[74px] h-[104px]') : '<div></div>';
+          return card ? renderStickerCardHtml(card, 'w-[74px] h-[106px] aspect-[744/1063]') : '<div></div>';
         }).join('');
       } else if (page.layout === 'grid4x2') {
-        // Página 10: 8 cromos de partidos en la UEFA (4 filas x 2 columnas horizontales)
+        // Página 10 y 11: 8 cromos de partidos en la UEFA (4 filas x 2 columnas horizontales 1063x744)
         grid.className = "relative z-10 flex-1 min-h-0 px-4 py-1 grid grid-cols-2 grid-rows-4 gap-1.5 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
-          return card ? renderStickerCardHtml(card, 'w-[116px] h-[64px]') : '<div></div>';
+          return card ? renderStickerCardHtml(card, 'w-[106px] h-[74px] aspect-[1063/744]') : '<div></div>';
         }).join('');
       } else if (page.layout === 'grid3x2') {
-        // Página 11 (y hojas especiales): 6 cromos (3 filas x 2 columnas horizontales)
+        // Hojas especiales: 6 cromos (3 filas x 2 columnas horizontales 1063x744)
         grid.className = "relative z-10 flex-1 min-h-0 px-4 py-2 grid grid-cols-2 grid-rows-3 gap-2.5 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
-          return card ? renderStickerCardHtml(card, 'w-[122px] h-[82px]') : '<div></div>';
+          return card ? renderStickerCardHtml(card, 'w-[116px] h-[81px] aspect-[1063/744]') : '<div></div>';
         }).join('');
       } else if (page.layout === 'headerAnd6') {
-        // Página 12: encabezado en la primera fila y 6 jugadores de +100 partidos (2x3 verticales)
+        // Página 12: encabezado en la primera fila y 6 jugadores de +100 partidos (744x1063)
         grid.className = "relative z-10 flex-1 min-h-0 px-3 py-1 grid grid-cols-3 grid-rows-3 gap-2 place-items-center";
         grid.innerHTML = `
-          <div class="col-span-3 w-full h-[86px] rounded-xl bg-gradient-to-r from-[#5c0612] via-[#8f091d] to-[#5c0612] border border-white/30 px-3 py-2 flex items-center justify-between text-white shadow-md">
+          <div class="col-span-3 w-full h-[88px] rounded-xl bg-gradient-to-r from-[#5c0612] via-[#8f091d] to-[#5c0612] border border-white/30 px-3 py-2 flex items-center justify-between text-white shadow-md">
             <div>
               <span class="text-[8.5px] font-extrabold uppercase tracking-widest text-amber-300">CLUB DE LOS CENTENARIOS</span>
               <h3 class="font-display font-bold text-sm uppercase leading-tight">Más de 100 Partidos Oficiales</h3>
@@ -1509,16 +1529,18 @@
           </div>
           ${page.stickerIds.map(id => {
             const card = getCard(id);
-            return card ? renderStickerCardHtml(card, 'w-[68px] h-[92px]') : '<div></div>';
+            return card ? renderStickerCardHtml(card, 'w-[66px] h-[94px] aspect-[744/1063]') : '<div></div>';
           }).join('')}
         `;
       } else {
-        // grid3x3 por defecto (Página 1 El Molinón, Página 2 Escudos, Página 9 Gestas, Páginas 13-29 +100 Partidos)
+        // grid3x3 por defecto manteniendo proporción exacta 744x1063 (vertical) y 1063x744 (horizontal)
         grid.className = "relative z-10 flex-1 min-h-0 px-3 py-1 grid grid-cols-3 grid-rows-3 gap-2 place-items-center";
         grid.innerHTML = page.stickerIds.map(id => {
           const card = getCard(id);
           if (!card) return '<div></div>';
-          const dimClasses = card.orientation === 'vertical' ? 'w-[68px] h-[92px]' : 'w-[94px] h-[68px]';
+          const dimClasses = card.orientation === 'vertical'
+            ? 'w-[66px] h-[94px] aspect-[744/1063]'
+            : 'w-[94px] h-[66px] aspect-[1063/744]';
           return renderStickerCardHtml(card, dimClasses);
         }).join('');
       }
@@ -1698,7 +1720,9 @@
       const renderSlot = (card, idx) => {
         const isRevealed = revealedFlags[idx];
         const isVertical = card.orientation === 'vertical';
-        const sizeClass = isVertical ? 'w-[84px] h-[112px]' : 'w-[104px] h-[78px]';
+        const sizeClass = isVertical
+          ? 'w-[82px] h-[117px] aspect-[744/1063]'
+          : 'w-[106px] h-[74px] aspect-[1063/744]';
 
         if (!isRevealed) {
           return `
@@ -1711,6 +1735,21 @@
         }
 
         const isNew = (state.owned[card.id] || 0) === 1;
+        const isFullArtworkSticker = card.id >= 84 && card.id <= 127 && !state.customArt[card.id];
+        if (isFullArtworkSticker) {
+          return `
+            <div class="${sizeClass} rounded-xl shadow-xl relative">
+              ${isNew
+                ? '<span class="absolute -top-2 -right-1 z-20 bg-emerald-500 text-slate-950 font-display font-bold text-[8px] px-1.5 py-0.5 rounded-full shadow">NUEVO</span>'
+                : '<span class="absolute -top-2 -right-1 z-20 bg-slate-800 text-amber-300 font-display font-bold text-[8px] px-1.5 py-0.5 rounded-full shadow">REPE</span>'
+              }
+              <div class="w-full h-full rounded-xl overflow-hidden">
+                ${getCardVisualHtml(card, 'normal')}
+              </div>
+            </div>
+          `;
+        }
+
         const rarityClass = card.rarity === 'oro' ? 'rarity-oro holo-shimmer' :
                             card.rarity === 'holo' ? 'rarity-holo holo-shimmer' :
                             card.rarity === 'plata' ? 'rarity-plata' : 'bg-white border border-slate-300';
@@ -2139,7 +2178,7 @@
       const isVert = card.orientation === 'vertical';
       const box = document.getElementById('detailCardArtwork');
       box.innerHTML = `
-        <div class="${isVert ? 'w-28 h-36' : 'w-40 h-28'} rounded-xl overflow-hidden border-2 border-amber-400 shadow-lg">
+        <div class="${isVert ? 'w-[112px] h-[160px] aspect-[744/1063]' : 'w-[160px] h-[112px] aspect-[1063/744]'} rounded-xl overflow-hidden border-2 border-amber-400 shadow-lg bg-black/20">
           ${getCardVisualHtml(card, 'large')}
         </div>
       `;
