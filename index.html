@@ -176,7 +176,7 @@
     <!-- CABECERA ROJO OSCURO CON ESCUDO OFICIAL DE GITHUB -->
     <header class="shrink-0 bg-gradient-to-r from-[#5a0613] via-[#7f0a1d] to-[#5a0613] border-b border-amber-400/35 px-2.5 py-2 flex items-center justify-between gap-1 z-30 shadow-lg">
       <div class="flex items-center gap-2 text-left">
-        <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center border border-amber-300/60 shadow-md shrink-0 overflow-hidden p-0.5">
+        <div class="w-9 h-9 flex items-center justify-center shrink-0 overflow-hidden">
           <img src="logo-sporting-gijon.png" alt="Real Sporting de Gijón" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           <span class="hidden w-full h-full items-center justify-center text-[10px] font-black text-amber-300">RSG</span>
         </div>
@@ -187,10 +187,10 @@
       </div>
 
       <div class="flex items-center gap-1">
-        <!-- Racha Diaria 7 Días -->
-        <button onclick="openStreakModal()" class="relative w-7 h-7 rounded-lg bg-black/30 hover:bg-black/45 border border-white/15 flex items-center justify-center text-white transition" title="Racha Diaria">
+        <!-- Recompensa Diaria 7 Días -->
+        <button onclick="openStreakModal()" class="relative w-7 h-7 rounded-lg bg-black/30 hover:bg-black/45 border border-white/15 flex items-center justify-center text-white transition" title="Recompensa Diaria">
           <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
-          <span id="streakDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 border border-[#2b050b]"></span>
+          <span id="streakDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-white border border-[#2b050b]"></span>
         </button>
 
         <!-- Pasar Lista -->
@@ -226,7 +226,7 @@
     <main class="flex-1 relative overflow-hidden flex flex-col">
       <!-- VISTA 1: ÁLBUM -->
       <section id="viewAlbum" class="flex-1 flex flex-col overflow-hidden">
-        <!-- Barra Superior de Navegación de Páginas (sin subtítulos y con nuevo formato de selección de página) -->
+        <!-- Barra Superior de Navegación de Páginas -->
         <div class="shrink-0 bg-[#3d0710] border-b border-amber-400/25 px-2.5 py-2 flex items-center justify-between gap-2 z-20">
           <button onclick="prevAlbumPage()" class="w-8 h-8 rounded-full bg-[#610b19] hover:bg-[#7d0e20] border border-white/15 active:scale-95 flex items-center justify-center text-white transition">
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
@@ -259,15 +259,6 @@
           <!-- Cuadrícula de Cromos -->
           <div id="stickersGrid" class="relative z-10 flex-1 w-full h-full flex items-center justify-center overflow-hidden"></div>
 
-          <!-- Pie de Hoja -->
-          <div class="relative z-10 shrink-0 pt-1 flex items-center justify-between text-[10px] font-bold text-white/95 drop-shadow">
-            <span id="pageCompletionLabel" class="bg-black/40 px-2 py-0.5 rounded-full">0 / 8 pegados</span>
-            <span class="bg-black/40 px-2 py-0.5 rounded-full text-amber-300 flex items-center gap-1">
-              <span>Desliza para pasar hoja</span>
-              <i data-lucide="arrow-right" class="w-3 h-3"></i>
-            </span>
-          </div>
-
           <!-- Esquina Doblada Interactiva -->
           <div onclick="nextAlbumPage()" class="page-corner-fold" title="Pasar a la siguiente página"></div>
         </div>
@@ -280,77 +271,66 @@
           <p class="text-[11px] text-amber-100/80">Adquiere sobres oficiales y completa tu álbum del Sporting</p>
         </div>
 
-        <!-- Sobre Gratis Cada 12h + Ruleta de la Mareona 24h -->
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="rounded-2xl bg-[#520915]/90 border border-emerald-500/35 p-3 flex flex-col justify-between shadow">
-            <div>
-              <div class="flex items-center gap-1 text-[10px] font-extrabold uppercase text-emerald-400">
-                <i data-lucide="gift" class="w-3.5 h-3.5"></i>
-                <span>Regalo 12h</span>
-              </div>
-              <div class="text-xs font-black text-white mt-1">Sobre Gratuito</div>
-              <p class="text-[10px] text-amber-100/75 mt-0.5">5 cromos oficiales cada 12 horas.</p>
+        <!-- Sobre Gratis Cada 12h -->
+        <div class="rounded-2xl bg-[#520915]/90 border border-white/20 p-3 flex items-center justify-between gap-3 shadow">
+          <div>
+            <div class="flex items-center gap-1 text-[10px] font-extrabold uppercase text-amber-300">
+              <i data-lucide="gift" class="w-3.5 h-3.5"></i>
+              <span>Regalo cada 12 horas</span>
             </div>
-            <button id="freePackBtn" onclick="claimFreePack()" class="mt-2.5 w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[11px] uppercase active:scale-95 transition">
-              Reclamar Gratis
-            </button>
+            <div class="text-sm font-black text-white mt-0.5">Sobre Gratuito</div>
+            <p class="text-[10px] text-amber-100/75">5 cromos oficiales sin coste.</p>
           </div>
-
-          <div class="rounded-2xl bg-[#520915]/90 border border-amber-500/35 p-3 flex flex-col justify-between shadow">
-            <div>
-              <div class="flex items-center gap-1 text-[10px] font-extrabold uppercase text-amber-400">
-                <i data-lucide="disc" class="w-3.5 h-3.5"></i>
-                <span>Tirada 24h</span>
-              </div>
-              <div class="text-xs font-black text-white mt-1">Ruleta Mareona</div>
-              <p class="text-[10px] text-amber-100/75 mt-0.5">Gana monedas o sobres gratis.</p>
-            </div>
-            <button id="wheelBtn" onclick="openWheelModal()" class="mt-2.5 w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] uppercase active:scale-95 transition">
-              Girar Ruleta
-            </button>
-          </div>
+          <button id="freePackBtn" onclick="claimFreePack()" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-white hover:bg-amber-100 text-[#7f0a1d] font-black text-[11px] uppercase active:scale-95 transition shadow">
+            Reclamar Gratis
+          </button>
         </div>
 
-        <!-- Sobres de Compra (Precio original restaurado: 100 Estándar / 300 Premium) -->
+        <!-- Sobres de Compra con imágenes grandes y botón de información (i) -->
         <div class="grid grid-cols-2 gap-2.5">
           <!-- Sobre Estándar -->
-          <div class="rounded-2xl bg-gradient-to-b from-[#c8102e] to-[#7f0a1d] border-2 border-white/35 p-3.5 flex flex-col items-center text-center shadow-xl">
-            <div class="w-14 h-20 rounded-xl bg-white text-[#c8102e] font-black flex flex-col items-center justify-center border-2 border-amber-300 shadow-md mb-2">
-              <span class="text-[9px] tracking-wider">RSG</span>
-              <span class="text-xl leading-none my-0.5">5</span>
-              <span class="text-[8px]">CROMOS</span>
+          <div class="relative rounded-2xl bg-gradient-to-b from-[#c8102e] to-[#7f0a1d] border-2 border-white/35 p-3 flex flex-col items-center text-center shadow-xl">
+            <button onclick="openPackOddsModal('standard')" class="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/55 hover:bg-black/75 border border-white/60 text-white font-serif font-black text-xs flex items-center justify-center shadow z-10" title="Probabilidades Sobre Estándar">i</button>
+            <div class="w-28 h-36 flex items-center justify-center mb-1.5">
+              <img src="sobre_estandar.png" alt="Sobre Estándar" class="w-full h-full object-contain drop-shadow-xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="hidden w-20 h-28 rounded-xl bg-white text-[#c8102e] font-black flex-col items-center justify-center border-2 border-amber-300 shadow-md">
+                <span class="text-[9px] tracking-wider">RSG</span>
+                <span class="text-2xl leading-none my-0.5">5</span>
+                <span class="text-[8px]">CROMOS</span>
+              </div>
             </div>
             <div class="text-xs font-black uppercase text-white">Sobre Estándar</div>
-            <div class="text-[10px] text-white/85 mt-0.5">5 cromos aleatorios</div>
-            <button onclick="buyPack('standard')" class="mt-3 w-full py-2 rounded-xl bg-white hover:bg-slate-100 text-[#990014] font-black text-xs shadow flex items-center justify-center gap-1 active:scale-95 transition">
+            <button onclick="buyPack('standard')" class="mt-2 w-full py-2 rounded-xl bg-white hover:bg-slate-100 text-[#990014] font-black text-xs shadow flex items-center justify-center gap-1 active:scale-95 transition">
               <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-500"></i>
               <span>100</span>
             </button>
           </div>
 
           <!-- Sobre Premium -->
-          <div class="rounded-2xl bg-gradient-to-b from-amber-500 via-amber-600 to-red-900 border-2 border-amber-200 p-3.5 flex flex-col items-center text-center shadow-xl">
-            <div class="w-14 h-20 rounded-xl bg-gradient-to-br from-amber-100 to-amber-400 text-red-950 font-black flex flex-col items-center justify-center border-2 border-white shadow-md mb-2">
-              <span class="text-[9px] tracking-wider">ELITE</span>
-              <span class="text-xl leading-none my-0.5">5</span>
-              <span class="text-[8px]">ORO/HOLO</span>
+          <div class="relative rounded-2xl bg-gradient-to-b from-amber-500 via-amber-600 to-red-900 border-2 border-amber-200 p-3 flex flex-col items-center text-center shadow-xl">
+            <button onclick="openPackOddsModal('premium')" class="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/55 hover:bg-black/75 border border-amber-200 text-amber-200 font-serif font-black text-xs flex items-center justify-center shadow z-10" title="Probabilidades Sobre Premium">i</button>
+            <div class="w-28 h-36 flex items-center justify-center mb-1.5">
+              <img src="sobre_premium.png" alt="Sobre Premium" class="w-full h-full object-contain drop-shadow-xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="hidden w-20 h-28 rounded-xl bg-gradient-to-br from-amber-100 to-amber-400 text-red-950 font-black flex-col items-center justify-center border-2 border-white shadow-md">
+                <span class="text-[9px] tracking-wider">ELITE</span>
+                <span class="text-2xl leading-none my-0.5">5</span>
+                <span class="text-[8px]">ORO/HOLO</span>
+              </div>
             </div>
             <div class="text-xs font-black uppercase text-amber-100">Sobre Premium</div>
-            <div class="text-[10px] text-amber-100/90 mt-0.5">Oro / Holo garantizado</div>
-            <button onclick="buyPack('premium')" class="mt-3 w-full py-2 rounded-xl bg-amber-200 hover:bg-amber-100 text-red-950 font-black text-xs shadow flex items-center justify-center gap-1 active:scale-95 transition">
+            <button onclick="buyPack('premium')" class="mt-2 w-full py-2 rounded-xl bg-amber-200 hover:bg-amber-100 text-red-950 font-black text-xs shadow flex items-center justify-center gap-1 active:scale-95 transition">
               <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-700"></i>
               <span>500</span>
             </button>
           </div>
         </div>
 
-        <!-- Códigos Promocionales / Peñas -->
+        <!-- Código Promoción -->
         <div class="rounded-2xl bg-[#520915]/85 border border-white/15 p-3">
-          <div class="flex items-center gap-1.5 text-xs font-black uppercase text-amber-400 mb-1">
+          <div class="flex items-center gap-1.5 text-xs font-black uppercase text-amber-400 mb-2">
             <i data-lucide="ticket" class="w-4 h-4"></i>
-            <span>Código de Peña / Promoción</span>
+            <span>Código Promoción</span>
           </div>
-          <p class="text-[10px] text-amber-100/75 mb-2">Prueba códigos como <span class="text-white font-bold">PUXASPORTING</span>, <span class="text-white font-bold">MOLINON1908</span> o <span class="text-white font-bold">MAREO</span></p>
           <div class="flex gap-1.5">
             <input id="promoCodeInput" type="text" placeholder="Introduce tu código..." class="flex-1 px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-xs uppercase text-white placeholder-amber-200/40 focus:outline-none focus:border-amber-400" />
             <button onclick="redeemPromoCode()" class="px-3.5 py-2 rounded-xl bg-[#c8102e] hover:bg-red-600 text-white font-black text-xs uppercase active:scale-95 transition">
@@ -375,26 +355,15 @@
         <div id="dupesListContainer" class="flex-1 overflow-y-auto no-scrollbar grid grid-cols-3 gap-2 content-start pb-2"></div>
       </section>
 
-      <!-- VISTA 4: TRIVIAL (4 RESPUESTAS Y BANCO AMPLIADO) -->
-      <section id="viewTrivial" class="hidden flex-1 overflow-y-auto no-scrollbar p-3 flex flex-col justify-between bg-gradient-to-b from-[#3d0710] to-[#1f0308]">
-        <div>
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/35 text-amber-300 text-[10px] font-extrabold uppercase flex items-center gap-1">
-              <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-              <span>Trivial Sportinguista</span>
-            </span>
-            <span class="text-xs font-bold text-amber-100/85">Racha: <span id="triviaStreakText" class="text-amber-400 font-black">0</span></span>
+      <!-- VISTA 4: TRIVIAL (5 PREGUNTAS DIARIAS DEL JSON) -->
+      <section id="viewTrivial" class="hidden flex-1 overflow-y-auto no-scrollbar p-3 flex flex-col justify-center bg-gradient-to-b from-[#3d0710] to-[#1f0308]">
+        <div id="triviaCardContainer" class="rounded-2xl bg-[#520915]/90 border border-white/15 p-4 shadow-xl">
+          <div class="flex items-center justify-between mb-1.5">
+            <span id="triviaCategory" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Historia del Club</span>
+            <span id="triviaDailyCounter" class="text-[11px] font-black text-white bg-black/40 px-2.5 py-0.5 rounded-full border border-white/15">1 / 5</span>
           </div>
-
-          <div class="rounded-2xl bg-[#520915]/90 border border-white/15 p-4 shadow-xl">
-            <div id="triviaCategory" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mb-1">Historia del Club</div>
-            <h3 id="triviaQuestion" class="text-sm font-extrabold text-white leading-snug">Cargando pregunta...</h3>
-            <div id="triviaOptions" class="mt-3.5 space-y-2"></div>
-          </div>
-        </div>
-
-        <div class="mt-3 rounded-xl bg-black/40 border border-white/10 p-2.5 text-center text-[11px] text-amber-100/80">
-          Cada respuesta correcta otorga <span class="text-amber-400 font-bold">+40 PuxaCoins</span>. ¡Acierta 5 seguidas para desbloquear un logro!
+          <h3 id="triviaQuestion" class="text-sm font-extrabold text-white leading-snug">Cargando pregunta...</h3>
+          <div id="triviaOptions" class="mt-3.5 space-y-2"></div>
         </div>
       </section>
     </main>
@@ -493,7 +462,7 @@
 
         <p id="detailDesc" class="text-xs text-amber-50 leading-relaxed bg-black/45 p-2.5 rounded-xl border border-white/10"></p>
 
-        <div id="detailPlayerStatsContainer" class="hidden grid grid-cols-3 gap-1.5 text-center bg-black/35 p-2 rounded-xl border border-white/10"></div>
+        <div id="detailPlayerStatsContainer" class="hidden grid grid-cols-2 gap-1.5 text-center bg-black/35 p-2.5 rounded-xl border border-white/10"></div>
 
         <div class="flex gap-2">
           <button id="detailZoomBtn" class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs flex items-center justify-center gap-1.5">
@@ -539,31 +508,26 @@
       </div>
     </div>
 
-    <!-- MODAL 8: RULETA DE LA MAREONA -->
-    <div id="wheelModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onclick="if(event.target===this) closeWheelModal()">
-      <div class="w-full max-w-xs rounded-2xl bg-[#3d0710] border-2 border-amber-400 p-4 text-center space-y-3">
+    <!-- MODAL 8: PROBABILIDADES DE SOBRES -->
+    <div id="packOddsModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onclick="if(event.target===this) closePackOddsModal()">
+      <div class="w-full max-w-xs rounded-2xl bg-[#3d0710] border-2 border-amber-400 p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-black uppercase text-amber-400">Ruleta de la Mareona</span>
-          <button onclick="closeWheelModal()" class="w-7 h-7 rounded-full bg-white/10 text-xs font-bold flex items-center justify-center">✕</button>
+          <h3 id="packOddsTitle" class="text-sm font-black uppercase text-amber-400">Probabilidades del Sobre</h3>
+          <button onclick="closePackOddsModal()" class="w-7 h-7 rounded-full bg-white/10 text-xs font-bold flex items-center justify-center">✕</button>
         </div>
-        <div id="wheelDisplay" class="w-36 h-36 mx-auto rounded-full border-4 border-amber-300 bg-gradient-to-tr from-[#c8102e] to-amber-500 flex items-center justify-center font-black text-sm text-white shadow-xl p-3">
-          ¡Pulsa Girar!
-        </div>
-        <button id="spinWheelActionBtn" onclick="spinMareonaWheel()" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs uppercase shadow active:scale-95">
-          Girar Gratis (24h)
-        </button>
+        <div id="packOddsBody" class="space-y-2 text-xs"></div>
       </div>
     </div>
 
-    <!-- MODAL 9: RACHA DIARIA 7 DÍAS -->
+    <!-- MODAL 9: RECOMPENSA DIARIA 7 DÍAS -->
     <div id="streakModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onclick="if(event.target===this) closeStreakModal()">
-      <div class="w-full max-w-sm rounded-2xl bg-[#3d0710] border-2 border-emerald-400/50 p-4 space-y-3">
+      <div class="w-full max-w-sm rounded-2xl bg-[#3d0710] border-2 border-white/50 p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-black uppercase text-emerald-400">Racha Sportinguista (7 Días)</h3>
+          <h3 class="text-sm font-black uppercase text-white">Recompensa Diaria (7 Días)</h3>
           <button onclick="closeStreakModal()" class="w-7 h-7 rounded-full bg-white/10 text-xs font-bold flex items-center justify-center">✕</button>
         </div>
         <div id="streakDaysGrid" class="grid grid-cols-4 gap-1.5"></div>
-        <button id="claimStreakBtn" onclick="claimDailyStreak()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs uppercase shadow active:scale-95">
+        <button id="claimStreakBtn" onclick="claimDailyStreak()" class="w-full py-2.5 rounded-xl bg-white hover:bg-amber-100 text-[#7f0a1d] font-black text-xs uppercase shadow active:scale-95">
           Reclamar Premio de Hoy
         </button>
       </div>
@@ -894,8 +858,8 @@
     });
 
     const TOTAL_BASE_STICKERS = 222;
-    const CUSTOM_FILE_MIN_ID = 84;
-    const CUSTOM_FILE_MAX_ID = 127;
+    const CUSTOM_FILE_MIN_ID = 1;
+    const CUSTOM_FILE_MAX_ID = 240;
 
     /* ---------------- ESTRUCTURA DE PÁGINAS DEL ÁLBUM ---------------- */
     function buildAlbumPages() {
@@ -962,8 +926,10 @@
       duplicates: {},
       currentPage: 1,
       lastFreePackTime: 0,
-      lastWheelTime: 0,
       triviaStreak: 0,
+      triviaDailyDate: "",
+      triviaDailyAnswered: 0,
+      triviaDailyCorrect: 0,
       soundEnabled: true,
       redeemedCodes: [],
       claimedAchievements: [],
@@ -1001,9 +967,13 @@
     }
 
     async function loadExternalDataAndGitHub() {
-      // Cargar JSON de jugadores centenarios si está en el repositorio
+      // 1. Cargar JSON de jugadores centenarios
       try {
-        for (const jsonName of ["jugadores_sporting_100_partidos_v2 (1).json", "jugadores_sporting_100_partidos_v2.json"]) {
+        for (const jsonName of [
+          "jugadores_sporting_100_partidos_v2 (1).json",
+          "jugadores_sporting_100_partidos_v2.json",
+          "jugadores_sporting_100_partidos.json"
+        ]) {
           const r = await fetch(encodeURI(jsonName));
           if (r.ok) {
             const list = await r.json();
@@ -1013,15 +983,18 @@
                 const st = STICKER_MAP[82 + idx];
                 if (st && item.nombre) {
                   st.title = item.nombre;
-                  const pj = item.partidos_totales || item.partidos || st.personData?.matches;
-                  const temp = item.temporadas || st.personData?.years || "";
+                  const pj = item.partidos_totales ?? item.partidos ?? st.personData?.matches;
+                  const temp = item.temporadas ?? st.personData?.years ?? "";
                   st.subtitle = `${pj} partidos • ${temp}`;
-                  if (item.nivel_cromo) st.rarity = item.nivel_cromo.toLowerCase();
+                  if (item.nivel_cromo) st.rarity = String(item.nivel_cromo).toLowerCase();
+                  if (item.descripcion || item.biografia) st.description = item.descripcion || item.biografia;
                   st.personData = {
                     ...st.personData,
                     matches: pj,
                     years: temp,
                     goals: item.goles_totales ?? item.goles,
+                    minutes: item.minutos_totales ?? item.minutos,
+                    position: item.demarcacion ?? item.posicion,
                     birthDate: item.fecha_nacimiento,
                     birthPlace: item.lugar_nacimiento
                   };
@@ -1033,7 +1006,47 @@
         }
       } catch (e) {}
 
-      // Detectar archivos PNG en GitHub Pages
+      // 2. Cargar JSON de preguntas del Trivial
+      try {
+        for (const qJson of [
+          "preguntas_trivial_sporting.json",
+          "trivial_sporting.json",
+          "preguntas_sporting.json",
+          "trivial.json"
+        ]) {
+          const r = await fetch(encodeURI(qJson));
+          if (r.ok) {
+            const raw = await r.json();
+            const arr = Array.isArray(raw) ? raw : (Array.isArray(raw?.preguntas) ? raw.preguntas : []);
+            const parsed = arr.map(q => {
+              const question = q.pregunta || q.question || q.enunciado;
+              const opts = q.opciones || q.options || q.respuestas;
+              let ans = typeof q.respuesta_correcta === "number"
+                ? q.respuesta_correcta
+                : typeof q.correcta === "number"
+                ? q.correcta
+                : typeof q.ans === "number"
+                ? q.ans
+                : 0;
+              if (typeof q.respuesta_correcta === "string" && Array.isArray(opts)) {
+                const idx = opts.findIndex(o => o.trim().toLowerCase() === q.respuesta_correcta.trim().toLowerCase());
+                if (idx >= 0) ans = idx;
+              }
+              return question && Array.isArray(opts) && opts.length >= 2
+                ? { cat: q.categoria || q.category || "Real Sporting", q: question, opts, ans }
+                : null;
+            }).filter(Boolean);
+
+            if (parsed.length > 0) {
+              TRIVIA_BANK = parsed;
+              renderTriviaQuestion();
+            }
+            break;
+          }
+        }
+      } catch (e) {}
+
+      // 3. Detectar TODOS los cromos subidos al repositorio GitHub
       try {
         const host = window.location.hostname;
         if (!host.endsWith("github.io")) return;
@@ -1050,7 +1063,7 @@
             data.tree.forEach(item => {
               if (item.type === "blob" && /\.(png|jpg|jpeg|webp)$/i.test(item.path)) {
                 const fileName = item.path.split("/").pop();
-                const match = fileName.match(/^0*(\d+)_/);
+                const match = fileName.match(/^0*(\d+)(?:_|\.)/);
                 if (match) {
                   const num = parseInt(match[1], 10);
                   githubFileIndex[num] = item.path;
@@ -1058,6 +1071,7 @@
               }
             });
             renderAlbumPage();
+            renderDuplicatesView();
             break;
           }
         }
@@ -1293,7 +1307,6 @@
       const pageObj = visiblePages[state.currentPage - 1];
       if (!pageObj) return;
 
-      // Actualizar desplegable de páginas
       // Actualizar desplegable de páginas con nuevo formato
       const selector = document.getElementById("pageSelectorDropdown");
       selector.innerHTML = visiblePages.map(p =>
@@ -1310,77 +1323,67 @@
       const ids = [];
       for (let i = pageObj.startId; i <= pageObj.endId; i++) ids.push(i);
 
-      let pastedInPage = 0;
       let readyInPage = 0;
       ids.forEach(id => {
-        if (state.pasted[id]) pastedInPage++;
-        else if ((state.unpasted[id] || 0) > 0) readyInPage++;
+        if (!state.pasted[id] && (state.unpasted[id] || 0) > 0) readyInPage++;
       });
 
+      // Mismo tamaño visual para todos los cromos del álbum (verticales y horizontales)
+      const uniformSlotCls = "w-[96px] h-[126px] sm:w-[106px] sm:h-[138px]";
+
       if (pageObj.layout === "grid4x2") {
-        const slotCls = "h-[17.5vh] max-h-[118px] aspect-[1063/744]";
         grid.innerHTML = `
           <div class="grid grid-cols-2 grid-rows-4 gap-2 place-items-center w-full h-full">
-            ${ids.map(id => buildSlotHtml(id, slotCls)).join("")}
+            ${ids.map(id => buildSlotHtml(id, uniformSlotCls)).join("")}
           </div>
         `;
       } else if (pageObj.layout === "grid3x2") {
-        const slotCls = "h-[22vh] max-h-[145px] aspect-[1063/744]";
         grid.innerHTML = `
-          <div class="grid grid-cols-2 grid-rows-3 gap-2.5 place-items-center w-full h-full">
-            ${ids.map(id => buildSlotHtml(id, slotCls)).join("")}
+          <div class="grid grid-cols-2 grid-rows-3 gap-2 place-items-center w-full h-full">
+            ${ids.map(id => buildSlotHtml(id, uniformSlotCls)).join("")}
           </div>
         `;
       } else if (pageObj.layout === "puzzle3x3") {
         grid.innerHTML = `
-          <div class="grid grid-cols-3 grid-rows-3 gap-0 place-items-center h-[72vh] max-h-[450px] aspect-[744/1063] rounded-xl overflow-hidden border-2 border-amber-400/75 shadow-2xl">
+          <div class="grid grid-cols-3 grid-rows-3 gap-0 place-items-center w-[288px] h-[378px] sm:w-[318px] sm:h-[414px] rounded-xl overflow-hidden border-2 border-amber-400/75 shadow-2xl">
             ${ids.map(id => buildSlotHtml(id, "w-full h-full", true)).join("")}
           </div>
         `;
       } else if (pageObj.layout === "coachSquad7") {
         const coachId = ids[0];
         const playerIds = ids.slice(1);
-        const slotCls = "h-[23vh] max-h-[145px] aspect-[744/1063]";
         grid.innerHTML = `
           <div class="grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center w-full h-full">
-            ${buildSlotHtml(coachId, slotCls)}
-            <div class="col-span-2 w-full h-[23vh] max-h-[145px] rounded-xl bg-gradient-to-r from-[#c8102e]/95 via-[#8c0b20]/95 to-slate-950/95 border-2 border-amber-300/80 p-2.5 flex flex-col justify-center text-left shadow-lg">
-              <div class="text-[9px] font-black uppercase tracking-widest text-amber-300">Temporada Oficial</div>
-              <div class="font-display text-sm sm:text-base font-black text-white leading-tight mt-0.5">PLANTILLA ACTUAL RSG</div>
-              <p class="text-[10px] text-white/85 mt-1 leading-snug">El orgullo de El Molinón y la Escuela de Fútbol de Mareo defendiendo el escudo rojiblanco.</p>
+            ${buildSlotHtml(coachId, uniformSlotCls)}
+            <div class="col-span-2 w-full h-[126px] sm:h-[138px] flex items-center justify-center">
+              <span class="font-sans text-5xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)]">25/26</span>
             </div>
-            ${playerIds.map(id => buildSlotHtml(id, slotCls)).join("")}
+            ${playerIds.map(id => buildSlotHtml(id, uniformSlotCls)).join("")}
           </div>
         `;
       } else if (pageObj.layout === "grid2x3") {
-        const slotCls = "h-[33vh] max-h-[205px] aspect-[744/1063]";
         grid.innerHTML = `
           <div class="grid grid-cols-3 grid-rows-2 gap-2 place-items-center w-full h-full">
-            ${ids.map(id => buildSlotHtml(id, slotCls)).join("")}
+            ${ids.map(id => buildSlotHtml(id, uniformSlotCls)).join("")}
           </div>
         `;
       } else if (pageObj.layout === "centenaryHeader6") {
-        const slotCls = "h-[23.5vh] max-h-[148px] aspect-[744/1063]";
         grid.innerHTML = `
           <div class="grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center w-full h-full">
-            <div class="col-span-3 w-full h-[21vh] max-h-[135px] rounded-xl bg-gradient-to-r from-slate-950/95 via-[#a60d26]/95 to-slate-950/95 border-2 border-amber-400 p-3 flex flex-col items-center justify-center text-center shadow-xl">
-              <span class="px-2 py-0.5 rounded-full bg-amber-400 text-red-950 font-black text-[9px] uppercase tracking-widest">Club de los Centenarios</span>
-              <h3 class="font-display text-sm sm:text-base font-black text-white mt-1">LEYENDAS CON +100 PARTIDOS OFICIALES</h3>
-              <p class="text-[10px] text-amber-100/90 mt-0.5 max-w-xs">Homenaje histórico por orden alfabético a los futbolistas que superaron el centenar de encuentros con el Real Sporting.</p>
+            <div class="col-span-3 w-full h-[120px] sm:h-[132px] flex flex-col items-center justify-center text-center px-2">
+              <h3 class="font-sans text-3xl sm:text-4xl font-black tracking-wider text-white drop-shadow-[0_3px_10px_rgba(0,0,0,0.75)]">LEYENDAS</h3>
+              <p class="font-sans text-xs sm:text-sm font-semibold text-white/95 mt-1 drop-shadow">Jugadores con más de cien partidos en el Sporting</p>
             </div>
-            ${ids.map(id => buildSlotHtml(id, slotCls)).join("")}
+            ${ids.map(id => buildSlotHtml(id, uniformSlotCls)).join("")}
           </div>
         `;
       } else {
-        const slotCls = "h-[24vh] max-h-[152px] aspect-[744/1063]";
         grid.innerHTML = `
           <div class="grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center w-full h-full">
-            ${ids.map(id => buildSlotHtml(id, slotCls)).join("")}
+            ${ids.map(id => buildSlotHtml(id, uniformSlotCls)).join("")}
           </div>
         `;
       }
-
-      document.getElementById("pageCompletionLabel").textContent = `${pastedInPage} / ${ids.length} pegados`;
 
       const pasteAllBtn = document.getElementById("pasteAllPageBtn");
       if (readyInPage > 0) {
@@ -1706,11 +1709,28 @@
       if (st.personData && st.personData.matches) {
         statsBox.classList.remove("hidden");
         const birthFormatted = formatBirthDateDDMMYYYY(st.personData.birthDate);
-        statsBox.innerHTML = `
-          <div><div class="text-[9px] text-slate-400">PARTIDOS</div><div class="text-xs font-black text-amber-400">${st.personData.matches}</div></div>
-          <div><div class="text-[9px] text-slate-400">${birthFormatted ? "NACIMIENTO" : "ETAPA"}</div><div class="text-xs font-black text-white">${birthFormatted || st.personData.years}</div></div>
-          <div><div class="text-[9px] text-slate-400">${st.personData.goals !== undefined ? "GOLES" : "RANGO"}</div><div class="text-xs font-black text-emerald-400 uppercase">${st.personData.goals !== undefined ? st.personData.goals : st.rarity}</div></div>
-        `;
+        const rows = [
+          { label: "PARTIDOS", val: st.personData.matches, cls: "text-amber-400" },
+          { label: "TEMPORADAS", val: st.personData.years || "-", cls: "text-white" }
+        ];
+        if (st.personData.goals !== undefined && st.personData.goals !== null) {
+          rows.push({ label: "GOLES", val: st.personData.goals, cls: "text-amber-300" });
+        }
+        if (st.personData.position) {
+          rows.push({ label: "DEMARCACIÓN", val: st.personData.position, cls: "text-white" });
+        }
+        if (birthFormatted) {
+          rows.push({ label: "NACIMIENTO", val: birthFormatted, cls: "text-white" });
+        }
+        if (st.personData.birthPlace) {
+          rows.push({ label: "LUGAR", val: st.personData.birthPlace, cls: "text-white" });
+        }
+        statsBox.innerHTML = rows.map(r => `
+          <div class="bg-black/30 rounded-lg py-1 px-1.5">
+            <div class="text-[9px] text-amber-200/70 font-bold">${r.label}</div>
+            <div class="text-xs font-black ${r.cls} truncate">${r.val}</div>
+          </div>
+        `).join("");
       } else {
         statsBox.classList.add("hidden");
       }
@@ -1758,6 +1778,7 @@
     /* ---------------- REPES ---------------- */
     function renderDuplicatesView() {
       const container = document.getElementById("dupesListContainer");
+      if (!container) return;
       const entries = Object.entries(state.duplicates).filter(([, qty]) => qty > 0);
       const total = entries.reduce((acc, [, q]) => acc + q, 0);
 
@@ -1765,28 +1786,29 @@
       document.getElementById("trade5Btn").disabled = total < 5;
 
       if (entries.length === 0) {
-        container.innerHTML = `<div class="col-span-3 text-center text-xs text-slate-400 py-10">Aún no tienes cromos repetidos. ¡Abre sobres en el Kiosko!</div>`;
+        container.innerHTML = `<div class="col-span-3 text-center text-xs text-amber-100/70 py-10">Aún no tienes cromos repetidos.</div>`;
         return;
       }
 
       container.innerHTML = entries.map(([idStr, qty]) => {
-        const id = parseInt(idStr, 10);
+        const id = Number(idStr);
         const st = STICKER_MAP[id];
+        if (!st) return "";
         return `
-          <div class="rounded-xl bg-slate-800/75 border border-white/10 p-1.5 flex flex-col items-center text-center">
+          <div class="rounded-xl bg-[#520915]/90 border border-white/15 p-1.5 flex flex-col items-center">
             <div onclick="openCardDetailModal(${id})" class="w-full aspect-[744/1063] rounded-lg overflow-hidden rarity-${st.rarity} relative cursor-pointer">
               ${getCardVisualHtml(st, false)}
-              <span class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[9px]">×${qty}</span>
+              <span class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-black/80 text-amber-300 font-black text-[9px]">x${qty}</span>
             </div>
-            <button onclick="sellSingleDuplicate(${id})" class="mt-1.5 w-full py-1 rounded bg-white/10 hover:bg-white/20 text-[9px] font-extrabold text-amber-300">
-              Vender +20
+            <button onclick="sellDuplicate(${id})" class="mt-1.5 w-full py-1 rounded-lg bg-white/15 hover:bg-white/25 text-amber-300 font-extrabold text-[9px] uppercase">
+              Vender (+20)
             </button>
           </div>
         `;
       }).join("");
     }
 
-    function sellSingleDuplicate(id) {
+    function sellDuplicate(id) {
       if (!state.duplicates[id] || state.duplicates[id] <= 0) return;
       state.duplicates[id]--;
       if (state.duplicates[id] <= 0) delete state.duplicates[id];
@@ -1794,38 +1816,42 @@
       playFx("paste");
       saveCurrentState();
       updateAllUI();
-      showToast("+20 PuxaCoins por cromo repetido");
+      showToast("Repe vendido: +20 PuxaCoins");
     }
 
     function trade5Duplicates() {
-      let needed = 5;
-      const keys = Object.keys(state.duplicates);
-      const total = keys.reduce((acc, k) => acc + state.duplicates[k], 0);
+      const ids = Object.keys(state.duplicates).filter(id => state.duplicates[id] > 0);
+      const total = ids.reduce((acc, id) => acc + state.duplicates[id], 0);
       if (total < 5) return;
 
-      for (const k of keys) {
-        while (state.duplicates[k] > 0 && needed > 0) {
-          state.duplicates[k]--;
-          needed--;
+      let removed = 0;
+      for (const id of ids) {
+        while (state.duplicates[id] > 0 && removed < 5) {
+          state.duplicates[id]--;
+          if (state.duplicates[id] <= 0) delete state.duplicates[id];
+          removed++;
         }
-        if (state.duplicates[k] <= 0) delete state.duplicates[k];
-        if (needed === 0) break;
+        if (removed === 5) break;
       }
 
       const missing = STICKERS.filter(s => s.id <= TOTAL_BASE_STICKERS && !state.pasted[s.id] && !state.unpasted[s.id]);
-      const target = missing.length > 0
-        ? missing[Math.floor(Math.random() * missing.length)]
-        : STICKERS[Math.floor(Math.random() * TOTAL_BASE_STICKERS)];
+      const pool = missing.length > 0 ? missing : STICKERS.filter(s => s.id <= TOTAL_BASE_STICKERS);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
 
-      state.unpasted[target.id] = (state.unpasted[target.id] || 0) + 1;
+      if (!state.pasted[chosen.id] && !state.unpasted[chosen.id]) {
+        state.unpasted[chosen.id] = 1;
+      } else {
+        state.duplicates[chosen.id] = (state.duplicates[chosen.id] || 0) + 1;
+      }
+
       playFx("gold");
       saveCurrentState();
       updateAllUI();
-      showToast(`¡Cambio completado! Recibiste #${target.id} ${target.title}`);
+      showToast(`Intercambio completado: Cromo #${chosen.id} (${chosen.title})`);
     }
 
-    /* ---------------- TRIVIAL CON 4 RESPUESTAS Y PREGUNTAS COMPLETAS ---------------- */
-    const TRIVIA_BANK = [
+    /* ---------------- TRIVIAL DIARIO DE 5 PREGUNTAS DESDE JSON ---------------- */
+    let TRIVIA_BANK = [
       { cat: "Estadio", q: "¿En qué año se inauguró oficialmente El Molinón?", opts: ["1905", "1908", "1912", "1920"], ans: 1 },
       { cat: "Leyendas", q: "¿Cuántos Trofeos Pichichi ganó Quini con la camiseta del Real Sporting?", opts: ["3", "4", "5", "6"], ans: 2 },
       { cat: "Historia", q: "¿En qué temporada fue subcampeón de Primera División el Real Sporting?", opts: ["1974-75", "1978-79", "1981-82", "1986-87"], ans: 1 },
@@ -1837,55 +1863,149 @@
       { cat: "Portería", q: "¿Cuántos Trofeos Zamora conquistó Juan Carlos Ablanedo?", opts: ["1", "2", "3", "4"], ans: 2 },
       { cat: "Fundación", q: "¿Quién fue el primer presidente y fundador del Sporting Gijonés en 1905?", opts: ["Anselmo López", "Enrique Castro", "Manuel Meana", "Ramón Herrera"], ans: 0 }
     ];
-    let currentTriviaIdx = 0;
+
+    function ensureDailyTriviaState() {
+      const today = getTodayKey();
+      if (state.triviaDailyDate !== today) {
+        state.triviaDailyDate = today;
+        state.triviaDailyAnswered = 0;
+        state.triviaDailyCorrect = 0;
+        saveCurrentState();
+      }
+    }
+
+    function getDaily5Questions() {
+      const today = getTodayKey();
+      let seed = 0;
+      for (let i = 0; i < today.length; i++) seed = (seed * 31 + today.charCodeAt(i)) >>> 0;
+      const picked = [];
+      const used = new Set();
+      const total = TRIVIA_BANK.length;
+      const limit = Math.min(5, total);
+      let step = 0;
+      while (picked.length < limit && step < total * 4) {
+        const idx = (seed + step * 7) % total;
+        if (!used.has(idx)) {
+          used.add(idx);
+          picked.push(TRIVIA_BANK[idx]);
+        }
+        step++;
+      }
+      return picked;
+    }
 
     function renderTriviaQuestion() {
-      const item = TRIVIA_BANK[currentTriviaIdx % TRIVIA_BANK.length];
-      document.getElementById("triviaCategory").textContent = item.cat;
-      document.getElementById("triviaQuestion").textContent = item.q;
-      document.getElementById("triviaStreakText").textContent = state.triviaStreak;
+      ensureDailyTriviaState();
+      const dailyList = getDaily5Questions();
+      const box = document.getElementById("triviaCardContainer");
+      if (!box) return;
 
+      if (state.triviaDailyAnswered >= 5) {
+        box.innerHTML = `
+          <div class="text-center py-6 space-y-2.5">
+            <div class="text-xs font-black uppercase tracking-widest text-amber-300">Reto Diario Completado</div>
+            <div class="text-2xl font-black text-white">${state.triviaDailyCorrect} / 5 aciertos</div>
+            <p class="text-xs text-amber-100/80">Vuelve mañana para responder 5 nuevas preguntas del Real Sporting.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const item = dailyList[state.triviaDailyAnswered];
+      if (!item) return;
       const letters = ["A", "B", "C", "D"];
-      document.getElementById("triviaOptions").innerHTML = item.opts.map((opt, idx) => `
-        <button onclick="answerTrivia(${idx})" class="w-full text-left px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs font-bold text-white flex items-center gap-2.5 transition active:scale-98">
-          <span class="w-6 h-6 rounded-lg bg-[#c8102e] text-white font-black text-[11px] flex items-center justify-center shrink-0">${letters[idx]}</span>
-          <span>${opt}</span>
-        </button>
-      `).join("");
+      box.innerHTML = `
+        <div class="flex items-center justify-between mb-1.5">
+          <span id="triviaCategory" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">${item.cat}</span>
+          <span id="triviaDailyCounter" class="text-[11px] font-black text-white bg-black/40 px-2.5 py-0.5 rounded-full border border-white/15">${state.triviaDailyAnswered + 1} / 5</span>
+        </div>
+        <h3 id="triviaQuestion" class="text-sm font-extrabold text-white leading-snug">${item.q}</h3>
+        <div id="triviaOptions" class="mt-3.5 space-y-2">
+          ${item.opts.map((opt, idx) => `
+            <button onclick="answerTrivia(${idx})" class="w-full text-left px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs font-bold text-white flex items-center gap-2.5 transition active:scale-98">
+              <span class="w-6 h-6 rounded-lg bg-[#c8102e] text-white font-black text-[11px] flex items-center justify-center shrink-0">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
     }
 
     function answerTrivia(selectedIdx) {
-      const item = TRIVIA_BANK[currentTriviaIdx % TRIVIA_BANK.length];
+      ensureDailyTriviaState();
+      if (state.triviaDailyAnswered >= 5) return;
+      const dailyList = getDaily5Questions();
+      const item = dailyList[state.triviaDailyAnswered];
+      if (!item) return;
+
+      state.triviaDailyAnswered++;
       if (selectedIdx === item.ans) {
         state.coins += 40;
+        state.triviaDailyCorrect++;
         state.triviaStreak++;
-        playFx("gold");
-        showToast("¡Correcto! +40 PuxaCoins");
+        if (state.triviaDailyAnswered === 5 && state.triviaDailyCorrect === 5) {
+          state.coins += 50;
+          playFx("gold");
+          showToast("¡5/5 aciertos! +40 y +50 PuxaCoins extra");
+        } else {
+          playFx("gold");
+          showToast("¡Correcto! +40 PuxaCoins");
+        }
       } else {
         state.triviaStreak = 0;
         playFx("page");
-        showToast(`Respuesta correcta: ${item.opts[item.ans]}`);
+        showToast(`Incorrecto. Era: ${item.opts[item.ans]}`);
       }
-      currentTriviaIdx++;
       saveCurrentState();
       updateAllUI();
       renderTriviaQuestion();
     }
 
-    /* ---------------- MODALES ADICIONALES ---------------- */
+    /* ---------------- MODALES EXTRAS ---------------- */
+    function openPackOddsModal(type) {
+      const isPremium = type === "premium";
+      document.getElementById("packOddsTitle").textContent = isPremium ? "Sobre Premium (500)" : "Sobre Estándar (100)";
+      document.getElementById("packOddsBody").innerHTML = isPremium
+        ? `
+          <div class="p-2.5 rounded-xl bg-black/40 border border-amber-400/30 space-y-1.5 text-white">
+            <div class="font-bold text-amber-300">1er cromo garantizado Oro o Holográfico:</div>
+            <div class="flex justify-between"><span>Cromo Oro</span><span class="font-black text-amber-300">65%</span></div>
+            <div class="flex justify-between"><span>Cromo Holográfico</span><span class="font-black text-sky-300">35%</span></div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-black/40 border border-white/15 space-y-1.5 text-white">
+            <div class="font-bold text-amber-200">Resto de cromos del sobre (4):</div>
+            <div class="flex justify-between"><span>Cromo Plata</span><span class="font-black">55%</span></div>
+            <div class="flex justify-between"><span>Cromo Oro</span><span class="font-black text-amber-300">31%</span></div>
+            <div class="flex justify-between"><span>Cromo Holográfico</span><span class="font-black text-sky-300">14%</span></div>
+          </div>
+        `
+        : `
+          <div class="p-2.5 rounded-xl bg-black/40 border border-white/15 space-y-1.5 text-white">
+            <div class="font-bold text-amber-200">Probabilidades por cada cromo (5):</div>
+            <div class="flex justify-between"><span>Cromo Normal</span><span class="font-black">58%</span></div>
+            <div class="flex justify-between"><span>Cromo Plata</span><span class="font-black">26%</span></div>
+            <div class="flex justify-between"><span>Cromo Oro</span><span class="font-black text-amber-300">12%</span></div>
+            <div class="flex justify-between"><span>Cromo Holográfico</span><span class="font-black text-sky-300">4%</span></div>
+          </div>
+        `;
+      document.getElementById("packOddsModal").classList.remove("hidden");
+    }
+    function closePackOddsModal() { document.getElementById("packOddsModal").classList.add("hidden"); }
+
     function openChecklistModal() {
       const grid = document.getElementById("checklistGrid");
       let html = "";
-      for (let id = 1; id <= TOTAL_BASE_STICKERS; id++) {
-        const isPasted = !!state.pasted[id];
-        const isReady = !isPasted && (state.unpasted[id] || 0) > 0;
-        const pageNum = ALBUM_PAGES.find(p => id >= p.startId && id <= p.endId)?.page || 1;
+      for (let i = 1; i <= TOTAL_BASE_STICKERS; i++) {
+        const isPasted = !!state.pasted[i];
+        const isReady = !isPasted && (state.unpasted[i] || 0) > 0;
+        const pageObj = ALBUM_PAGES.find(p => i >= p.startId && i <= p.endId);
+        const targetPage = pageObj ? pageObj.page : 1;
         const cls = isPasted
           ? "bg-emerald-500 text-slate-950 font-black"
           : isReady
           ? "bg-amber-400 text-slate-950 font-black"
-          : "bg-white/10 text-amber-100/75";
-        html += `<button onclick="closeChecklistModal();jumpToPage(${pageNum});" class="py-1 rounded text-[10px] ${cls}">${id}</button>`;
+          : "bg-white/10 text-white/75";
+        html += `<button onclick="closeChecklistModal(); jumpToPage(${targetPage});" class="py-1 rounded text-[10px] ${cls}">${i}</button>`;
       }
       grid.innerHTML = html;
       document.getElementById("checklistModal").classList.remove("hidden");
@@ -1935,40 +2055,14 @@
       showToast(`Logro reclamado: +${ach.reward} PuxaCoins`);
     }
 
-    function openWheelModal() { document.getElementById("wheelModal").classList.remove("hidden"); }
-    function closeWheelModal() { document.getElementById("wheelModal").classList.add("hidden"); }
-
-    function spinMareonaWheel() {
-      const now = Date.now();
-      const dayMs = 24 * 60 * 60 * 1000;
-      if (now - state.lastWheelTime < dayMs) {
-        showToast("Ya usaste tu tirada gratis de hoy");
-        return;
-      }
-      state.lastWheelTime = now;
-      const prizes = [
-        { label: "+75 PuxaCoins", fn: () => { state.coins += 75; } },
-        { label: "+150 PuxaCoins", fn: () => { state.coins += 150; } },
-        { label: "+300 PuxaCoins", fn: () => { state.coins += 300; } },
-        { label: "¡Sobre Estándar Gratis!", fn: () => { closeWheelModal(); startPackOpening("standard", "PREMIO RULETA"); } }
-      ];
-      const won = prizes[Math.floor(Math.random() * prizes.length)];
-      document.getElementById("wheelDisplay").textContent = won.label;
-      won.fn();
-      playFx("gold");
-      saveCurrentState();
-      updateAllUI();
-      showToast(`¡Premio: ${won.label}!`);
-    }
-
     const STREAK_REWARDS = [
       { day: 1, label: "+50 Monedas", apply: () => { state.coins += 50; } },
       { day: 2, label: "+75 Monedas", apply: () => { state.coins += 75; } },
-      { day: 3, label: "Sobre Estándar", apply: () => { closeStreakModal(); startPackOpening("standard", "RACHA DÍA 3"); } },
+      { day: 3, label: "Sobre Estándar", apply: () => { closeStreakModal(); startPackOpening("standard", "RECOMPENSA DÍA 3"); } },
       { day: 4, label: "+125 Monedas", apply: () => { state.coins += 125; } },
       { day: 5, label: "+200 Monedas", apply: () => { state.coins += 200; } },
       { day: 6, label: "+250 Monedas", apply: () => { state.coins += 250; } },
-      { day: 7, label: "Sobre Premium", apply: () => { closeStreakModal(); startPackOpening("premium", "RACHA DÍA 7"); } }
+      { day: 7, label: "Sobre Premium", apply: () => { closeStreakModal(); startPackOpening("premium", "RECOMPENSA DÍA 7"); } }
     ];
 
     function getTodayKey() {
@@ -1984,9 +2078,9 @@
         const done = r.day <= (state.streakCount % 7) || (claimedToday && r.day === ((state.streakCount - 1) % 7) + 1);
         const isCurrent = !claimedToday && r.day === nextDay;
         return `
-          <div class="p-2 rounded-xl border text-center ${isCurrent ? "border-emerald-400 bg-emerald-500/20" : done ? "border-white/20 bg-white/10 opacity-65" : "border-white/10 bg-slate-950/60"}">
-            <div class="text-[9px] font-bold text-slate-300">Día ${r.day}</div>
-            <div class="text-[10px] font-black text-amber-300 mt-0.5">${r.label}</div>
+          <div class="p-2 rounded-xl border text-center ${isCurrent ? "border-white bg-white/25" : done ? "border-white/20 bg-white/10 opacity-65" : "border-white/15 bg-black/40"}">
+            <div class="text-[9px] font-bold text-white/85">Día ${r.day}</div>
+            <div class="text-[10px] font-black text-white mt-0.5">${r.label}</div>
           </div>
         `;
       }).join("");
@@ -2009,7 +2103,7 @@
       saveCurrentState();
       updateAllUI();
       if (!document.getElementById("streakModal").classList.contains("hidden")) openStreakModal();
-      showToast(`¡Racha Día ${idx + 1} reclamada!`);
+      showToast(`¡Recompensa Día ${idx + 1} reclamada!`);
     }
 
     function redeemPromoCode() {
