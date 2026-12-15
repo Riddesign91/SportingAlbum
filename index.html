@@ -406,28 +406,24 @@
     <!-- MODAL 2: APERTURA DE SOBRE (RASGAR + 1 A 1 CON EFECTOS ORO/HOLO) -->
     <div id="packOpeningModal" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4">
       <div id="packTearStage" class="w-full max-w-xs flex flex-col items-center text-center">
-        <div class="text-xs font-black uppercase tracking-widest text-amber-300 mb-3">Desliza sobre el sobre para abrirlo</div>
-        <div id="packEnvelope" class="relative w-64 h-[355px] flex flex-col items-center justify-between select-none touch-none">
-          <!-- Barra superior de corte interactiva -->
-          <div id="tearStrip" class="relative z-20 w-full h-11 rounded-xl bg-amber-400 text-red-950 flex items-center justify-center gap-1.5 font-black text-xs uppercase tracking-wider border-2 border-dashed border-red-900 shadow-lg cursor-grab active:cursor-grabbing overflow-hidden">
-            <i data-lucide="scissors" class="w-4 h-4 shrink-0"></i>
-            <span>Desliza para rasgar</span>
-            <div id="tearProgressBar" class="absolute left-0 top-0 bottom-0 bg-white/65 w-0 pointer-events-none transition-[width] duration-75"></div>
+        <div id="packEnvelope" class="relative w-64 h-[330px] flex flex-col items-center justify-center select-none touch-none">
+          <!-- Texto limpio de instrucción sin bloque alrededor -->
+          <div id="tearStrip" class="relative z-20 w-full py-1.5 mb-2 flex flex-col items-center justify-center cursor-grab active:cursor-grabbing">
+            <span class="text-xs font-black uppercase tracking-widest text-amber-300 drop-shadow">Desliza para rasgar</span>
+            <div class="mt-1.5 w-44 h-1 rounded-full bg-white/15 overflow-hidden">
+              <div id="tearProgressBar" class="h-full bg-amber-400 w-0 pointer-events-none transition-[width] duration-75"></div>
+            </div>
           </div>
 
           <!-- Imagen real del sobre (sobre_estandar.png o sobre_premium.png) -->
-          <div id="packArtContainer" class="relative flex-1 w-full my-2 flex items-center justify-center cursor-grab active:cursor-grabbing">
-            <img id="packArtImg" src="sobre_estandar.png" alt="Sobre" class="max-h-[245px] w-auto object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.85)] pointer-events-none transition-transform duration-150" onerror="this.style.display='none'; document.getElementById('packArtFallback').style.display='flex';" />
+          <div id="packArtContainer" class="relative flex-1 w-full flex items-center justify-center cursor-grab active:cursor-grabbing">
+            <img id="packArtImg" src="sobre_estandar.png" alt="Sobre" class="max-h-[265px] w-auto object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.85)] pointer-events-none transition-transform duration-150" onerror="this.style.display='none'; document.getElementById('packArtFallback').style.display='flex';" />
             <div id="packArtFallback" class="hidden w-48 h-60 rounded-2xl bg-gradient-to-b from-[#c8102e] via-[#8c0b20] to-[#4a0510] border-2 border-amber-300 shadow-2xl flex-col items-center justify-center p-4">
               <div class="w-14 h-14 rounded-full bg-white text-[#c8102e] font-black text-lg flex items-center justify-center border-2 border-amber-300 mb-2">RSG</div>
               <div id="packTitleLabel" class="font-display text-base font-black text-white">SOBRE ESTÁNDAR</div>
               <div class="text-[11px] text-amber-200 mt-1">5 Cromos Oficiales</div>
             </div>
           </div>
-
-          <button onclick="completePackTear()" class="w-full py-2 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-bold text-amber-200 uppercase tracking-wide">
-            O pulsa aquí para abrir
-          </button>
         </div>
       </div>
 
@@ -1370,8 +1366,9 @@
         grid.innerHTML = `
           <div class="grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center w-full h-full">
             ${buildSlotHtml(coachId, portraitSlotCls)}
-            <div class="col-span-2 w-full h-[126px] sm:h-[138px] flex items-center justify-center px-1">
-              <span class="w-full text-center font-elegant-sans text-[4.2rem] sm:text-[5.15rem] leading-none font-extrabold tracking-tight season-2627-effect">26/27</span>
+            <div class="col-span-2 w-full h-[126px] sm:h-[138px] flex flex-col items-center justify-center px-1">
+              <span class="w-full text-center font-elegant-sans text-[1.85rem] sm:text-[2.25rem] leading-none font-extrabold tracking-[0.06em] season-2627-effect mb-1">PLANTILLA</span>
+              <span class="w-full text-center font-elegant-sans text-[3.4rem] sm:text-[4.15rem] leading-none font-extrabold tracking-tight season-2627-effect">26/27</span>
             </div>
             ${playerIds.map(id => buildSlotHtml(id, portraitSlotCls)).join("")}
           </div>
