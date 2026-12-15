@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -584,6 +585,16 @@
         </div>
         <div id="oddsModalBody" class="space-y-2.5 text-xs"></div>
       </div>
+    </div>
+
+    <!-- ==================== MODAL VISTA COMPLETA DEL CROMO ==================== -->
+    <div id="fullStickerZoomModal" class="hidden absolute inset-0 z-[60] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4" onclick="closeFullStickerZoom()">
+      <button onclick="closeFullStickerZoom()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white text-sm shadow-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="fullStickerZoomContainer" class="flex items-center justify-center w-full max-w-[270px]" onclick="event.stopPropagation()"></div>
+      <span id="fullStickerZoomCaption" class="mt-3 font-display font-bold text-sm uppercase tracking-wider text-white/90 text-center"></span>
+      <span class="text-[10px] text-white/55 mt-1">Toca fuera para cerrar</span>
     </div>
 
     <!-- TOAST NOTIFICACIONES -->
@@ -2178,8 +2189,12 @@
       const isVert = card.orientation === 'vertical';
       const box = document.getElementById('detailCardArtwork');
       box.innerHTML = `
-        <div class="${isVert ? 'w-[112px] h-[160px] aspect-[744/1063]' : 'w-[160px] h-[112px] aspect-[1063/744]'} rounded-xl overflow-hidden border-2 border-amber-400 shadow-lg bg-black/20">
+        <div onclick="openFullStickerZoom(${card.id})" title="Tocar para ver en grande"
+          class="${isVert ? 'w-[112px] h-[160px] aspect-[744/1063]' : 'w-[160px] h-[112px] aspect-[1063/744]'} rounded-xl overflow-hidden border-2 border-amber-400 shadow-lg bg-black/20 cursor-zoom-in relative group active:scale-95 transition">
           ${getCardVisualHtml(card, 'large')}
+          <span class="absolute bottom-1 right-1 bg-black/65 text-white text-[9px] px-1.5 py-0.5 rounded-full flex items-center gap-1 pointer-events-none">
+            <i class="fa-solid fa-magnifying-glass-plus text-[8px]"></i> Ampliar
+          </span>
         </div>
       `;
 
@@ -2264,6 +2279,57 @@
     function closeCardDetailModal() {
       document.getElementById('cardDetailModal').classList.add('hidden');
       activeDetailCardId = null;
+    }
+
+    function openFullStickerZoom(id) {
+      const card = STICKER_COLLECTION.find(c => c.id === id);
+      if (!card) return;
+      const modal = document.getElementById('fullStickerZoomModal');
+      const container = document.getElementById('fullStickerZoomContainer');
+      const caption = document.getElementById('fullStickerZoomCaption');
+      if (!modal || !container) return;
+
+      const isVert = card.orientation === 'vertical';
+      const isFullArtworkSticker = card.id >= 84 && card.id <= 127 && !state.customArt[card.id];
+      const dimClass = isVert
+        ? 'w-[245px] h-[350px] aspect-[744/1063]'
+        : 'w-[280px] h-[196px] aspect-[1063/744]';
+
+      if (isFullArtworkSticker) {
+        container.innerHTML = `
+          <div class="${dimClass} rounded-2xl overflow-hidden shadow-2xl">
+            ${getCardVisualHtml(card, 'large')}
+          </div>
+        `;
+      } else {
+        const rarityClass = card.rarity === 'oro' ? 'rarity-oro holo-shimmer' :
+                            card.rarity === 'holo' ? 'rarity-holo holo-shimmer' :
+                            card.rarity === 'plata' ? 'rarity-plata' : 'bg-white border-2 border-slate-300';
+        container.innerHTML = `
+          <div class="${dimClass} ${rarityClass} rounded-2xl p-2 shadow-2xl flex flex-col justify-between overflow-hidden">
+            <div class="flex-1 min-h-0 w-full rounded-xl overflow-hidden relative">
+              ${getCardVisualHtml(card, 'large')}
+              <span class="absolute top-2 left-2 bg-black/75 text-white font-display font-bold text-xs px-2 py-0.5 rounded-md">
+                #${String(card.id).padStart(3, '0')}
+              </span>
+            </div>
+            <div class="pt-1.5 text-center truncate">
+              <span class="font-display font-bold text-sm uppercase text-slate-950 block truncate">
+                ${card.name}
+              </span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (caption) caption.textContent = `#${String(card.id).padStart(3, '0')} · ${card.name}`;
+      sfxFlip();
+      modal.classList.remove('hidden');
+    }
+
+    function closeFullStickerZoom() {
+      const modal = document.getElementById('fullStickerZoomModal');
+      if (modal) modal.classList.add('hidden');
     }
 
     function saveCustomCardArt() {
@@ -2390,3 +2456,4 @@
   </script>
 </body>
 </html>
+```
