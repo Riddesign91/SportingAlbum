@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />A
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Álbum Oficial • Real Sporting de Gijón</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -1445,18 +1445,38 @@
           repo = pathParts[0] || `${owner}.github.io`;
         }
         if (!owner || !repo) return;
-        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`;
+
+        // Consultar la rama por defecto real del repositorio (main, master, etc.)
+        let defaultBranch = "main";
+        try {
+          const repoRes = await fetch(`https://api.github.com/repos/${owner}/${repo}`);
+          if (repoRes.ok) {
+            const repoMeta = await repoRes.json();
+            if (repoMeta && repoMeta.default_branch) {
+              defaultBranch = repoMeta.default_branch;
+            }
+          }
+        } catch (e) {}
+
+        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/git/trees/${encodeURIComponent(defaultBranch)}?recursive=1`;
         const res = await fetch(apiUrl);
         if (!res.ok) return;
         const data = await res.json();
         if (!Array.isArray(data.tree)) return;
+
+        const rawBase = `https://raw.githubusercontent.com/${owner}/${repo}/${encodeURIComponent(defaultBranch)}/`;
         data.tree.forEach((node) => {
-          if (node.type !== "blob" || !/\.png$/i.test(node.path)) return;
+          if (node.type !== "blob" || !/\.(png|jpg|jpeg|webp)$/i.test(node.path)) return;
           const fileName = node.path.split("/").pop();
-          const m = fileName.match(/^(\d+)_/);
+          const m = fileName.match(/^0*(\d+)(?:_|\.|-)/);
           if (m) {
             const num = Number(m[1]);
-            githubFileIndex[num] = node.path;
+            const encodedPath = encodeRepoPath(node.path);
+            githubFileIndex[num] = {
+              path: node.path,
+              rawUrl: rawBase + encodedPath,
+              relUrl: encodedPath
+            };
             if (STICKER_MAP[num]) {
               STICKER_MAP[num].rarity = parseRarityFromFileName(fileName);
             }
@@ -1546,7 +1566,7 @@
           baseSet.add(clean.replace(/\u00a0/g, "á"));
         }
         baseSet.forEach((v) => {
-          const paths = v.startsWith("cromos/") ? [v] : [v, `cromos/${v}`];
+          const paths = v.includes("/") ? [v] : [v, `cromos/${v}`, `images/${v}`, `img/${v}`];
           paths.forEach((p) => {
             addUnique(encodeRepoPath(p));
             addUnique(p);
@@ -1557,8 +1577,15 @@
         });
       };
 
-      if (githubFileIndex[sticker.id]) {
-        addFileVariants(githubFileIndex[sticker.id]);
+      const indexed = githubFileIndex[sticker.id];
+      if (indexed) {
+        if (typeof indexed === "string") {
+          addFileVariants(indexed);
+        } else {
+          addUnique(indexed.relUrl);
+          addUnique(indexed.rawUrl);
+          addFileVariants(indexed.path);
+        }
       }
 
       if (GITHUB_EXACT_FILES[sticker.id]) {
