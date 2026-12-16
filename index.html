@@ -198,14 +198,9 @@
           <span id="achDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-[#470a14]"></span>
         </button>
 
-        <!-- Sonido FX -->
-        <button onclick="toggleSoundFx()" id="soundBtn" class="w-7 h-7 rounded-lg bg-black/25 hover:bg-black/40 border border-white/20 flex items-center justify-center text-white transition" title="Sonido">
-          <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-        </button>
-
-        <!-- Copia de Seguridad -->
-        <button onclick="openBackupModal()" class="w-7 h-7 rounded-lg bg-black/25 hover:bg-black/40 border border-white/20 flex items-center justify-center text-white transition" title="Guardar / Cargar">
-          <i data-lucide="save" class="w-3.5 h-3.5"></i>
+        <!-- Ajustes -->
+        <button onclick="openSettingsModal()" class="w-7 h-7 rounded-lg bg-black/25 hover:bg-black/40 border border-white/20 flex items-center justify-center text-white transition" title="Ajustes">
+          <i data-lucide="settings" class="w-3.5 h-3.5"></i>
         </button>
 
         <!-- Saldo PuxaCoins -->
@@ -470,63 +465,114 @@
       <div class="w-full max-w-sm max-h-[85vh] rounded-2xl bg-[#5c0d1b] border border-white/25 p-3.5 flex flex-col">
         <div class="flex items-center justify-between mb-2">
           <div>
-            <h3 class="text-sm font-black uppercase text-amber-400">Pasar Lista (1 al 222)</h3>
-            <p class="text-[10px] text-amber-100/75">Verde: pegado • Amarillo: listo • Gris: falta</p>
+            <h3 class="text-sm font-black uppercase text-amber-400">Pasar Lista (1 - 222)</h3>
+            <p class="text-[10px] text-amber-100/80">Verde: pegado • Amarillo: listo • Gris: falta</p>
           </div>
           <button onclick="closeChecklistModal()" class="w-7 h-7 rounded-full bg-white/10 text-xs font-bold flex items-center justify-center">✕</button>
         </div>
-        <div id="checklistGrid" class="flex-1 overflow-y-auto no-scrollbar grid grid-cols-8 gap-1.5 py-1"></div>
+        <div id="checklistGrid" class="flex-1 overflow-y-auto no-scrollbar grid grid-cols-7 gap-1.5 pr-0.5"></div>
       </div>
     </div>
 
-    <!-- MODAL 6: LOGROS -->
+    <!-- MODAL 6: LOGROS ESCALONADOS -->
     <div id="achievementsModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-3" onclick="if(event.target===this) closeAchievementsModal()">
       <div class="w-full max-w-sm max-h-[85vh] rounded-2xl bg-[#5c0d1b] border border-amber-400/40 p-3.5 flex flex-col">
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="text-sm font-black uppercase text-amber-400">Logros Sportinguistas</h3>
+        <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center gap-1.5">
+            <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i>
+            <h3 class="text-sm font-black uppercase text-amber-400">Logros Sportinguistas</h3>
+          </div>
           <button onclick="closeAchievementsModal()" class="w-7 h-7 rounded-full bg-white/10 text-xs font-bold flex items-center justify-center">✕</button>
         </div>
         <div id="achievementsList" class="flex-1 overflow-y-auto no-scrollbar space-y-2"></div>
       </div>
     </div>
 
-    <!-- MODAL 8: PROBABILIDADES DE SOBRES -->
-    <div id="packOddsModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onclick="if(event.target===this) closePackOddsModal()">
-      <div class="w-full max-w-xs rounded-2xl bg-[#5c0d1b] border-2 border-amber-400 p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 id="packOddsTitle" class="text-sm font-black uppercase text-amber-400">Probabilidades del Sobre</h3>
-          <button onclick="closePackOddsModal()" class="w-7 h-7 rounded-full bg-white/10 text-xs font-bold flex items-center justify-center">✕</button>
-        </div>
-        <div id="packOddsBody" class="space-y-2 text-xs"></div>
-      </div>
-    </div>
-
-    <!-- MODAL 9: RECOMPENSA DIARIA 7 DÍAS -->
+    <!-- MODAL 7: RECOMPENSA DIARIA 7 DÍAS -->
     <div id="streakModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onclick="if(event.target===this) closeStreakModal()">
-      <div class="w-full max-w-sm rounded-2xl bg-[#5c0d1b] border-2 border-white/60 p-4 space-y-3">
+      <div class="w-full max-w-sm rounded-2xl bg-[#5c0d1b] border border-amber-400/45 p-4 space-y-3 shadow-2xl">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-black uppercase text-white">Recompensa Diaria (7 Días)</h3>
+          <div>
+            <h3 class="text-sm font-black uppercase text-amber-400">Recompensa Diaria</h3>
+            <p class="text-[11px] text-amber-100/80">Conéctate cada día para sumar PuxaCoins</p>
+          </div>
           <button onclick="closeStreakModal()" class="w-7 h-7 rounded-full bg-white/10 text-xs font-bold flex items-center justify-center">✕</button>
         </div>
-        <div id="streakDaysGrid" class="grid grid-cols-4 gap-1.5"></div>
-        <button id="claimStreakBtn" onclick="claimDailyStreak()" class="w-full py-2.5 rounded-xl bg-white hover:bg-amber-100 text-[#8c0b20] font-black text-xs uppercase shadow active:scale-95">
-          Reclamar Premio de Hoy
+        <div id="streakDaysGrid" class="grid grid-cols-4 gap-2"></div>
+        <button id="claimStreakBtn" onclick="claimStreakReward()" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase shadow-lg active:scale-95 transition">
+          Reclamar Recompensa
         </button>
       </div>
     </div>
 
-    <!-- MODAL 10: COPIA DE SEGURIDAD -->
-    <div id="backupModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onclick="if(event.target===this) closeBackupModal()">
-      <div class="w-full max-w-sm rounded-2xl bg-[#5c0d1b] border border-white/25 p-4 space-y-2.5">
+    <!-- MODAL 8: PROBABILIDADES DE SOBRES -->
+    <div id="packOddsModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onclick="if(event.target===this) closePackOddsModal()">
+      <div class="w-full max-w-xs rounded-2xl bg-[#5c0d1b] border border-amber-400/40 p-4 space-y-3 shadow-2xl">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-black uppercase text-amber-400">Copia de Seguridad</h3>
-          <button onclick="closeBackupModal()" class="w-7 h-7 rounded-full bg-white/10 text-xs font-bold flex items-center justify-center">✕</button>
+          <h3 id="packOddsTitle" class="text-xs font-black uppercase text-amber-400">Probabilidades</h3>
+          <button onclick="closePackOddsModal()" class="w-7 h-7 rounded-full bg-white/10 text-xs font-bold flex items-center justify-center">✕</button>
         </div>
-        <p class="text-[11px] text-amber-100/80">Copia este código para guardar tu progreso o pega uno anterior para restaurarlo.</p>
-        <textarea id="backupCodeBox" rows="4" class="w-full p-2 rounded-lg bg-black/50 border border-white/20 text-[10px] font-mono text-amber-200"></textarea>
-        <div class="flex gap-2">
-          <button onclick="copyBackupCode()" class="flex-1 py-2 rounded-lg bg-white/15 text-white font-bold text-xs">Copiar Código</button>
-          <button onclick="restoreBackupCode()" class="flex-1 py-2 rounded-lg bg-amber-400 text-slate-950 font-black text-xs">Restaurar</button>
+        <div id="packOddsBody" class="space-y-2 text-xs text-white"></div>
+      </div>
+    </div>
+
+    <!-- MODAL 10: AJUSTES (SONIDO, GUARDAR/RESTAURAR Y REINICIAR COLECCIÓN) -->
+    <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onclick="if(event.target===this) closeSettingsModal()">
+      <div class="w-full max-w-sm rounded-2xl bg-[#5c0d1b] border border-amber-400/40 p-4 space-y-3 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="settings" class="w-4 h-4 text-amber-400"></i>
+            <h3 class="text-sm font-black uppercase text-amber-400">Ajustes</h3>
+          </div>
+          <button onclick="closeSettingsModal()" class="w-7 h-7 rounded-full bg-white/10 text-xs font-bold flex items-center justify-center">✕</button>
+        </div>
+
+        <!-- Opción 1: Sonido -->
+        <div class="rounded-xl bg-black/35 border border-white/15 p-3 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="volume-2" class="w-4 h-4 text-amber-300"></i>
+            <div>
+              <div class="text-xs font-black text-white">Efectos de Sonido</div>
+              <div class="text-[10px] text-amber-100/70">Audio al rasgar sobres y pegar cromos</div>
+            </div>
+          </div>
+          <button id="settingsSoundToggleBtn" onclick="toggleSoundFx()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-black text-[11px] uppercase active:scale-95 transition">
+            Activado
+          </button>
+        </div>
+
+        <!-- Opción 2: Guardar / Cargar Copia de Seguridad -->
+        <div class="rounded-xl bg-black/35 border border-white/15 p-3 space-y-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="save" class="w-4 h-4 text-amber-300"></i>
+            <div class="text-xs font-black text-white uppercase">Guardar / Cargar Progreso</div>
+          </div>
+          <p class="text-[10px] text-amber-100/75">Copia este código para guardar tu colección o pega uno guardado para restaurarlo.</p>
+          <textarea id="backupCodeBox" rows="3" class="w-full p-2 rounded-lg bg-black/50 border border-white/20 text-[10px] font-mono text-amber-200 focus:outline-none focus:border-amber-400"></textarea>
+          <div class="flex gap-2">
+            <button onclick="copyBackupCode()" class="flex-1 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-xs active:scale-95 transition">Copiar Código</button>
+            <button onclick="restoreBackupCode()" class="flex-1 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs active:scale-95 transition">Restaurar</button>
+          </div>
+        </div>
+
+        <!-- Opción 3: Reiniciar Colección -->
+        <div class="rounded-xl bg-red-950/70 border border-red-400/35 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-black text-red-200 uppercase">Reiniciar Colección</div>
+              <div class="text-[10px] text-red-200/75">Borra cromos, monedas y logros para empezar de cero</div>
+            </div>
+            <button id="resetCollectionPromptBtn" onclick="showResetConfirmation()" class="shrink-0 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-black text-[11px] uppercase active:scale-95 transition">
+              Reiniciar
+            </button>
+          </div>
+          <div id="resetConfirmBox" class="hidden pt-2 border-t border-red-400/25 space-y-2">
+            <p class="text-[11px] font-bold text-amber-200">¿Seguro? Se perderá todo tu progreso actual.</p>
+            <div class="flex gap-2">
+              <button onclick="hideResetConfirmation()" class="flex-1 py-1.5 rounded-lg bg-white/15 text-white font-bold text-xs">Cancelar</button>
+              <button onclick="confirmResetCollection()" class="flex-1 py-1.5 rounded-lg bg-red-500 hover:bg-red-400 text-white font-black text-xs uppercase">Sí, Borrar Todo</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1491,12 +1537,15 @@
     }
 
     function updateSoundButtonUI() {
-      const btn = document.getElementById("soundBtn");
+      const btn = document.getElementById("settingsSoundToggleBtn");
       if (!btn) return;
-      btn.innerHTML = state.soundEnabled
-        ? `<i data-lucide="volume-2" class="w-3.5 h-3.5"></i>`
-        : `<i data-lucide="volume-x" class="w-3.5 h-3.5 text-amber-300/60"></i>`;
-      if (window.lucide) lucide.createIcons();
+      if (state.soundEnabled) {
+        btn.textContent = "Activado";
+        btn.className = "px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-black text-[11px] uppercase active:scale-95 transition";
+      } else {
+        btn.textContent = "Silenciado";
+        btn.className = "px-3 py-1.5 rounded-lg bg-white/15 text-white/75 font-bold text-[11px] uppercase active:scale-95 transition";
+      }
     }
 
     let toastTimeout = null;
@@ -2572,16 +2621,25 @@
         const isCurrent = dayNum === state.streakDay;
         const isPast = dayNum < state.streakDay || (isCurrent && claimedToday);
         return `
-          <div class="rounded-xl p-2 text-center border ${isCurrent ? "border-white bg-white/20" : "border-white/15 bg-black/35"} ${dayNum === 7 ? "col-span-2" : ""}">
-            <div class="text-[10px] font-black text-white">Día ${dayNum}</div>
-            <div class="text-xs font-extrabold text-amber-300 mt-0.5">+${coins}</div>
-            <div class="text-[9px] text-white/75 mt-0.5">${isPast ? "✓" : (isCurrent ? "Hoy" : "")}</div>
+          <div class="rounded-xl p-2 text-center border ${isCurrent && !claimedToday ? "bg-amber-400/25 border-amber-400" : (isPast ? "bg-emerald-500/20 border-emerald-400/40" : "bg-black/35 border-white/15")}">
+            <div class="text-[10px] font-black uppercase ${isCurrent ? "text-amber-300" : "text-white/75"}">Día ${dayNum}</div>
+            <div class="text-xs font-black text-white mt-0.5">+${coins}</div>
+            <div class="text-[9px] mt-0.5 ${isPast ? "text-emerald-300 font-bold" : "text-amber-200/70"}">${isPast ? "Listo" : "Coins"}</div>
           </div>
         `;
       }).join("");
 
-      btn.disabled = claimedToday;
-      btn.textContent = claimedToday ? "Premio de Hoy Reclamado" : "Reclamar Premio de Hoy";
+      if (claimedToday) {
+        btn.disabled = true;
+        btn.textContent = "Recompensa de hoy reclamada";
+        btn.className = "w-full py-2.5 rounded-xl bg-white/15 text-white/60 font-black text-xs uppercase cursor-not-allowed";
+      } else {
+        const reward = STREAK_REWARDS[(state.streakDay - 1) % STREAK_REWARDS.length];
+        btn.disabled = false;
+        btn.textContent = `Reclamar Día ${state.streakDay} (+${reward} Coins)`;
+        btn.className = "w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase shadow-lg active:scale-95 transition";
+      }
+
       modal.classList.remove("hidden");
     }
 
@@ -2590,10 +2648,10 @@
       if (modal) modal.classList.add("hidden");
     }
 
-    function claimDailyStreak() {
+    function claimStreakReward() {
       const today = getTodayDateStr();
       if (state.lastStreakClaimDate === today) return;
-      const idx = Math.max(0, Math.min(6, (state.streakDay || 1) - 1));
+      const idx = (state.streakDay - 1) % STREAK_REWARDS.length;
       const reward = STREAK_REWARDS[idx];
       state.coins += reward;
       state.lastStreakClaimDate = today;
@@ -2605,18 +2663,50 @@
       openStreakModal();
     }
 
-    /* ---------------- COPIA DE SEGURIDAD ---------------- */
-    function openBackupModal() {
-      const modal = document.getElementById("backupModal");
+    /* ---------------- AJUSTES (GUARDAR, SONIDO Y REINICIAR) ---------------- */
+    function openSettingsModal() {
+      const modal = document.getElementById("settingsModal");
       const box = document.getElementById("backupCodeBox");
       if (!modal || !box) return;
       box.value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      updateSoundButtonUI();
+      hideResetConfirmation();
       modal.classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
     }
 
-    function closeBackupModal() {
-      const modal = document.getElementById("backupModal");
+    function closeSettingsModal() {
+      const modal = document.getElementById("settingsModal");
       if (modal) modal.classList.add("hidden");
+      hideResetConfirmation();
+    }
+
+    function showResetConfirmation() {
+      const confirmBox = document.getElementById("resetConfirmBox");
+      const promptBtn = document.getElementById("resetCollectionPromptBtn");
+      if (confirmBox) confirmBox.classList.remove("hidden");
+      if (promptBtn) promptBtn.classList.add("hidden");
+    }
+
+    function hideResetConfirmation() {
+      const confirmBox = document.getElementById("resetConfirmBox");
+      const promptBtn = document.getElementById("resetCollectionPromptBtn");
+      if (confirmBox) confirmBox.classList.add("hidden");
+      if (promptBtn) promptBtn.classList.remove("hidden");
+    }
+
+    function confirmResetCollection() {
+      state = JSON.parse(JSON.stringify(defaultState));
+      state.freePackTimestamp = Date.now() - TWELVE_HOURS_MS;
+      saveState();
+      updateSoundButtonUI();
+      updateGlobalStatsUI();
+      updateFreePackTimerUI();
+      renderCurrentAlbumPage();
+      renderDuplicatesView();
+      initDailyTrivia();
+      closeSettingsModal();
+      showToast("Colección reiniciada desde cero");
     }
 
     function copyBackupCode() {
@@ -2634,10 +2724,11 @@
         const decoded = JSON.parse(decodeURIComponent(escape(atob(box.value.trim()))));
         state = Object.assign(JSON.parse(JSON.stringify(defaultState)), decoded);
         saveState();
+        updateSoundButtonUI();
         updateGlobalStatsUI();
         renderCurrentAlbumPage();
         renderDuplicatesView();
-        closeBackupModal();
+        closeSettingsModal();
         showToast("Progreso restaurado correctamente");
       } catch (e) {
         showToast("Código de seguridad inválido");
