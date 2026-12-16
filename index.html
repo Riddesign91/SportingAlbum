@@ -1323,7 +1323,7 @@
       if (fb) fb.style.display = "flex";
     }
 
-    function buildStickerGraphicHTML(sticker, sizeClass = "w-full h-full") {
+    function buildStickerGraphicHTML(sticker, sizeClass = "w-full h-full", fitContain = false) {
       const candidates = getStickerImageCandidates(sticker);
       const firstSrc = candidates[0] || "";
       const encodedCandidates = encodeURIComponent(JSON.stringify(candidates));
@@ -1337,6 +1337,8 @@
         ? `<div class="holo-sheen"></div>`
         : (sticker.rarity === "oro" ? `<div class="gold-shimmer"></div>` : "");
 
+      const imgFitClass = fitContain ? "w-full h-full object-contain" : "w-full h-full object-cover";
+
       return `
         <div class="relative ${sizeClass} rounded-xl overflow-hidden bg-gradient-to-b from-[#8f1126] via-[#5c0b19] to-[#2e050c] ${rClass} flex flex-col items-center justify-center">
           <img
@@ -1345,7 +1347,7 @@
             data-cidx="0"
             alt="${sticker.title}"
             loading="lazy"
-            class="w-full h-full object-cover"
+            class="${imgFitClass}"
             onerror="handleStickerImgError(this)"
           />
           <div class="hidden w-full h-full p-2 flex-col items-center justify-between text-center bg-gradient-to-b from-[#a6142c] to-[#3b0610]">
@@ -1680,8 +1682,8 @@
       const isLandscape = s.orientation === "landscape";
 
       const defaultSize = isLandscape
-        ? "w-[144px] h-[100px] sm:w-[162px] sm:h-[113px]"
-        : "w-[96px] h-[126px] sm:w-[106px] sm:h-[138px]";
+        ? "w-[140px] h-[98px] sm:w-[156px] sm:h-[109px]"
+        : "w-[92px] h-[122px] sm:w-[102px] sm:h-[134px]";
       const sizeClass = customSizeClass || defaultSize;
 
       if (isPasted) {
@@ -1746,7 +1748,7 @@
 
       if (page.layout === "grid-2x4-land") {
         grid.innerHTML = `
-          <div class="grid grid-cols-2 gap-2.5 sm:gap-3 place-items-center">
+          <div class="grid grid-cols-2 gap-3.5 sm:gap-4 place-items-center">
             ${page.ids.map(id => renderSlotHTML(id)).join("")}
           </div>
         `;
@@ -1758,7 +1760,7 @@
         `;
       } else if (page.layout === "squad-cover") {
         grid.innerHTML = `
-          <div class="grid grid-cols-3 gap-2 sm:gap-2.5 place-items-center">
+          <div class="grid grid-cols-3 gap-3 sm:gap-3.5 place-items-center">
             ${renderSlotHTML(page.ids[0])}
             <div class="col-span-2 w-full flex flex-col items-center justify-center text-center select-none px-1">
               <div class="w-full font-elegant-sans season-2627-effect text-2xl sm:text-3xl font-extrabold tracking-[0.14em] leading-none uppercase">PLANTILLA</div>
@@ -1769,7 +1771,7 @@
         `;
       } else if (page.layout === "centenary-cover") {
         grid.innerHTML = `
-          <div class="grid grid-cols-3 gap-2 sm:gap-2.5 place-items-center">
+          <div class="grid grid-cols-3 gap-3 sm:gap-3.5 place-items-center">
             <div class="col-span-3 w-full text-center py-1 select-none">
               <h3 class="w-full font-display text-3xl sm:text-4xl font-black tracking-[0.18em] text-white drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">LEYENDAS</h3>
               <p class="w-full font-display text-xs sm:text-sm font-bold text-amber-200 mt-1 drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">Jugadores con más de cien partidos en el Sporting</p>
@@ -1779,7 +1781,7 @@
         `;
       } else {
         grid.innerHTML = `
-          <div class="grid grid-cols-3 gap-2 sm:gap-2.5 place-items-center">
+          <div class="grid grid-cols-3 gap-3 sm:gap-3.5 place-items-center">
             ${page.ids.map(id => renderSlotHTML(id)).join("")}
           </div>
         `;
@@ -2206,8 +2208,8 @@
         statusTag.className = "px-3.5 py-1 rounded-full bg-[#d61534] text-white font-black text-xs tracking-wider shadow";
       }
 
-      const sizeClass = item.sticker.orientation === "landscape" ? "w-80 h-56" : "w-60 h-80";
-      slot.innerHTML = buildStickerGraphicHTML(item.sticker, sizeClass);
+      const sizeClass = item.sticker.orientation === "landscape" ? "w-80 aspect-[16/11]" : "w-56 aspect-[3/4]";
+      slot.innerHTML = buildStickerGraphicHTML(item.sticker, sizeClass, true);
       nextBtn.textContent = currentRevealIdx < 4 ? "Siguiente Cromo" : "Guardar en Álbum";
     }
 
