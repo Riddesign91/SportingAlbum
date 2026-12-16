@@ -1343,28 +1343,79 @@
       const imgFitClass = fitContain ? "w-full h-full object-contain" : "w-full h-full object-cover";
 
       return `
-        <div class="relative ${sizeClass} rounded-xl overflow-hidden bg-gradient-to-b from-[#8f1126] via-[#5c0b19] to-[#2e050c] ${rClass} flex flex-col items-center justify-center">
-          <img
-            src="${firstSrc}"
-            data-candidates="${encodedCandidates}"
-            data-cidx="0"
-            alt="${sticker.title}"
-            loading="lazy"
-            class="${imgFitClass}"
-            onerror="handleStickerImgError(this)"
-          />
-          <div class="hidden w-full h-full p-2 flex-col items-center justify-between text-center bg-gradient-to-b from-[#a6142c] to-[#3b0610]">
-            <div class="w-full flex items-center justify-between text-[9px] font-black text-amber-300">
-              <span>#${String(sticker.id).padStart(3, "0")}</span>
-              <span>RSG</span>
-            </div>
-            <div class="my-auto px-1">
-              <div class="text-[11px] font-black uppercase leading-tight text-white line-clamp-3">${sticker.title}</div>
-              <div class="text-[9px] font-semibold text-amber-200/85 mt-0.5 line-clamp-1">${sticker.subtitle || ""}</div>
-            </div>
-            <div class="text-[8px] font-extrabold uppercase tracking-wider text-white/70">${sticker.section}</div>
+        <div onclick="pasteSticker(${id})" class="relative ${sizeClass} rounded-xl border-2 border-amber-400 bg-amber-400/20 backdrop-blur-xs flex flex-col items-center justify-center p-1.5 text-center cursor-pointer sticker-ready-pulse">
+          <span class="text-[10px] font-black text-amber-300">#${String(id).padStart(3, "0")}</span>
+          <span class="text-[10px] font-extrabold text-white leading-tight line-clamp-2 my-0.5">${s.title}</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[9px] uppercase">Pegar</span>
+        </div>
+      `;
+    }
+
+    function getUncollectedSlotStyle(rarity) {
+      if (rarity === "oro") {
+        return {
+          bg: "bg-amber-950/75 border-amber-500/60 shadow-[inset_0_0_16px_rgba(120,53,15,0.85)]",
+          num: "text-amber-300/90",
+          title: "text-amber-100/75"
+        };
+      }
+      if (rarity === "holografico") {
+        return {
+          bg: "bg-sky-950/75 border-sky-400/60 shadow-[inset_0_0_16px_rgba(12,74,110,0.85)]",
+          num: "text-sky-300/90",
+          title: "text-sky-100/75"
+        };
+      }
+      if (rarity === "plata") {
+        return {
+          bg: "bg-slate-600/70 border-slate-300/60 shadow-[inset_0_0_16px_rgba(71,85,105,0.85)]",
+          num: "text-slate-200/90",
+          title: "text-slate-100/75"
+        };
+      }
+      return {
+        bg: "bg-black/65 border-white/35 shadow-[inset_0_0_14px_rgba(0,0,0,0.85)]",
+        num: "text-white/75",
+        title: "text-white/55"
+      };
+    }
+
+    function renderSlotHTML(id, customSizeClass = null, isPuzzlePiece = false) {
+      const s = STICKER_MAP[id];
+      if (!s) return "";
+      const isPasted = !!state.pasted[id];
+      const invCount = Number(state.inventory[id] || 0);
+      const isReady = !isPasted && invCount > 0;
+      const isLandscape = s.orientation === "landscape";
+
+      const defaultSize = isLandscape
+        ? "w-[154px] h-[108px] sm:w-[172px] sm:h-[120px]"
+        : "w-[101px] h-[134px] sm:w-[112px] sm:h-[147px]";
+      const sizeClass = customSizeClass || defaultSize;
+
+      if (isPasted) {
+        return `
+          <div onclick="openCardDetailModal(${id})" class="relative ${sizeClass} cursor-pointer transition-transform active:scale-95">
+            ${buildStickerGraphicHTML(s, "w-full h-full")}
           </div>
-          ${overlayFx}
+        `;
+      }
+
+      if (isReady) {
+        return `
+          <div onclick="pasteSticker(${id})" class="relative ${sizeClass} rounded-xl border-2 border-amber-400 bg-amber-400/20 backdrop-blur-xs flex flex-col items-center justify-center p-1.5 text-center cursor-pointer sticker-ready-pulse">
+            <span class="text-[10px] font-black text-amber-300">#${String(id).padStart(3, "0")}</span>
+            <span class="text-[10px] font-extrabold text-white leading-tight line-clamp-2 my-0.5">${s.title}</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[9px] uppercase">Pegar</span>
+          </div>
+        `;
+      }
+
+      const slotStyle = getUncollectedSlotStyle(s.rarity);
+      return `
+        <div onclick="showToast('Cromo #${String(id).padStart(3, "0")} aún no conseguido')" class="relative ${sizeClass} ${isPuzzlePiece ? "rounded-none border" : "rounded-xl border border-dashed"} ${slotStyle.bg} flex flex-col items-center justify-center p-1 text-center cursor-pointer transition">
+          <span class="text-xs font-black ${slotStyle.num}">${id}</span>
+          <span class="text-[9px] font-semibold ${slotStyle.title} leading-tight line-clamp-2 mt-0.5">${s.title}</span>
         </div>
       `;
     }
@@ -1853,6 +1904,11 @@
     function openCardDetailModal(id) {
       const s = STICKER_MAP[id];
       if (!s) return;
+      const isOwned = !!state.pasted[id] || Number(state.inventory[id] || 0) > 0;
+      if (!isOwned) {
+        showToast(`Cromo #${String(id).padStart(3, "0")} aún no conseguido`);
+        return;
+      }
       const modal = document.getElementById("cardDetailModal");
       const badge = document.getElementById("detailRarityBadge");
       const title = document.getElementById("detailTitle");
