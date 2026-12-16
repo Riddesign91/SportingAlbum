@@ -1215,11 +1215,18 @@
         .replace(/^_+|_+$/g, "");
     }
 
+    function stripAccentsFromFilename(fileName) {
+      return String(fileName || "")
+        .replace(/\u00a0/g, "a")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
     function parseRarityFromFileName(fileName) {
       const lower = String(fileName || "").toLowerCase();
-      if (lower.includes("_holo")) return "holografico";
-      if (lower.includes("_oro")) return "oro";
-      if (lower.includes("_plata")) return "plata";
+      if (/_holo\./i.test(lower) || /_holografico\./i.test(lower)) return "holografico";
+      if (/_oro\./i.test(lower)) return "oro";
+      if (/_plata\./i.test(lower)) return "plata";
       return "normal";
     }
 
@@ -1442,19 +1449,20 @@
       }
 
       if (exactName) {
+        const cleanAsciiName = stripAccentsFromFilename(exactName);
         const altSpaceName = exactName.replace(/\u00a0/g, " ");
-        const altAsciiName = exactName.replace(/\u00a0/g, "a");
+        const altNfcName = exactName.normalize("NFC");
         const altNfdName = exactName.normalize("NFD");
-        const names = [...new Set([exactName, altSpaceName, altAsciiName, altNfdName])];
+        const names = [...new Set([cleanAsciiName, exactName, altSpaceName, altNfcName, altNfdName])];
         for (const n of names) {
           const encN = encodeURIComponent(n);
           list.push(`Cromos/${encN}`);
           list.push(`${basePath}Cromos/${encN}`);
           list.push(`./Cromos/${encN}`);
+          list.push(`Cromos/${n}`);
           list.push(`cromos/${encN}`);
           list.push(`${basePath}cromos/${encN}`);
           list.push(encN);
-          list.push(`Cromos/${n}`);
           if (resolvedRepoConfig.owner && resolvedRepoConfig.repo) {
             const rawBase = `https://raw.githubusercontent.com/${resolvedRepoConfig.owner}/${resolvedRepoConfig.repo}/${encodeURIComponent(resolvedRepoConfig.branch)}`;
             list.push(`${rawBase}/Cromos/${encN}`);
@@ -1761,128 +1769,113 @@
       renderAlbumPage();
     }
 
-    function checkPageCompletionBonus(pageNum) {
-      const pageObj = ALBUM_PAGES[pageNum - 1];
-      if (!pageObj) return;
-      if (state.completedPagesBonus.includes(pageNum)) return;
-      const allDone = pageObj.ids.every(id => state.pasted[id]);
-      if (allDone) {
-        state.completedPagesBonus.push(pageNum);
-        state.coins += 50;
-        playFx("coin");
-        showToast(`¡Hoja ${pageNum} completada! +50 PuxaCoins`);
-      }
-    }
-
     function pasteSticker(id) {
-      if (state.pasted[id]) return;
-      if ((state.inventory[id] || 0) <= 0) return;
+      const st = STICKER_MAP[id];
+      if (!st || state.pasted[id] || (state.inventory[id] || 0) <= 0) return;
+
       state.pasted[id] = true;
-      checkPageCompletionBonus(state.currentPage);
+      state.inventory[id]--;
+      if (state.inventory[id] <= 0) delete state.inventory[id];
+
+      const pageObj = ALBUM_PAGES.find(p => p.ids.includes(id));
+      if (pageObj && !state.completedPagesBonus.includes(pageObj.pageNum)) {
+        const allPasted = pageObj.ids.every(sid => Boolean(state.pasted[sid]));
+        if (allPasted) {
+          state.completedPagesBonus.push(pageObj.pageNum);
+          state.coins += 50;
+          showToast(`¡Página ${pageObj.pageNum} completada! +50 PuxaCoins`);
+        }
+      }
+
       saveState();
-      playFx("rare");
-      showToast(`¡Cromo #${id} pegado en el álbum!`);
+      playFx(st.rarity === "oro" || st.rarity === "holografico" ? "rare" : "paste");
       updateHeaderAndBadges();
       renderAlbumPage();
+      renderDuplicatesView();
     }
 
     function pasteAllAvailableStickers() {
       const pageObj = ALBUM_PAGES[state.currentPage - 1];
       if (!pageObj) return;
-      let pastedAny = 0;
-      pageObj.ids.forEach(id => {
-        if (!state.pasted[id] && (state.inventory[id] || 0) > 0) {
-          state.pasted[id] = true;
-          pastedAny++;
-        }
-      });
-      if (pastedAny > 0) {
-        checkPageCompletionBonus(state.currentPage);
-        saveState();
-        playFx("rare");
-        showToast(`¡${pastedAny} cromos pegados!`);
-        updateHeaderAndBadges();
-        renderAlbumPage();
-      }
+      const readyIds = pageObj.ids.filter(id => !state.pasted[id] && (state.inventory[id] || 0) > 0);
+      if (readyIds.length === 0) return;
+      readyIds.forEach(id => pasteSticker(id));
+      showToast(`¡${readyIds.length} cromos pegados en esta página!`);
     }
 
-    /* ---------------- KIOSKO Y APERTURA DE SOBRES ---------------- */
-    function getAvailableFreePacksCount() {
+    /* ---------------- SOBRES Y KIOSKO ---------------- */
+    function getFreePackCount() {
       const elapsed = Math.max(0, Date.now() - (state.freePackTimestamp || 0));
       return Math.min(2, Math.floor(elapsed / TWELVE_HOURS_MS));
     }
 
     function updateFreePackTimerUI() {
+      const count = getFreePackCount();
       const timerEl = document.getElementById("freePackTimerText");
       const stockEl = document.getElementById("freePackStockText");
       const btnEl = document.getElementById("freePackBtn");
       if (!timerEl || !stockEl || !btnEl) return;
 
-      const avail = getAvailableFreePacksCount();
-      stockEl.textContent = `${avail}/2 disponibles`;
-      btnEl.disabled = avail <= 0;
+      stockEl.textContent = `${count}/2 disponibles`;
+      btnEl.disabled = count <= 0;
 
-      if (avail >= 2) {
-        timerEl.textContent = "Máx. 2/2 acumulados";
+      if (count >= 2) {
+        timerEl.textContent = "Máximo acumulado (2/2)";
       } else {
         const elapsed = Math.max(0, Date.now() - (state.freePackTimestamp || 0));
         const rem = TWELVE_HOURS_MS - (elapsed % TWELVE_HOURS_MS);
-        const hrs = Math.floor(rem / 3600000);
-        const mins = Math.floor((rem % 3600000) / 60000);
-        const secs = Math.floor((rem % 60000) / 1000);
-        timerEl.textContent = `Próx: ${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        const h = String(Math.floor(rem / 3600000)).padStart(2, "0");
+        const m = String(Math.floor((rem % 3600000) / 60000)).padStart(2, "0");
+        const s = String(Math.floor((rem % 60000) / 1000)).padStart(2, "0");
+        timerEl.textContent = `Próx: ${h}:${m}:${s}`;
       }
     }
 
     function claimFreePack() {
-      const avail = getAvailableFreePacksCount();
-      if (avail <= 0) {
-        showToast("Aún no tienes sobres gratuitos disponibles");
-        return;
-      }
-      if (avail >= 2) {
+      const count = getFreePackCount();
+      if (count <= 0) return;
+      if (count >= 2) {
         state.freePackTimestamp = Date.now() - TWELVE_HOURS_MS;
       } else {
-        state.freePackTimestamp = (state.freePackTimestamp || Date.now()) + TWELVE_HOURS_MS;
+        state.freePackTimestamp += TWELVE_HOURS_MS;
       }
       saveState();
       updateFreePackTimerUI();
       openPackFlow("standard");
     }
 
-    function openPackOddsModal(packType) {
+    function buyPack(type) {
+      const cost = type === "premium" ? 500 : 100;
+      if (state.coins < cost) {
+        showToast("No tienes suficientes PuxaCoins");
+        return;
+      }
+      state.coins -= cost;
+      saveState();
+      updateHeaderAndBadges();
+      openPackFlow(type);
+    }
+
+    function openPackOddsModal(type) {
+      const modal = document.getElementById("packOddsModal");
       const title = document.getElementById("packOddsTitle");
       const body = document.getElementById("packOddsBody");
-      const modal = document.getElementById("packOddsModal");
-      if (!title || !body || !modal) return;
+      if (!modal || !title || !body) return;
 
-      if (packType === "premium") {
-        title.textContent = "Probabilidades • Sobre Premium";
+      if (type === "premium") {
+        title.textContent = "Sobre Premium (5 Cromos)";
         body.innerHTML = `
-          <div class="p-2.5 rounded-xl bg-black/35 border border-amber-400/35">
-            <div class="font-black text-amber-300 uppercase mb-1">1.er Cromo Garantizado</div>
-            <div class="flex justify-between"><span>Holográfico</span><span class="font-black text-cyan-300">30%</span></div>
-            <div class="flex justify-between"><span>Oro</span><span class="font-black text-amber-300">20%</span></div>
-            <div class="flex justify-between"><span>Plata</span><span class="font-black text-slate-200">40%</span></div>
-            <div class="flex justify-between"><span>Normal</span><span class="font-bold text-white/80">10%</span></div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-black/35 border border-white/15">
-            <div class="font-black text-white uppercase mb-1">4 Cromos Siguientes</div>
-            <div class="flex justify-between"><span>Holográfico</span><span class="font-black text-cyan-300">25%</span></div>
-            <div class="flex justify-between"><span>Oro</span><span class="font-black text-amber-300">12%</span></div>
-            <div class="flex justify-between"><span>Plata</span><span class="font-black text-slate-200">50%</span></div>
-            <div class="flex justify-between"><span>Normal</span><span class="font-bold text-white/80">13%</span></div>
-          </div>
+          <div class="p-2 rounded-lg bg-black/35 flex justify-between"><span class="font-bold text-slate-200">Cromo Plata</span><span class="font-black text-white">55%</span></div>
+          <div class="p-2 rounded-lg bg-black/35 flex justify-between"><span class="font-bold text-amber-300">Cromo Oro</span><span class="font-black text-amber-300">30%</span></div>
+          <div class="p-2 rounded-lg bg-black/35 flex justify-between"><span class="font-bold text-cyan-300">Cromo Holográfico</span><span class="font-black text-cyan-300">15%</span></div>
         `;
       } else {
-        title.textContent = "Probabilidades • Sobre Estándar";
+        title.textContent = "Sobre Estándar (5 Cromos)";
         body.innerHTML = `
-          <div class="p-2.5 rounded-xl bg-black/35 border border-white/20 space-y-1">
-            <div class="flex justify-between"><span>Oro</span><span class="font-black text-amber-300">3%</span></div>
-            <div class="flex justify-between"><span>Holográfico</span><span class="font-black text-cyan-300">12%</span></div>
-            <div class="flex justify-between"><span>Plata</span><span class="font-black text-slate-200">25%</span></div>
-            <div class="flex justify-between"><span>Normal</span><span class="font-bold text-white/85">60%</span></div>
-          </div>
+          <div class="p-2 rounded-lg bg-black/35 flex justify-between"><span class="font-bold text-white">Cromo Normal</span><span class="font-black text-white">68%</span></div>
+          <div class="p-2 rounded-lg bg-black/35 flex justify-between"><span class="font-bold text-slate-200">Cromo Plata</span><span class="font-black text-slate-200">22%</span></div>
+          <div class="p-2 rounded-lg bg-black/35 flex justify-between"><span class="font-bold text-amber-300">Cromo Oro</span><span class="font-black text-amber-300">7%</span></div>
+          <div class="p-2 rounded-lg bg-black/35 flex justify-between"><span class="font-bold text-cyan-300">Cromo Holográfico</span><span class="font-black text-cyan-300">3%</span></div>
         `;
       }
       modal.classList.remove("hidden");
@@ -1893,82 +1886,55 @@
       if (modal) modal.classList.add("hidden");
     }
 
-    function pickStickerByRarity(targetRarity) {
-      const availablePool = STICKERS.filter(s => s.id >= 66 && s.id <= 222);
-      const matching = availablePool.filter(s => s.rarity === targetRarity);
-      const pool = matching.length > 0 ? matching : availablePool;
+    function pickStickerByRarity(packType) {
+      const roll = Math.random() * 100;
+      let targetRarity = "normal";
+      if (packType === "premium") {
+        if (roll < 15) targetRarity = "holografico";
+        else if (roll < 45) targetRarity = "oro";
+        else targetRarity = "plata";
+      } else {
+        if (roll < 3) targetRarity = "holografico";
+        else if (roll < 10) targetRarity = "oro";
+        else if (roll < 32) targetRarity = "plata";
+        else targetRarity = "normal";
+      }
+
+      const eligiblePool = STICKERS.filter(s => s.id >= 66 && s.id <= 222);
+      const matchingRarity = eligiblePool.filter(s => s.rarity === targetRarity);
+      const pool = matchingRarity.length > 0 ? matchingRarity : eligiblePool;
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
-    function rollRarity(packType, cardIndex) {
-      const r = Math.random() * 100;
-      if (packType === "premium") {
-        if (cardIndex === 0) {
-          if (r < 30) return "holografico";
-          if (r < 50) return "oro";
-          if (r < 90) return "plata";
-          return "normal";
-        } else {
-          if (r < 25) return "holografico";
-          if (r < 37) return "oro";
-          if (r < 87) return "plata";
-          return "normal";
-        }
-      } else {
-        if (r < 3) return "oro";
-        if (r < 15) return "holografico";
-        if (r < 40) return "plata";
-        return "normal";
-      }
-    }
-
-    function buyPack(packType) {
-      const cost = packType === "premium" ? 500 : 100;
-      if (state.coins < cost) {
-        showToast("No tienes suficientes PuxaCoins");
-        return;
-      }
-      state.coins -= cost;
-      saveState();
-      updateHeaderAndBadges();
-      openPackFlow(packType);
-    }
-
-    let currentPackCards = [];
+    let currentPackPulls = [];
     let currentRevealIdx = 0;
-    let packTornDone = false;
 
     function openPackFlow(packType) {
-      currentPackCards = [];
+      currentPackPulls = [];
       for (let i = 0; i < 5; i++) {
-        const rarity = rollRarity(packType, i);
-        const st = pickStickerByRarity(rarity);
-        const isNew = (state.inventory[st.id] || 0) === 0 && !state.pasted[st.id];
-        state.inventory[st.id] = (state.inventory[st.id] || 0) + 1;
-        currentPackCards.push({ sticker: st, isNew });
+        const picked = pickStickerByRarity(packType);
+        const alreadyOwned = Boolean(state.pasted[picked.id]) || (state.inventory[picked.id] || 0) > 0;
+        state.inventory[picked.id] = (state.inventory[picked.id] || 0) + 1;
+        currentPackPulls.push({ sticker: picked, isNew: !alreadyOwned });
       }
       saveState();
       updateHeaderAndBadges();
-      renderAlbumPage();
-
-      currentRevealIdx = 0;
-      packTornDone = false;
 
       const modal = document.getElementById("packOpeningModal");
       const tearStage = document.getElementById("packTearStage");
       const revealStage = document.getElementById("packRevealStage");
-      const artImg = document.getElementById("packArtImg");
-      const fallback = document.getElementById("packArtFallback");
-      const titleLabel = document.getElementById("packTitleLabel");
       const bar = document.getElementById("tearProgressBar");
+      const artImg = document.getElementById("packArtImg");
+      const artFallback = document.getElementById("packArtFallback");
+      const titleLabel = document.getElementById("packTitleLabel");
 
       if (bar) bar.style.width = "0%";
-      if (titleLabel) titleLabel.textContent = packType === "premium" ? "SOBRE PREMIUM" : "SOBRE ESTÁNDAR";
-      if (fallback) fallback.style.display = "none";
       if (artImg) {
         artImg.style.display = "block";
         artImg.src = packType === "premium" ? "sobre_premium.png" : "sobre_estandar.png";
       }
+      if (artFallback) artFallback.style.display = "none";
+      if (titleLabel) titleLabel.textContent = packType === "premium" ? "SOBRE PREMIUM" : "SOBRE ESTÁNDAR";
 
       if (tearStage) tearStage.classList.remove("hidden");
       if (revealStage) revealStage.classList.add("hidden");
@@ -1976,52 +1942,46 @@
     }
 
     function completePackTear() {
-      if (packTornDone) return;
-      packTornDone = true;
       playFx("tear");
       const tearStage = document.getElementById("packTearStage");
       const revealStage = document.getElementById("packRevealStage");
       if (tearStage) tearStage.classList.add("hidden");
       if (revealStage) revealStage.classList.remove("hidden");
-      renderPackRevealStep();
+      currentRevealIdx = 0;
+      renderPackRevealCard();
     }
 
-    function renderPackRevealStep() {
-      const item = currentPackCards[currentRevealIdx];
-      if (!item) return;
+    function renderPackRevealCard() {
+      const pull = currentPackPulls[currentRevealIdx];
+      if (!pull) return;
+      const idxEl = document.getElementById("revealIndexLabel");
+      const tagEl = document.getElementById("revealStatusTag");
+      const slotEl = document.getElementById("revealCardSlot");
+      const btnEl = document.getElementById("nextRevealBtn");
 
-      const idxLabel = document.getElementById("revealIndexLabel");
-      const statusTag = document.getElementById("revealStatusTag");
-      const slot = document.getElementById("revealCardSlot");
-      const nextBtn = document.getElementById("nextRevealBtn");
-
-      if (idxLabel) idxLabel.textContent = String(currentRevealIdx + 1);
-      if (statusTag) {
-        statusTag.textContent = item.isNew ? "NUEVO" : "REPE";
-        statusTag.className = item.isNew
+      if (idxEl) idxEl.textContent = String(currentRevealIdx + 1);
+      if (tagEl) {
+        tagEl.textContent = pull.isNew ? "NUEVO" : "REPETIDO";
+        tagEl.className = pull.isNew
           ? "px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs tracking-wider shadow"
-          : "px-3.5 py-1 rounded-full bg-[#d61534] text-white font-black text-xs tracking-wider shadow";
+          : "px-3.5 py-1 rounded-full bg-white/20 text-white font-black text-xs tracking-wider shadow";
       }
-
-      const isLand = item.sticker.orientation === "landscape";
-      const sizeCls = isLand ? "w-80 h-56" : "w-60 h-80";
-      if (slot) {
-        slot.innerHTML = renderStickerCardHTML(item.sticker, sizeCls, true);
+      const isLand = pull.sticker.orientation === "landscape";
+      if (slotEl) {
+        slotEl.innerHTML = renderStickerCardHTML(pull.sticker, isLand ? "w-64 h-44" : "w-48 h-64", true);
       }
-
-      if (item.sticker.rarity === "oro" || item.sticker.rarity === "holografico") {
+      if (btnEl) {
+        btnEl.textContent = currentRevealIdx >= currentPackPulls.length - 1 ? "Finalizar Sobre" : "Siguiente Cromo";
+      }
+      if (pull.sticker.rarity === "oro" || pull.sticker.rarity === "holografico") {
         playFx("rare");
-      }
-
-      if (nextBtn) {
-        nextBtn.textContent = currentRevealIdx < currentPackCards.length - 1 ? "Siguiente Cromo" : "Guardar en Álbum";
       }
     }
 
     function advancePackReveal() {
-      if (currentRevealIdx < currentPackCards.length - 1) {
+      if (currentRevealIdx < currentPackPulls.length - 1) {
         currentRevealIdx++;
-        renderPackRevealStep();
+        renderPackRevealCard();
       } else {
         const modal = document.getElementById("packOpeningModal");
         if (modal) modal.classList.add("hidden");
@@ -2030,47 +1990,59 @@
       }
     }
 
-    (function initPackSwipeGesture() {
+    (function initPackTearInteraction() {
       const env = document.getElementById("packEnvelope");
+      const bar = document.getElementById("tearProgressBar");
       if (!env) return;
       let startX = null;
-      let startY = null;
+      let torn = false;
 
-      function onStart(x, y) {
+      const onStart = x => {
         startX = x;
-        startY = y;
-      }
-      function onMove(x, y) {
-        if (startX === null || packTornDone) return;
-        const dist = Math.hypot(x - startX, y - startY);
-        const pct = Math.min(100, Math.round((dist / 95) * 100));
-        const bar = document.getElementById("tearProgressBar");
+        torn = false;
+      };
+      const onMove = x => {
+        if (startX === null || torn) return;
+        const pct = Math.min(100, Math.max(0, (Math.abs(x - startX) / 140) * 100));
         if (bar) bar.style.width = `${pct}%`;
         if (pct >= 100) {
+          torn = true;
           startX = null;
           completePackTear();
         }
-      }
-      function onEnd() {
-        if (!packTornDone) {
-          const bar = document.getElementById("tearProgressBar");
-          if (bar) bar.style.width = "0%";
+      };
+
+      env.addEventListener("touchstart", e => { if (e.touches[0]) onStart(e.touches[0].clientX); }, { passive: true });
+      env.addEventListener("touchmove", e => { if (e.touches[0]) onMove(e.touches[0].clientX); }, { passive: true });
+      env.addEventListener("mousedown", e => onStart(e.clientX));
+      window.addEventListener("mousemove", e => { if (startX !== null) onMove(e.clientX); });
+      window.addEventListener("mouseup", () => { startX = null; });
+    })();
+
+    (function initAlbumPageSwipeGesture() {
+      const leaf = document.getElementById("albumLeafContainer");
+      if (!leaf) return;
+      let touchStartX = null;
+      let touchStartY = null;
+
+      leaf.addEventListener("touchstart", e => {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
         }
-        startX = null;
-        startY = null;
-      }
-
-      env.addEventListener("touchstart", e => {
-        if (e.touches[0]) onStart(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
-      env.addEventListener("touchmove", e => {
-        if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
-      env.addEventListener("touchend", onEnd);
 
-      env.addEventListener("mousedown", e => onStart(e.clientX, e.clientY));
-      window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
-      window.addEventListener("mouseup", onEnd);
+      leaf.addEventListener("touchend", e => {
+        if (touchStartX === null || touchStartY === null || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = null;
+        touchStartY = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          if (dx < 0) nextAlbumPage();
+          else prevAlbumPage();
+        }
+      }, { passive: true });
     })();
 
     /* ---------------- DETALLES Y VISTA COMPLETA ---------------- */
