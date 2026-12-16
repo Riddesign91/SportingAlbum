@@ -932,1005 +932,972 @@
     });
 
     const TOTAL_BASE_STICKERS = 222;
-    const GITHUB_UPLOADED_RANGES = [
-      [9, 18],
-      [66, 222]
-    ];
-
-    function isStickerUploadedInGitHub(id) {
-      return GITHUB_UPLOADED_RANGES.some(([min, max]) => id >= min && id <= max);
-    }
-
-    function buildAlbumPages() {
-      const pages = [
-        { page: 1, title: "El Molinón", layout: "grid4x2", startId: 1, endId: 8 },
-        { page: 2, title: "Escudos Históricos", layout: "grid3x3", startId: 9, endId: 17 },
-        { page: 3, title: "Escudo Actual", layout: "puzzle3x3", startId: 18, endId: 26 },
-        { page: 4, title: "Plantilla Actual", layout: "coachSquad7", startId: 27, endId: 33 },
-        { page: 5, title: "Plantilla Actual", layout: "grid2x3", startId: 34, endId: 39 },
-        { page: 6, title: "Plantilla Actual", layout: "grid2x3", startId: 40, endId: 45 },
-        { page: 7, title: "Plantilla Actual", layout: "grid2x3", startId: 46, endId: 51 },
-        { page: 8, title: "Plantilla Actual", layout: "grid2x3", startId: 52, endId: 57 },
-        { page: 9, title: "Grandes Gestas", layout: "grid4x2", startId: 58, endId: 65 },
-        { page: 10, title: "Sporting en la UEFA", layout: "grid4x2", startId: 66, endId: 73 },
-        { page: 11, title: "Sporting en la UEFA", layout: "grid4x2", startId: 74, endId: 81 },
-        { page: 12, title: "Leyendas (+100 partidos)", layout: "centenaryHeader6", startId: 82, endId: 87 }
-      ];
-
-      let nextStart = 88;
-      for (let p = 13; p <= 27; p++) {
-        pages.push({
-          page: p,
-          title: "Leyendas (+100 partidos)",
-          layout: "grid3x3",
-          startId: nextStart,
-          endId: nextStart + 8
-        });
-        nextStart += 9;
-      }
-
-      pages.push({
-        page: 28,
-        title: "Edición Diamante",
-        layout: "grid3x3",
-        startId: 223,
-        endId: 231,
-        unlockable: true
-      });
-      pages.push({
-        page: 29,
-        title: "Edición Diamante",
-        layout: "grid3x3",
-        startId: 232,
-        endId: 240,
-        unlockable: true
-      });
-
-      return pages;
-    }
-    const ALBUM_PAGES = buildAlbumPages();
-
-    function getVisibleAlbumPages() {
-      const basePasted = Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS).length;
-      const unlocked = basePasted >= TOTAL_BASE_STICKERS;
-      return unlocked ? ALBUM_PAGES : ALBUM_PAGES.filter(p => !p.unlockable);
-    }
-
-    /* ---------------- ESTADO Y PERSISTENCIA ---------------- */
-    const STORAGE_KEY = "rsg_album_state_v7";
-    let state = {
-      coins: 300,
-      pasted: {},
-      unpasted: {},
-      duplicates: {},
-      currentPage: 1,
-      lastFreePackTime: 0,
-      triviaStreak: 0,
-      triviaDailyDate: "",
-      triviaDailyAnswered: 0,
-      triviaDailyCorrect: 0,
-      soundEnabled: true,
-      redeemedCodes: [],
-      claimedAchievements: [],
-      completedPagesRewarded: [],
-      streakCount: 0,
-      lastStreakDate: ""
+    const GITHUB_EXACT_FILES = {
+      10: "10_cromo_escudo_1912.png",
+      11: "11_cromo_escudo_1912_camiseta.png",
+      12: "12_cromo_escudo_1921_holo.png",
+      13: "13_cromo_escudo_1931.png",
+      14: "14_cromo_escudo_1940.png",
+      15: "15_cromo_escudo_1943.png",
+      16: "16_cromo_escudo_1950_plata.png",
+      17: "17_cromo_escudo_1966.png",
+      18: "18_cromo_escudo_1978_oro.png",
+      66: "66_cromo_sporting_torino_holo.png",
+      67: "67_cromo_torino_sporting_holo.png",
+      68: "68_cromo_sporting_estrella_roja.png",
+      69: "69_cromo_estrella_roja_sporting.png",
+      70: "70_cromo_sporting_psv.png",
+      71: "71_cromo_psv_sporting.png",
+      72: "72_cromo_bohemians_sporting.png",
+      73: "73_cromo_sporting_bohemians_plata.png",
+      74: "74_cromo_colonia_sporting.png",
+      75: "75_cromo_sporting_colonia.png",
+      76: "76_cromo_sporting_milan_oro.png",
+      77: "77_cromo_milan_sporting.png",
+      78: "78_cromo_sporting_partizan_plata.png",
+      79: "79_cromo_partizan_sporting.png",
+      80: "80_cromo_sporting_steaua.png",
+      81: "81_cromo_steaua_sporting_plata.png",
+      82: "82_cromo_sporting_abel_plata.png",
+      83: "83_cromo_sporting_abelardo_plata.png",
+      84: "84_cromo_sporting_ablanedo_i_plata.png",
+      85: "85_cromo_sporting_ablanedo_ii_oro.png",
+      86: "86_cromo_sporting_aitor_garcia.png",
+      87: "87_cromo_sporting_alberto.png",
+      88: "88_cromo_sporting_alcazar.png",
+      89: "89_cromo_sporting_alonso_plata.png",
+      90: "90_cromo_sporting_altisent_plata.png",
+      91: "91_cromo_sporting_amengual.png",
+      92: "92_cromo_sporting_arturo.png",
+      93: "93_cromo_sporting_avelino.png",
+      94: "94_cromo_sporting_babin.png",
+      95: "95_cromo_sporting_barral_plata.png",
+      96: "96_cromo_sporting_bernardo.png",
+      97: "97_cromo_sporting_biempica_plata.png",
+      98: "98_cromo_sporting_bilic_plata.png",
+      99: "99_cromo_sporting_cabal.png",
+      100: "100_cromo_sporting_calleja.png",
+      101: "101_cromo_sporting_campuzano.png",
+      102: "102_cromo_sporting_canella_holo.png",
+      103: "103_cromo_sporting_carlos_castro.png",
+      104: "104_cromo_sporting_carmelo.png",
+      105: "105_cromo_sporting_carmona_holo.png",
+      106: "106_cromo_sporting_castaner.png",
+      107: "107_cromo_sporting_castro_oro.png",
+      108: "108_cromo_sporting_castulo.png",
+      109: "109_cromo_sporting_cervigon_plata.png",
+      110: "110_cromo_sporting_cheryshev.png",
+      111: "111_cromo_sporting_cholo_dindurra_plata.png",
+      112: "112_cromo_sporting_churruca_holo.png",
+      113: "113_cromo_sporting_ciriaco_holo.png",
+      114: "114_cromo_sporting_cote.png",
+      115: "115_cromo_sporting_cuellar_plata.png",
+      116: "116_cromo_sporting_cundi_holo.png",
+      117: "117_cromo_sporting_dani_borreguero.png",
+      118: "118_cromo_sporting_david.png",
+      119: "119_cromo_sporting_david_cano.png",
+      120: "120_cromo_sporting_de_las_cuevas.png",
+      121: "121_cromo_sporting_diego_castro.png",
+      122: "122_cromo_sporting_diego_sanchez.png",
+      123: "123_cromo_sporting_djurdjevic_plata.png",
+      124: "124_cromo_sporting_dorado.png",
+      125: "125_cromo_sporting_doria_plata.png",
+      126: "126_cromo_sporting_echevarria.png",
+      127: "127_cromo_sporting_eloy_plata.png",
+      128: "128_cromo_sporting_emilio.png",
+      129: "129_cromo_sporting_erana_plata.png",
+      130: "130_cromo_sporting_espinosa_plata.png",
+      131: "131_cromo_sporting_esteban_plata.png",
+      132: "132_cromo_sporting_fabian.png",
+      133: "133_cromo_sporting_fanjul.png",
+      134: "134_cromo_sporting_ferrero_holo.png",
+      135: "135_cromo_sporting_florin.png",
+      136: "136_cromo_sporting_gaspar_plata.png",
+      137: "137_cromo_sporting_gerardo.png",
+      138: "138_cromo_sporting_german.png",
+      139: "139_cromo_sporting_herrero_i.png",
+      140: "140_cromo_sporting_herrero_ii.png",
+      141: "141_cromo_sporting_isma.png",
+      142: "142_cromo_sporting_isma_lopez.png",
+      143: "143_cromo_sporting_iv\u00a0n_hernandez.png",
+      144: "144_cromo_sporting_jaime.png",
+      145: "145_cromo_sporting_javi_fuego_plata.png",
+      146: "146_cromo_sporting_jimenez_oro.png",
+      147: "147_cromo_sporting_joaquin_oro.png",
+      148: "148_cromo_sporting_joaquin_villa.png",
+      149: "149_cromo_sporting_jony.png",
+      150: "150_cromo_sporting_jorge.png",
+      151: "151_cromo_sporting_jose_manuel_holo.png",
+      152: "152_cromo_sporting_juan_plata.png",
+      153: "153_cromo_sporting_juan_pablo.png",
+      154: "154_cromo_sporting_juanele.png",
+      155: "155_cromo_sporting_juanma.png",
+      156: "156_cromo_sporting_ladreda.png",
+      157: "157_cromo_sporting_lediakhov_plata.png",
+      158: "158_cromo_sporting_lora_plata.png",
+      159: "159_cromo_sporting_lozano.png",
+      160: "160_cromo_sporting_luis_hernandez.png",
+      161: "161_cromo_sporting_luis_moran.png",
+      162: "162_cromo_sporting_luis_sierra.png",
+      163: "163_cromo_sporting_luisin.png",
+      164: "164_cromo_sporting_maceda_holo.png",
+      165: "165_cromo_sporting_manjarin.png",
+      166: "166_cromo_sporting_marino_plata.png",
+      167: "167_cromo_sporting_mario_cotelo.png",
+      168: "168_cromo_sporting_medina_holo.png",
+      169: "169_cromo_sporting_megido.png",
+      170: "170_cromo_sporting_mesa.png",
+      171: "171_cromo_sporting_michel.png",
+      172: "172_cromo_sporting_mingo.png",
+      173: "173_cromo_sporting_molinucu_holo.png",
+      174: "174_cromo_sporting_monchu.png",
+      175: "175_cromo_sporting_montes_plata.png",
+      176: "176_cromo_sporting_muniz.png",
+      177: "177_cromo_sporting_nacho_cases.png",
+      178: "178_cromo_sporting_nacho_martin.png",
+      179: "179_cromo_sporting_nacho_mendez_plata.png",
+      180: "180_cromo_sporting_nani.png",
+      181: "181_cromo_sporting_ortiz_holo.png",
+      182: "182_cromo_sporting_oscar.png",
+      183: "183_cromo_sporting_otero.png",
+      184: "184_cromo_sporting_pablo_plata.png",
+      185: "185_cromo_sporting_pablo_alvarez.png",
+      186: "186_cromo_sporting_pablo_garcia.png",
+      187: "187_cromo_sporting_pablo_perez.png",
+      188: "188_cromo_sporting_pascual.png",
+      189: "189_cromo_sporting_pedro_diaz.png",
+      190: "190_cromo_sporting_pellicer.png",
+      191: "191_cromo_sporting_pena.png",
+      192: "192_cromo_sporting_pin_plata.png",
+      193: "193_cromo_sporting_pio.png",
+      194: "194_cromo_sporting_pocholo_plata.png",
+      195: "195_cromo_sporting_prendes.png",
+      196: "196_cromo_sporting_puente_plata.png",
+      197: "197_cromo_sporting_queipo.png",
+      198: "198_cromo_sporting_quini_oro.png",
+      199: "199_cromo_sporting_quiros.png",
+      200: "200_cromo_sporting_redondo_holo.png",
+      201: "201_cromo_sporting_rivero.png",
+      202: "202_cromo_sporting_roberto_plata.png",
+      203: "203_cromo_sporting_rosas_plata.png",
+      204: "204_cromo_sporting_ruben_suarez.png",
+      205: "205_cromo_sporting_sanchez_holo.png",
+      206: "206_cromo_sporting_sastre_holo.png",
+      207: "207_cromo_sporting_sergio_alvarez.png",
+      208: "208_cromo_sporting_sion_plata.png",
+      209: "209_cromo_sporting_sion_i.png",
+      210: "210_cromo_sporting_sion_iii.png",
+      211: "211_cromo_sporting_solabarrieta.png",
+      212: "212_cromo_sporting_tamayo_holo.png",
+      213: "213_cromo_sporting_tati_plata.png",
+      214: "214_cromo_sporting_tom\u00a0s.png",
+      215: "215_cromo_sporting_tronchin.png",
+      216: "216_cromo_sporting_uria_plata.png",
+      217: "217_cromo_sporting_uribe.png",
+      218: "218_cromo_sporting_valdes_holo.png",
+      219: "219_cromo_sporting_valencia.png",
+      220: "220_cromo_sporting_velasco.png",
+      221: "221_cromo_sporting_yanez.png",
+      222: "222_cromo_sporting_zurdi.png"
     };
 
-    function loadSavedState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          state = { ...state, ...JSON.parse(raw) };
-        }
-      } catch (e) {}
+    function parseRarityFromFileName(fileName) {
+      const lower = String(fileName || "").toLowerCase();
+      if (/_holo\.png$/.test(lower)) return "holografico";
+      if (/_oro\.png$/.test(lower)) return "oro";
+      if (/_plata\.png$/.test(lower)) return "plata";
+      return "normal";
     }
 
-    function saveCurrentState() {
+    function applyUploadedFilesMetadata() {
+      Object.entries(GITHUB_EXACT_FILES).forEach(([idStr, fileName]) => {
+        const id = Number(idStr);
+        const st = STICKER_MAP[id];
+        if (st) {
+          st.rarity = parseRarityFromFileName(fileName);
+        }
+      });
+    }
+    applyUploadedFilesMetadata();
+
+    function isStickerUploadedInGitHub(id) {
+      return Boolean(GITHUB_EXACT_FILES[id] || githubFileIndex[id]);
+    }
+
+    let githubFileIndex = {};
+    let triviaQuestionsBank = [];
+
+    function buildAlbumPages() {
+      const pages = [];
+      // Página 1: El Molinón (4x2 horizontales, 1-8)
+      pages.push({
+        pageNum: 1,
+        title: "El Molinón",
+        layout: "grid-2x4-land",
+        ids: [1, 2, 3, 4, 5, 6, 7, 8]
+      });
+      // Página 2: Escudos Históricos (3x3 verticales, 9-17)
+      pages.push({
+        pageNum: 2,
+        title: "Escudos Históricos",
+        layout: "grid-3x3",
+        ids: [9, 10, 11, 12, 13, 14, 15, 16, 17]
+      });
+      // Página 3: Escudo Actual mosaico 3x3 sin separación (18-26)
+      pages.push({
+        pageNum: 3,
+        title: "Escudo Actual",
+        layout: "puzzle-3x3",
+        ids: [18, 19, 20, 21, 22, 23, 24, 25, 26]
+      });
+      // Página 4: Entrenador + Banner 26/27 + 6 jugadores (27-33)
+      pages.push({
+        pageNum: 4,
+        title: "PLANTILLA 26/27",
+        layout: "squad-cover",
+        ids: [27, 28, 29, 30, 31, 32, 33]
+      });
+      // Páginas 5 a 8: Plantilla Actual (2x3 verticales, 34-57)
+      for (let p = 0; p < 4; p++) {
+        const start = 34 + p * 6;
+        pages.push({
+          pageNum: 5 + p,
+          title: "PLANTILLA 26/27",
+          layout: "grid-3x2",
+          ids: Array.from({ length: 6 }, (_, i) => start + i)
+        });
+      }
+      // Página 9: Grandes Gestas (4x2 horizontales, 58-65)
+      pages.push({
+        pageNum: 9,
+        title: "Grandes Gestas",
+        layout: "grid-2x4-land",
+        ids: [58, 59, 60, 61, 62, 63, 64, 65]
+      });
+      // Páginas 10 y 11: EUROSPORTING (4x2 horizontales, 66-73 y 74-81)
+      pages.push({
+        pageNum: 10,
+        title: "EUROSPORTING",
+        layout: "grid-2x4-land",
+        ids: [66, 67, 68, 69, 70, 71, 72, 73]
+      });
+      pages.push({
+        pageNum: 11,
+        title: "EUROSPORTING",
+        layout: "grid-2x4-land",
+        ids: [74, 75, 76, 77, 78, 79, 80, 81]
+      });
+      // Página 12: Encabezado LEYENDAS + 6 jugadores (82-87)
+      pages.push({
+        pageNum: 12,
+        title: "LEYENDAS",
+        layout: "centenary-cover",
+        ids: [82, 83, 84, 85, 86, 87]
+      });
+      // Páginas 13 a 27: Resto de Leyendas (3x3 verticales, 88-222)
+      for (let p = 0; p < 15; p++) {
+        const start = 88 + p * 9;
+        pages.push({
+          pageNum: 13 + p,
+          title: "LEYENDAS",
+          layout: "grid-3x3",
+          ids: Array.from({ length: 9 }, (_, i) => start + i)
+        });
+      }
+      // Páginas 28 y 29: Edición Diamante desbloqueables (223-240)
+      pages.push({
+        pageNum: 28,
+        title: "EDICIÓN DIAMANTE",
+        layout: "grid-3x3",
+        special: true,
+        ids: [223, 224, 225, 226, 227, 228, 229, 230, 231]
+      });
+      pages.push({
+        pageNum: 29,
+        title: "EDICIÓN DIAMANTE",
+        layout: "grid-3x3",
+        special: true,
+        ids: [232, 233, 234, 235, 236, 237, 238, 239, 240]
+      });
+      return pages;
+    }
+
+    const ALBUM_PAGES = buildAlbumPages();
+
+    /* ---------------- ESTADO Y PERSISTENCIA ---------------- */
+    const STORAGE_KEY = "rsg_album_state_v4";
+    const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
+
+    function getTodayDateStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    const defaultState = {
+      coins: 300,
+      pasted: {},
+      inventory: {},
+      currentPage: 1,
+      freePackTimestamp: Date.now() - TWELVE_HOURS_MS,
+      redeemedCodes: [],
+      claimedAchievements: [],
+      completedPagesBonus: [],
+      soundEnabled: true,
+      streakDay: 1,
+      lastStreakClaimDate: "",
+      triviaDate: "",
+      triviaQuestionIndices: [],
+      triviaCurrentStep: 0,
+      triviaCorrectCount: 0,
+      triviaFinishedToday: false
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
     }
 
-    /* ---------------- DETECCIÓN DE IMÁGENES EN GITHUB (84 - 127) Y JSON ---------------- */
-    const resolvedImageCache = {};
-    let githubFileIndex = {};
-
-    function normalizeSlug(str) {
-      return String(str || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]+/g, "_")
-        .replace(/^_+|_+$/g, "");
-    }
-
-    function applyCentenaryJsonList(list) {
-      if (!Array.isArray(list) || list.length === 0) return false;
-      const sorted = [...list].sort((a, b) =>
-        String(a.apodo || a.nombre || a.name || "").localeCompare(String(b.apodo || b.nombre || b.name || ""), "es", { sensitivity: "base" })
-      );
-      sorted.slice(0, 141).forEach((item, idx) => {
-        const st = STICKER_MAP[82 + idx];
-        if (!st) return;
-        const playerName = item.apodo || item.nombre || item.name || st.title;
-        const fullName = item.nombre_completo || playerName;
-        st.title = playerName;
-        const pj = item.partidos_jugados ?? item.partidos_totales ?? item.partidos ?? item.matches ?? st.personData?.matches;
-        const temp = (item.temporada_inicio && item.temporada_final)
-          ? `${item.temporada_inicio}-${item.temporada_final}`
-          : (item.temporadas ?? item.seasons ?? item.years ?? st.personData?.years ?? "");
-        st.subtitle = `${pj} partidos${temp ? ` • ${temp}` : ""}`;
-        if (item.nivel_cromo || item.rareza || item.rarity) {
-          st.rarity = String(item.nivel_cromo || item.rareza || item.rarity).toLowerCase();
-        }
-        st.description = item.descripcion || item.biografia || `${fullName}. Leyenda del Real Sporting de Gijón con ${pj} partidos oficiales disputados${temp ? ` (${temp})` : ""}.`;
-        st.personData = {
-          ...st.personData,
-          matches: pj,
-          years: temp,
-          goals: item.goles ?? item.goles_totales ?? item.goals,
-          minutes: item.minutos ?? item.minutos_totales ?? item.minutes,
-          starts: item.partidos_titular ?? item.titularidades ?? item.starts,
-          position: item.demarcacion ?? item.posicion ?? item.position,
-          birthDate: item.fecha_nacimiento ?? item.nacimiento ?? item.birthDate,
-          birthPlace: item.lugar_nacimiento ?? item.ciudad ?? item.birthPlace
-        };
-      });
-      return true;
-    }
-
-    async function loadExternalDataAndGitHub() {
-      let jsonLoaded = false;
-      let discoveredJsonPaths = [];
-
-      // Detectar archivos del repositorio GitHub (imágenes y JSONs)
-      try {
-        const host = window.location.hostname;
-        if (host.endsWith("github.io")) {
-          const owner = host.split(".")[0];
-          const pathParts = window.location.pathname.split("/").filter(Boolean);
-          const repo = pathParts[0];
-          if (owner && repo) {
-            for (const branch of ["main", "master"]) {
-              const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`);
-              if (!res.ok) continue;
-              const data = await res.json();
-              if (data && Array.isArray(data.tree)) {
-                data.tree.forEach(item => {
-                  if (item.type === "blob" && /\.(png|jpg|jpeg|webp)$/i.test(item.path)) {
-                    const fileName = item.path.split("/").pop();
-                    const match = fileName.match(/^0*(\d+)(?:_|\.)/);
-                    if (match) {
-                      const num = parseInt(match[1], 10);
-                      githubFileIndex[num] = item.path;
-                    }
-                  } else if (item.type === "blob" && /\.json$/i.test(item.path)) {
-                    discoveredJsonPaths.push(item.path);
-                  }
-                });
-                break;
-              }
-            }
-          }
-        }
-      } catch (e) {}
-
-      // 1. Cargar JSON de jugadores centenarios
-      const candidatePlayerJsons = [
-        ...discoveredJsonPaths.filter(p => /jugador|centen|100/i.test(p)),
-        "jugadores_sporting_100_partidos_v2 (1).json",
-        "jugadores_sporting_100_partidos_v2.json",
-        "jugadores_sporting_100_partidos.json",
-        "jugadores.json"
-      ];
-      for (const jsonName of [...new Set(candidatePlayerJsons)]) {
-        try {
-          const r = await fetch(encodeURI(jsonName));
-          if (!r.ok) continue;
-          const raw = await r.json();
-          const list = Array.isArray(raw) ? raw : (Array.isArray(raw?.jugadores) ? raw.jugadores : []);
-          if (applyCentenaryJsonList(list)) {
-            jsonLoaded = true;
-            break;
-          }
-        } catch (e) {}
-      }
-
-      // 2. Cargar JSON de las 500 preguntas del Trivial
-      const candidateTriviaJsons = [
-        ...discoveredJsonPaths.filter(p => /trivial|pregunta/i.test(p)),
-        "preguntas_sporting_500.json",
-        "preguntas_trivial_sporting.json",
-        "trivial_sporting.json",
-        "preguntas_sporting.json",
-        "trivial.json"
-      ];
-      for (const qJson of [...new Set(candidateTriviaJsons)]) {
-        try {
-          const r = await fetch(encodeURI(qJson));
-          if (!r.ok) continue;
-          const raw = await r.json();
-          const arr = Array.isArray(raw) ? raw : (Array.isArray(raw?.preguntas) ? raw.preguntas : []);
-          const parsed = arr.map(q => {
-            const question = q.question || q.pregunta || q.enunciado;
-            const opts = q.options || q.opciones || q.respuestas;
-            const rawAns = q.answer !== undefined ? q.answer : (q.respuesta_correcta !== undefined ? q.respuesta_correcta : (q.correcta !== undefined ? q.correcta : q.ans));
-            let ans = typeof rawAns === "number" ? rawAns : 0;
-            if (typeof rawAns === "string" && Array.isArray(opts)) {
-              const idx = opts.findIndex(o => String(o).trim().toLowerCase() === rawAns.trim().toLowerCase());
-              if (idx >= 0) ans = idx;
-            }
-            return question && Array.isArray(opts) && opts.length >= 2
-              ? { cat: q.categoria || q.category || "Leyendas del Sporting", q: question, opts, ans }
-              : null;
-          }).filter(Boolean);
-
-          if (parsed.length > 0) {
-            TRIVIA_BANK = parsed;
-            renderTriviaQuestion();
-            break;
-          }
-        } catch (e) {}
-      }
-
-      if (jsonLoaded || Object.keys(githubFileIndex).length > 0) {
-        renderAlbumPage();
-        renderDuplicatesView();
-      }
-    }
-
-    function getStickerCandidateUrls(sticker) {
-      const urls = [];
-      if (githubFileIndex[sticker.id]) {
-        urls.push(encodeURI(githubFileIndex[sticker.id]));
-      }
-      if (isStickerUploadedInGitHub(sticker.id)) {
-        const padded3 = String(sticker.id).padStart(3, "0");
-        const padded2 = String(sticker.id).padStart(2, "0");
-        const slug = normalizeSlug(sticker.title);
-        urls.push(`${padded3}_${slug}.png`);
-        urls.push(`${padded2}_${slug}.png`);
-        urls.push(`${sticker.id}_${slug}.png`);
-        urls.push(`${padded3}.png`);
-        urls.push(`${sticker.id}.png`);
-        urls.push(`cromos/${padded3}.png`);
-        urls.push(`cromos/${sticker.id}.png`);
-      }
-      return [...new Set(urls)];
-    }
-
+    /* ---------------- EFECTOS SONOROS (WEB AUDIO API) ---------------- */
     let audioCtx = null;
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
     function playFx(type) {
       if (!state.soundEnabled) return;
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        if (type === "gold") {
+        gain.connect(ctx.destination);
+
+        if (type === "page") {
           osc.type = "triangle";
-          osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.setValueAtTime(659.25, now + 0.08);
-          osc.frequency.setValueAtTime(783.99, now + 0.16);
-          gain.gain.setValueAtTime(0.12, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.12);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
           osc.start(now);
-          osc.stop(now + 0.36);
+          osc.stop(now + 0.14);
+        } else if (type === "paste") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.14);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        } else if (type === "coin") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.setValueAtTime(1174, now + 0.07);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
         } else if (type === "tear") {
           osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.exponentialRampToValueAtTime(620, now + 0.16);
-          gain.gain.setValueAtTime(0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.linearRampToValueAtTime(520, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
           osc.start(now);
-          osc.stop(now + 0.19);
-        } else {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(type === "paste" ? 440 : 320, now);
-          osc.frequency.exponentialRampToValueAtTime(type === "paste" ? 660 : 210, now + 0.09);
-          gain.gain.setValueAtTime(0.07, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.stop(now + 0.25);
+        } else if (type === "rare") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          osc.frequency.setValueAtTime(1046.5, now + 0.27);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
           osc.start(now);
-          osc.stop(now + 0.11);
+          osc.stop(now + 0.46);
         }
       } catch (e) {}
     }
 
     function toggleSoundFx() {
       state.soundEnabled = !state.soundEnabled;
-      const btn = document.getElementById("soundBtn");
-      btn.innerHTML = `<i data-lucide="${state.soundEnabled ? "volume-2" : "volume-x"}" class="w-3.5 h-3.5"></i>`;
-      lucide.createIcons();
-      saveCurrentState();
+      saveState();
+      updateSoundButtonUI();
+      showToast(state.soundEnabled ? "Sonido activado" : "Sonido silenciado");
     }
 
-    /* ---------------- ILUSTRACIONES DE CROMOS ---------------- */
-    function getCardVisualHtml(sticker, isLarge = false) {
-      const candidates = getStickerCandidateUrls(sticker);
-      const isHolo = sticker.rarity === "holografico";
-      const isGold = sticker.rarity === "oro";
-      const rarityEffect = isHolo ? `<div class="holo-sheen"></div>` : isGold ? `<div class="gold-shimmer"></div>` : "";
+    function updateSoundButtonUI() {
+      const btn = document.getElementById("soundBtn");
+      if (!btn) return;
+      btn.innerHTML = `<i data-lucide="${state.soundEnabled ? "volume-2" : "volume-x"}" class="w-3.5 h-3.5"></i>`;
+      if (window.lucide) lucide.createIcons();
+    }
 
-      if (candidates.length > 0) {
-        const firstUrl = resolvedImageCache[sticker.id] || candidates[0];
-        const fallbackList = JSON.stringify(candidates).replace(/"/g, "&quot;");
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      const text = document.getElementById("toastText");
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.style.opacity = "1";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.style.opacity = "0";
+      }, 2400);
+    }
+
+    /* ---------------- CARGA DE JSON EXTERNOS Y GITHUB ---------------- */
+    function slugifyApodo(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_|_$/g, "");
+    }
+
+    function applyCentenaryJsonList(list) {
+      if (!Array.isArray(list)) return;
+      const sorted = [...list].sort((a, b) =>
+        String(a.apodo || "").localeCompare(String(b.apodo || ""), "es", { sensitivity: "base" })
+      );
+      sorted.slice(0, 141).forEach((item, idx) => {
+        const st = STICKER_MAP[82 + idx];
+        if (!st) return;
+        const pj = Number(item.partidos_jugados || item.partidos || 0);
+        const fullName = item.nombre_completo || item.nombre || item.apodo || st.title;
+        const temp = item.temporada_inicio && item.temporada_final ? `${item.temporada_inicio}-${item.temporada_final}` : (item.temporadas ? `${item.temporadas} temp.` : "");
+        st.title = item.apodo || st.title;
+        st.subtitle = `${pj} partidos${temp ? ` • ${temp}` : ""}`;
+        if (!GITHUB_EXACT_FILES[st.id] && (item.nivel_cromo || item.rareza || item.rarity)) {
+          st.rarity = String(item.nivel_cromo || item.rareza || item.rarity).toLowerCase();
+        }
+        st.description = item.descripcion || item.biografia || `${fullName}. Leyenda del Real Sporting de Gijón con ${pj} partidos oficiales disputados${temp ? ` (${temp})` : ""}.`;
+        st.personData = Object.assign({}, st.personData, {
+          matches: pj,
+          years: temp || st.personData.years,
+          goals: item.goles !== undefined ? item.goles : st.personData.goals,
+          minutes: item.minutos !== undefined ? item.minutos : st.personData.minutes,
+          starts: item.partidos_titular !== undefined ? item.partidos_titular : st.personData.starts,
+          birthDate: item.fecha_nacimiento || st.personData.birthDate,
+          birthPlace: item.lugar_nacimiento || st.personData.birthPlace,
+          temporadasCount: item.temporadas || ""
+        });
+      });
+    }
+
+    async function loadExternalDataAndGitHub() {
+      // 1. Cargar JSON de jugadores centenarios
+      const playerJsonCandidates = [
+        "jugadores_sporting_100_partidos_v2 (1).json",
+        "jugadores_sporting_100_partidos_v2.json",
+        "jugadores_sporting_100_partidos.json"
+      ];
+      for (const file of playerJsonCandidates) {
+        try {
+          const res = await fetch(encodeURI(file));
+          if (res.ok) {
+            const data = await res.json();
+            applyCentenaryJsonList(data);
+            break;
+          }
+        } catch (e) {}
+      }
+
+      // 2. Cargar JSON de 500 preguntas para el trivial
+      const triviaJsonCandidates = [
+        "preguntas_sporting_500.json",
+        "preguntas_trivial_sporting.json",
+        "trivial_sporting.json"
+      ];
+      for (const file of triviaJsonCandidates) {
+        try {
+          const res = await fetch(encodeURI(file));
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) {
+              triviaQuestionsBank = data;
+              break;
+            }
+          }
+        } catch (e) {}
+      }
+      ensureDailyTriviaSetup();
+      renderTriviaQuestion();
+      renderAlbumPage();
+    }
+
+    function getStickerCandidateUrls(sticker) {
+      const urls = [];
+      if (GITHUB_EXACT_FILES[sticker.id]) {
+        urls.push(encodeURI(GITHUB_EXACT_FILES[sticker.id]));
+        urls.push(GITHUB_EXACT_FILES[sticker.id]);
+      }
+      if (githubFileIndex[sticker.id]) {
+        urls.push(encodeURI(githubFileIndex[sticker.id]));
+      }
+      if (isStickerUploadedInGitHub(sticker.id)) {
+        const padded3 = String(sticker.id).padStart(3, "0");
+        const slug = slugifyApodo(sticker.title);
+        urls.push(`${sticker.id}_cromo_sporting_${slug}.png`);
+        urls.push(`${padded3}_cromo_sporting_${slug}.png`);
+        urls.push(`${sticker.id}.png`);
+      }
+      return urls;
+    }
+
+    /* ---------------- RENDERIZADO VISUAL DE CROMOS ---------------- */
+    function getRarityClass(rarity) {
+      if (rarity === "oro") return "rarity-oro";
+      if (rarity === "holografico") return "rarity-holografico";
+      if (rarity === "plata") return "rarity-plata";
+      return "rarity-normal";
+    }
+
+    function getRarityOverlayHTML(rarity) {
+      if (rarity === "oro") return `<div class="gold-shimmer"></div>`;
+      if (rarity === "holografico") return `<div class="holo-sheen"></div>`;
+      return "";
+    }
+
+    function createStickerVisualHTML(sticker, opts = {}) {
+      const isLandscape = sticker.orientation === "landscape";
+      const sizeClass = opts.customSizeClass || (isLandscape ? "w-40 h-28" : "w-28 h-40");
+      const rarityClass = opts.noBorder ? "" : getRarityClass(sticker.rarity);
+      const radiusClass = opts.noBorder ? "" : "rounded-lg";
+      const candidateUrls = getStickerCandidateUrls(sticker);
+      const firstUrl = candidateUrls[0] || "";
+      const fallbackUrlsJson = JSON.stringify(candidateUrls.slice(1)).replace(/"/g, "&quot;");
+
+      const fallbackArtwork = buildFallbackStickerArtwork(sticker);
+
+      if (firstUrl) {
         return `
-          <div class="relative w-full h-full bg-slate-950 overflow-hidden flex items-center justify-center">
-            <img
-              src="${firstUrl}"
-              alt="${sticker.title}"
-              data-candidates="${fallbackList}"
-              data-try="0"
-              data-sid="${sticker.id}"
-              onload="resolvedImageCache[this.dataset.sid]=this.src;"
-              onerror="handleStickerImgError(this)"
-              class="w-full h-full object-contain"
-            />
-            ${rarityEffect}
+          <div class="relative ${sizeClass} ${radiusClass} ${rarityClass} overflow-hidden bg-slate-900 select-none">
+            <img src="${firstUrl}" data-fallbacks="${fallbackUrlsJson}" alt="${sticker.title}"
+              class="w-full h-full object-cover block"
+              onerror="handleStickerImgError(this)" />
+            <div class="hidden w-full h-full">${fallbackArtwork}</div>
+            ${getRarityOverlayHTML(sticker.rarity)}
           </div>
         `;
       }
-
-      if (sticker.visualType === "puzzle") {
-        const idx = sticker.puzzleIndex || 0;
-        const row = Math.floor(idx / 3);
-        const col = idx % 3;
-        return `
-          <div class="relative w-full h-full bg-gradient-to-br from-[#c8102e] via-white to-[#c8102e] flex flex-col items-center justify-center p-1 text-center overflow-hidden">
-            <div class="text-[8px] font-black text-red-950 bg-amber-300/95 px-1.5 py-0.5 rounded shadow">${idx + 1}/9</div>
-            <div class="mt-0.5 font-display font-black text-red-900 ${isLarge ? "text-lg" : "text-[11px]"}">RSG</div>
-            <div class="text-[8px] font-bold text-red-950/85">F${row + 1}•C${col + 1}</div>
-            ${rarityEffect}
-          </div>
-        `;
-      }
-
-      const bgGrad = sticker.rarity === "holografico"
-        ? "from-sky-900 via-[#b91c1c] to-purple-900"
-        : sticker.rarity === "oro"
-        ? "from-amber-700 via-[#b91c1c] to-amber-900"
-        : sticker.rarity === "plata"
-        ? "from-slate-600 via-[#b91c1c] to-slate-800"
-        : "from-[#c8102e] via-[#8c0b20] to-slate-950";
-
-      const badgeText = sticker.personData
-        ? `#${sticker.personData.dorsal}`
-        : sticker.crestData
-        ? sticker.crestData.text
-        : sticker.subtitle;
 
       return `
-        <div class="relative w-full h-full bg-gradient-to-b ${bgGrad} flex flex-col justify-between p-1.5 text-white overflow-hidden">
-          <div class="flex items-center justify-between text-[8px] font-black">
-            <span class="px-1 rounded bg-black/45 text-amber-300">#${sticker.id}</span>
-            <span class="uppercase tracking-tighter text-white/85">${sticker.section.slice(0, 10)}</span>
-          </div>
-
-          <div class="my-auto flex flex-col items-center justify-center text-center">
-            <div class="${isLarge ? "w-14 h-14 text-sm" : "w-8 h-8 text-[9px]"} rounded-full bg-white text-[#c8102e] font-black flex items-center justify-center border-2 border-amber-300 shadow">
-              ${String(badgeText).slice(0, 6)}
-            </div>
-          </div>
-
-          <div class="bg-black/60 rounded px-1 py-0.5 text-center">
-            <div class="${isLarge ? "text-xs" : "text-[8px]"} font-extrabold leading-tight truncate">${sticker.title}</div>
-          </div>
-          ${rarityEffect}
+        <div class="relative ${sizeClass} ${radiusClass} ${rarityClass} overflow-hidden bg-slate-900 select-none">
+          ${fallbackArtwork}
+          ${getRarityOverlayHTML(sticker.rarity)}
         </div>
       `;
     }
 
-    function handleStickerImgError(imgEl) {
+    window.handleStickerImgError = function(imgEl) {
       try {
-        const list = JSON.parse(imgEl.dataset.candidates || "[]");
-        const nextIdx = parseInt(imgEl.dataset.try || "0", 10) + 1;
-        if (nextIdx < list.length) {
-          imgEl.dataset.try = String(nextIdx);
-          imgEl.src = list[nextIdx];
-        } else {
-          const sid = parseInt(imgEl.dataset.sid, 10);
-          const st = STICKER_MAP[sid];
-          if (st && imgEl.parentElement) {
-            imgEl.parentElement.innerHTML = `
-              <div class="w-full h-full bg-gradient-to-b from-[#c8102e] to-[#52000b] flex flex-col justify-between p-1.5 text-white">
-                <span class="text-[8px] font-black text-amber-300">#${st.id}</span>
-                <div class="mx-auto w-8 h-8 rounded-full bg-white text-[#c8102e] font-black text-[9px] flex items-center justify-center border border-amber-300">RSG</div>
-                <div class="text-[8px] font-extrabold text-center truncate bg-black/50 rounded px-1">${st.title}</div>
-              </div>
-            `;
-          }
+        const list = JSON.parse(imgEl.getAttribute("data-fallbacks") || "[]");
+        if (list.length > 0) {
+          const next = list.shift();
+          imgEl.setAttribute("data-fallbacks", JSON.stringify(list));
+          imgEl.src = next;
+          return;
         }
       } catch (e) {}
-    }
-
-    /* ---------------- RENDERIZADO DE HOJAS DEL ÁLBUM ---------------- */
-    function buildSlotHtml(id, sizeClass, noBorderRadius = false) {
-      const st = STICKER_MAP[id];
-      const isPasted = !!state.pasted[id];
-      const isReady = !isPasted && (state.unpasted[id] || 0) > 0;
-      const radiusCls = noBorderRadius ? "rounded-none" : "rounded-lg";
-
-      if (isPasted) {
-        return `
-          <div onclick="openCardDetailModal(${id})" class="${sizeClass} ${radiusCls} overflow-hidden rarity-${st.rarity} cursor-pointer active:scale-95 transition relative">
-            ${getCardVisualHtml(st, false)}
-          </div>
-        `;
+      imgEl.style.display = "none";
+      if (imgEl.nextElementSibling) {
+        imgEl.nextElementSibling.classList.remove("hidden");
       }
+    };
 
-      if (isReady) {
+    function buildFallbackStickerArtwork(sticker) {
+      const bgGrad =
+        sticker.rarity === "oro"
+          ? "from-amber-600 via-yellow-500 to-amber-800"
+          : sticker.rarity === "holografico"
+          ? "from-fuchsia-700 via-sky-600 to-indigo-900"
+          : sticker.rarity === "plata"
+          ? "from-slate-500 via-slate-300 to-slate-700 text-slate-950"
+          : "from-[#b91c1c] via-[#7f1d1d] to-slate-950";
+
+      const isLightBg = sticker.rarity === "plata";
+      const textPrimary = isLightBg ? "text-slate-950" : "text-white";
+      const textSub = isLightBg ? "text-slate-800" : "text-amber-200";
+
+      if (sticker.visualType === "puzzle") {
+        const row = Math.floor(sticker.puzzleIndex / 3);
+        const col = sticker.puzzleIndex % 3;
         return `
-          <div onclick="pasteSingleSticker(${id})" class="${sizeClass} ${radiusCls} overflow-hidden border-2 border-amber-300 bg-amber-400/25 sticker-ready-pulse cursor-pointer flex flex-col items-center justify-center p-1 text-center relative">
-            <span class="text-[9px] font-black text-amber-200 bg-black/70 px-1.5 py-0.5 rounded">#${id}</span>
-            <span class="text-[9px] font-extrabold text-white mt-0.5 leading-tight line-clamp-2">${st.title}</span>
-            <span class="mt-0.5 px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[8px] uppercase">¡Pegar!</span>
+          <div class="w-full h-full relative bg-[#a6142c] overflow-hidden flex items-center justify-center">
+            <img src="logo-sporting-gijon.png" alt=""
+              style="width:300%; height:300%; max-width:none; position:absolute; left:${-col * 100}%; top:${-row * 100}%; object-fit:contain;"
+              onerror="this.style.display='none'" />
+            <span class="relative z-10 text-[9px] font-black text-white/70 bg-black/35 px-1 rounded">#${sticker.id}</span>
           </div>
         `;
       }
 
       return `
-        <div onclick="openCardDetailModal(${id})" class="${sizeClass} ${radiusCls} border border-dashed border-white/40 bg-slate-950/50 hover:bg-slate-950/65 cursor-pointer flex flex-col items-center justify-center p-1 text-center transition">
-          <span class="text-[10px] font-black text-white/65">#${id}</span>
-          <span class="text-[8px] font-semibold text-white/60 mt-0.5 leading-tight line-clamp-2">${st.title}</span>
+        <div class="w-full h-full bg-gradient-to-br ${bgGrad} p-1.5 flex flex-col justify-between text-center relative">
+          <div class="flex items-center justify-between text-[8px] font-black ${textSub}">
+            <span>#${sticker.id}</span>
+            <span>RSG</span>
+          </div>
+          <div class="my-auto flex flex-col items-center justify-center px-0.5">
+            <div class="w-7 h-7 rounded-full bg-white/15 border border-white/30 flex items-center justify-center text-[9px] font-black ${textPrimary} mb-1">
+              ${sticker.personData?.dorsal ? `#${sticker.personData.dorsal}` : "1905"}
+            </div>
+            <div class="text-[9px] sm:text-[10px] font-black leading-tight line-clamp-2 ${textPrimary}">${sticker.title}</div>
+          </div>
+          <div class="text-[7.5px] font-bold truncate ${textSub}">${sticker.subtitle}</div>
         </div>
       `;
+    }
+
+    /* ---------------- RENDERIZADO DEL ÁLBUM ---------------- */
+    function isDiamondUnlocked() {
+      let pastedBase = 0;
+      for (let i = 1; i <= TOTAL_BASE_STICKERS; i++) {
+        if (state.pasted[i]) pastedBase++;
+      }
+      return pastedBase >= TOTAL_BASE_STICKERS;
+    }
+
+    function getVisibleAlbumPages() {
+      if (isDiamondUnlocked()) return ALBUM_PAGES;
+      return ALBUM_PAGES.filter((p) => !p.special);
+    }
+
+    function populatePageDropdown() {
+      const dropdown = document.getElementById("pageSelectorDropdown");
+      if (!dropdown) return;
+      const pages = getVisibleAlbumPages();
+      dropdown.innerHTML = pages
+        .map((p) => `<option value="${p.pageNum}" class="bg-[#470a14] text-white">${p.pageNum}</option>`)
+        .join("");
+      dropdown.value = String(state.currentPage);
     }
 
     function renderAlbumPage() {
-      const visiblePages = getVisibleAlbumPages();
-      if (state.currentPage > visiblePages.length) state.currentPage = 1;
-      const pageObj = visiblePages[state.currentPage - 1];
-      if (!pageObj) return;
+      const pages = getVisibleAlbumPages();
+      if (state.currentPage > pages.length) state.currentPage = pages.length;
+      if (state.currentPage < 1) state.currentPage = 1;
 
-      // Actualizar desplegable mostrando solo el número de página
-      const selector = document.getElementById("pageSelectorDropdown");
-      selector.innerHTML = visiblePages.map(p =>
-        `<option value="${p.page}" ${p.page === pageObj.page ? "selected" : ""} class="bg-[#3d0710] text-white">${p.page}</option>`
-      ).join("");
+      const pageObj = pages.find((p) => p.pageNum === state.currentPage) || pages[0];
+      const titleEl = document.getElementById("pageTitle");
+      if (titleEl) titleEl.textContent = pageObj.title;
 
-      document.getElementById("pageTitle").textContent = pageObj.title;
+      const bgImg = document.getElementById("leafBgImg");
+      if (bgImg) {
+        bgImg.style.display = "block";
+        bgImg.src = pageObj.pageNum % 2 === 1 ? "fondo_impares.png" : "fondo_pares.png";
+      }
 
-      const leafImg = document.getElementById("leafBgImg");
-      leafImg.style.display = "block";
-      leafImg.src = pageObj.page % 2 === 0 ? "fondo_pares.png" : "fondo_impares.png";
+      populatePageDropdown();
+
+      // Botón rápido para pegar todos los cromos disponibles en esta hoja
+      const availableOnPage = pageObj.ids.filter((id) => !state.pasted[id] && (state.inventory[id] || 0) > 0);
+      const pasteAllBtn = document.getElementById("pasteAllPageBtn");
+      const pasteAllCount = document.getElementById("pasteAllCount");
+      if (pasteAllBtn && pasteAllCount) {
+        if (availableOnPage.length > 0) {
+          pasteAllBtn.classList.remove("hidden");
+          pasteAllCount.textContent = String(availableOnPage.length);
+        } else {
+          pasteAllBtn.classList.add("hidden");
+        }
+      }
 
       const grid = document.getElementById("stickersGrid");
-      const ids = [];
-      for (let i = pageObj.startId; i <= pageObj.endId; i++) ids.push(i);
+      if (!grid) return;
 
-      let readyInPage = 0;
-      ids.forEach(id => {
-        if (!state.pasted[id] && (state.unpasted[id] || 0) > 0) readyInPage++;
-      });
-
-      const portraitSlotCls = "w-[96px] h-[126px] sm:w-[106px] sm:h-[138px]";
-      const landscapeSlotCls = "w-[144px] h-[100px] sm:w-[162px] sm:h-[113px]";
-
-      if (pageObj.layout === "grid4x2") {
+      if (pageObj.layout === "grid-2x4-land") {
+        // Páginas 1, 9, 10, 11: 4 filas x 2 columnas horizontales
         grid.innerHTML = `
-          <div class="grid grid-cols-2 grid-rows-4 gap-2 place-items-center w-full h-full">
-            ${ids.map(id => buildSlotHtml(id, landscapeSlotCls)).join("")}
+          <div class="w-full h-full grid grid-cols-2 grid-rows-4 gap-2 place-items-center py-1">
+            ${pageObj.ids.map((id) => renderAlbumSlot(id, "w-[144px] h-[100px] sm:w-[162px] sm:h-[113px]")).join("")}
           </div>
         `;
-      } else if (pageObj.layout === "grid3x2") {
+      } else if (pageObj.layout === "puzzle-3x3") {
+        // Página 3: Mosaico 3x3 sin separación
         grid.innerHTML = `
-          <div class="grid grid-cols-2 grid-rows-3 gap-2 place-items-center w-full h-full">
-            ${ids.map(id => buildSlotHtml(id, landscapeSlotCls)).join("")}
+          <div class="grid grid-cols-3 grid-rows-3 gap-0 border-2 border-amber-300/80 shadow-2xl rounded-lg overflow-hidden">
+            ${pageObj.ids.map((id) => renderAlbumSlot(id, "w-[96px] h-[132px] sm:w-[106px] sm:h-[146px]", true)).join("")}
           </div>
         `;
-      } else if (pageObj.layout === "puzzle3x3") {
+      } else if (pageObj.layout === "squad-cover") {
+        // Página 4: Entrenador arriba izq + PLANTILLA 26/27 (2 columnas) + 6 jugadores
+        const [coachId, ...playerIds] = pageObj.ids;
         grid.innerHTML = `
-          <div class="grid grid-cols-3 grid-rows-3 gap-0 place-items-center w-[288px] h-[378px] sm:w-[318px] sm:h-[414px] rounded-xl overflow-hidden border-2 border-amber-400/75 shadow-2xl">
-            ${ids.map(id => buildSlotHtml(id, "w-full h-full", true)).join("")}
-          </div>
-        `;
-      } else if (pageObj.layout === "coachSquad7") {
-        const coachId = ids[0];
-        const playerIds = ids.slice(1);
-        grid.innerHTML = `
-          <div class="grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center w-full h-full">
-            ${buildSlotHtml(coachId, portraitSlotCls)}
-            <div class="col-span-2 w-full h-[126px] sm:h-[138px] flex flex-col items-center justify-center px-1">
-              <span class="w-full text-center font-elegant-sans text-[1.85rem] sm:text-[2.25rem] leading-none font-extrabold tracking-[0.06em] season-2627-effect mb-1">PLANTILLA</span>
-              <span class="w-full text-center font-elegant-sans text-[3.4rem] sm:text-[4.15rem] leading-none font-extrabold tracking-tight season-2627-effect">26/27</span>
+          <div class="w-full h-full grid grid-cols-3 grid-rows-3 gap-2 place-items-center py-1">
+            ${renderAlbumSlot(coachId, "w-[94px] h-[128px] sm:w-[104px] sm:h-[142px]")}
+            <div class="col-span-2 w-full h-full flex flex-col items-center justify-center px-1 select-none">
+              <div class="w-full text-center font-elegant-sans font-extrabold text-xl sm:text-2xl tracking-[0.18em] season-2627-effect leading-none mb-1">PLANTILLA</div>
+              <div class="w-full text-center font-elegant-sans font-extrabold text-[4.2rem] sm:text-[5.15rem] tracking-tight season-2627-effect leading-[0.88]">26/27</div>
             </div>
-            ${playerIds.map(id => buildSlotHtml(id, portraitSlotCls)).join("")}
+            ${playerIds.map((id) => renderAlbumSlot(id, "w-[94px] h-[128px] sm:w-[104px] sm:h-[142px]")).join("")}
           </div>
         `;
-      } else if (pageObj.layout === "grid2x3") {
+      } else if (pageObj.layout === "grid-3x2") {
+        // Páginas 5 a 8: 6 cromos verticales (2 filas x 3 columnas)
         grid.innerHTML = `
-          <div class="grid grid-cols-3 grid-rows-2 gap-2 place-items-center w-full h-full">
-            ${ids.map(id => buildSlotHtml(id, portraitSlotCls)).join("")}
+          <div class="w-full h-full grid grid-cols-3 grid-rows-2 gap-2.5 place-items-center py-3">
+            ${pageObj.ids.map((id) => renderAlbumSlot(id, "w-[98px] h-[136px] sm:w-[108px] sm:h-[150px]")).join("")}
           </div>
         `;
-      } else if (pageObj.layout === "centenaryHeader6") {
+      } else if (pageObj.layout === "centenary-cover") {
+        // Página 12: Encabezado LEYENDAS ocupando ancho de 3 columnas + 6 jugadores
         grid.innerHTML = `
-          <div class="grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center w-full h-full">
-            <div class="col-span-3 w-full h-[120px] sm:h-[132px] flex flex-col items-center justify-center text-center px-1">
-              <h3 class="w-full font-display text-4xl sm:text-5xl font-black tracking-[0.14em] text-white drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">LEYENDAS</h3>
-              <p class="w-full font-display text-[11px] sm:text-xs font-bold tracking-wide text-white mt-1 drop-shadow-[0_3px_5px_rgba(0,0,0,0.85)]">Jugadores con más de cien partidos en el Sporting</p>
+          <div class="w-full h-full grid grid-cols-3 grid-rows-3 gap-2 place-items-center py-1">
+            <div class="col-span-3 w-full flex flex-col items-center justify-center text-center px-2 select-none">
+              <div class="w-full font-display font-black text-3xl sm:text-4xl tracking-[0.16em] text-white drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)] leading-tight">LEYENDAS</div>
+              <div class="w-full font-display font-bold text-[11px] sm:text-xs text-amber-200 drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)] mt-0.5">Jugadores con más de cien partidos en el Sporting</div>
             </div>
-            ${ids.map(id => buildSlotHtml(id, portraitSlotCls)).join("")}
+            ${pageObj.ids.map((id) => renderAlbumSlot(id, "w-[94px] h-[128px] sm:w-[104px] sm:h-[142px]")).join("")}
           </div>
         `;
       } else {
+        // Páginas 2, 13-29: Cuadrícula 3x3 verticales
         grid.innerHTML = `
-          <div class="grid grid-cols-3 grid-rows-3 gap-1.5 place-items-center w-full h-full">
-            ${ids.map(id => buildSlotHtml(id, portraitSlotCls)).join("")}
+          <div class="w-full h-full grid grid-cols-3 grid-rows-3 gap-2 place-items-center py-1">
+            ${pageObj.ids.map((id) => renderAlbumSlot(id, "w-[94px] h-[128px] sm:w-[104px] sm:h-[142px]")).join("")}
           </div>
         `;
       }
 
-      const pasteAllBtn = document.getElementById("pasteAllPageBtn");
-      if (readyInPage > 0) {
-        pasteAllBtn.classList.remove("hidden");
-        document.getElementById("pasteAllCount").textContent = readyInPage;
-      } else {
-        pasteAllBtn.classList.add("hidden");
-      }
+      updateHeaderAndBadges();
     }
 
-    /* ---------------- PEGADO Y CONFETI ---------------- */
-    function pasteSingleSticker(id) {
-      if (!state.unpasted[id] || state.pasted[id]) return;
-      state.unpasted[id]--;
-      if (state.unpasted[id] <= 0) delete state.unpasted[id];
-      state.pasted[id] = true;
+    function renderAlbumSlot(id, sizeClass, isPuzzle = false) {
+      const sticker = STICKER_MAP[id];
+      if (!sticker) return "";
+      const isPasted = Boolean(state.pasted[id]);
+      const ownedCount = state.inventory[id] || 0;
+      const canPaste = !isPasted && ownedCount > 0;
+      const radiusClass = isPuzzle ? "" : "rounded-lg";
 
-      playFx("paste");
+      if (isPasted) {
+        return `
+          <div onclick="openCardDetailModal(${id})" class="cursor-pointer transition-transform active:scale-95">
+            ${createStickerVisualHTML(sticker, { customSizeClass: sizeClass, noBorder: isPuzzle })}
+          </div>
+        `;
+      }
+
+      if (canPaste) {
+        return `
+          <button onclick="pasteSticker(${id})" class="relative ${sizeClass} ${radiusClass} bg-amber-400/25 border-2 border-amber-300 sticker-ready-pulse flex flex-col items-center justify-center p-1 text-center overflow-hidden">
+            <span class="text-[11px] font-black text-amber-200 drop-shadow">#${id}</span>
+            <span class="mt-0.5 px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[9px] uppercase">Pegar</span>
+          </button>
+        `;
+      }
+
+      return `
+        <div onclick="openCardDetailModal(${id})" class="relative ${sizeClass} ${radiusClass} bg-black/40 border border-dashed border-white/30 flex flex-col items-center justify-center p-1 text-center cursor-pointer hover:bg-black/50 transition">
+          <span class="text-xs font-black text-white/60">#${id}</span>
+          <span class="mt-0.5 text-[8.5px] font-semibold text-white/45 line-clamp-2 leading-tight px-0.5">${sticker.title}</span>
+        </div>
+      `;
+    }
+
+    function pasteSticker(id, silent = false) {
+      if (state.pasted[id] || (state.inventory[id] || 0) <= 0) return false;
+      state.inventory[id] -= 1;
+      if (state.inventory[id] <= 0) delete state.inventory[id];
+      state.pasted[id] = true;
+      if (!silent) {
+        playFx("paste");
+        showToast(`¡Cromo #${id} pegado en el álbum!`);
+      }
       checkPageCompletionBonus(state.currentPage);
-      checkBaseCollectionUnlock();
-      saveCurrentState();
-      updateAllUI();
-      showToast(`Cromo #${id} pegado en el álbum`);
+      saveState();
+      renderAlbumPage();
+      return true;
     }
 
     function pasteAllAvailableStickers() {
-      const visiblePages = getVisibleAlbumPages();
-      const pageObj = visiblePages[state.currentPage - 1];
+      const pages = getVisibleAlbumPages();
+      const pageObj = pages.find((p) => p.pageNum === state.currentPage);
+      if (!pageObj) return;
       let count = 0;
-      for (let id = pageObj.startId; id <= pageObj.endId; id++) {
-        if (!state.pasted[id] && (state.unpasted[id] || 0) > 0) {
-          state.unpasted[id]--;
-          if (state.unpasted[id] <= 0) delete state.unpasted[id];
+      pageObj.ids.forEach((id) => {
+        if (!state.pasted[id] && (state.inventory[id] || 0) > 0) {
+          state.inventory[id] -= 1;
+          if (state.inventory[id] <= 0) delete state.inventory[id];
           state.pasted[id] = true;
           count++;
         }
-      }
+      });
       if (count > 0) {
-        playFx("gold");
-        checkPageCompletionBonus(state.currentPage);
-        checkBaseCollectionUnlock();
-        saveCurrentState();
-        updateAllUI();
+        playFx("paste");
         showToast(`¡${count} cromos pegados!`);
-      }
-    }
-
-    function checkBaseCollectionUnlock() {
-      const basePasted = Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS).length;
-      if (basePasted === TOTAL_BASE_STICKERS && !state.pasted[223]) {
-        for (let id = 223; id <= 240; id++) state.pasted[id] = true;
-        launchRojiblancoConfetti();
-        showToast("¡Álbum Completo! Desbloqueadas las 2 hojas especiales (Págs. 28 y 29)");
+        checkPageCompletionBonus(state.currentPage);
+        saveState();
+        renderAlbumPage();
       }
     }
 
     function checkPageCompletionBonus(pageNum) {
-      const pageObj = ALBUM_PAGES[pageNum - 1];
+      if (state.completedPagesBonus.includes(pageNum)) return;
+      const pageObj = ALBUM_PAGES.find((p) => p.pageNum === pageNum);
       if (!pageObj) return;
-      for (let id = pageObj.startId; id <= pageObj.endId; id++) {
-        if (!state.pasted[id]) return;
-      }
-      if (!state.completedPagesRewarded.includes(pageNum)) {
-        state.completedPagesRewarded.push(pageNum);
+      const allPasted = pageObj.ids.every((id) => Boolean(state.pasted[id]));
+      if (allPasted) {
+        state.completedPagesBonus.push(pageNum);
         state.coins += 50;
-        launchRojiblancoConfetti();
-        showToast(`¡Hoja ${pageNum} completa! +50 PuxaCoins`);
+        playFx("rare");
+        launchConfetti();
+        showToast(`¡Hoja ${pageNum} completada! +50 PuxaCoins`);
       }
     }
 
-    function launchRojiblancoConfetti() {
-      const colors = ["#c8102e", "#ffffff", "#facc15"];
+    function launchConfetti() {
+      const colors = ["#d61534", "#ffffff", "#facc15"];
       for (let i = 0; i < 36; i++) {
-        const piece = document.createElement("div");
-        piece.style.position = "fixed";
-        piece.style.left = `${Math.random() * 100}vw`;
-        piece.style.top = "-12px";
-        piece.style.width = "8px";
-        piece.style.height = "12px";
-        piece.style.background = colors[i % colors.length];
-        piece.style.zIndex = "9999";
-        piece.style.borderRadius = "2px";
-        piece.style.transition = `transform ${1.3 + Math.random()}s linear, opacity 1.6s ease`;
-        document.body.appendChild(piece);
+        const dot = document.createElement("div");
+        dot.style.position = "fixed";
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = "-12px";
+        dot.style.width = "8px";
+        dot.style.height = "8px";
+        dot.style.borderRadius = "2px";
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.zIndex = "9999";
+        dot.style.pointerEvents = "none";
+        dot.style.transition = `transform ${1.2 + Math.random()}s linear, opacity 1.6s ease`;
+        document.body.appendChild(dot);
         requestAnimationFrame(() => {
-          piece.style.transform = `translateY(105vh) rotate(${360 + Math.random() * 360}deg)`;
-          piece.style.opacity = "0";
+          dot.style.transform = `translateY(${window.innerHeight + 30}px) rotate(${360 + Math.random() * 360}deg)`;
+          dot.style.opacity = "0";
         });
-        setTimeout(() => piece.remove(), 2200);
+        setTimeout(() => dot.remove(), 2200);
       }
     }
 
-    /* ---------------- NAVEGACIÓN DE PÁGINAS ---------------- */
     function prevAlbumPage() {
-      const totalPages = getVisibleAlbumPages().length;
-      const leaf = document.getElementById("albumLeafContainer");
-      leaf.classList.add("page-turn-prev");
-      playFx("page");
-      setTimeout(() => {
-        state.currentPage = state.currentPage > 1 ? state.currentPage - 1 : totalPages;
-        saveCurrentState();
-        renderAlbumPage();
-        leaf.classList.remove("page-turn-prev");
-      }, 150);
+      const pages = getVisibleAlbumPages();
+      const idx = pages.findIndex((p) => p.pageNum === state.currentPage);
+      const nextIdx = idx > 0 ? idx - 1 : pages.length - 1;
+      animatePageTurn("prev", pages[nextIdx].pageNum);
     }
 
     function nextAlbumPage() {
-      const totalPages = getVisibleAlbumPages().length;
-      const leaf = document.getElementById("albumLeafContainer");
-      leaf.classList.add("page-turn-next");
-      playFx("page");
-      setTimeout(() => {
-        state.currentPage = state.currentPage < totalPages ? state.currentPage + 1 : 1;
-        saveCurrentState();
-        renderAlbumPage();
-        leaf.classList.remove("page-turn-next");
-      }, 150);
+      const pages = getVisibleAlbumPages();
+      const idx = pages.findIndex((p) => p.pageNum === state.currentPage);
+      const nextIdx = idx < pages.length - 1 ? idx + 1 : 0;
+      animatePageTurn("next", pages[nextIdx].pageNum);
     }
 
     function jumpToPage(pageNum) {
-      const totalPages = getVisibleAlbumPages().length;
-      state.currentPage = Math.max(1, Math.min(totalPages, pageNum));
-      saveCurrentState();
-      switchMainTab("album");
+      state.currentPage = pageNum;
+      saveState();
+      playFx("page");
       renderAlbumPage();
     }
 
-    function initSwipeGestures() {
+    function animatePageTurn(dir, targetPageNum) {
       const leaf = document.getElementById("albumLeafContainer");
-      let startX = 0;
-      leaf.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
-      leaf.addEventListener("touchend", e => {
-        const diff = e.changedTouches[0].clientX - startX;
-        if (Math.abs(diff) > 48) {
-          if (diff < 0) nextAlbumPage();
-          else prevAlbumPage();
-        }
-      }, { passive: true });
-    }
-
-    /* ---------------- APERTURA DE SOBRES (RASGAR + 1 A 1) ---------------- */
-    let currentPackCards = [];
-    let currentRevealIdx = 0;
-    let packTorn = false;
-
-    function generatePackStickers(type) {
-      const pack = [];
-      for (let i = 0; i < 5; i++) {
-        const roll = Math.random();
-        let targetRarity = "normal";
-        if (type === "premium" && i === 0) {
-          // 1er cromo: 30% holo, 20% oro, 40% plata, 10% normal
-          if (roll < 0.30) targetRarity = "holografico";
-          else if (roll < 0.50) targetRarity = "oro";
-          else if (roll < 0.90) targetRarity = "plata";
-          else targetRarity = "normal";
-        } else if (type === "premium") {
-          // Cromos siguientes: 25% holo, 12% oro, 50% plata, 13% normal
-          if (roll < 0.25) targetRarity = "holografico";
-          else if (roll < 0.37) targetRarity = "oro";
-          else if (roll < 0.87) targetRarity = "plata";
-          else targetRarity = "normal";
-        } else {
-          // Sobre normal/estándar: 3% oro, 12% holográfico, 25% plata, 60% normal
-          if (roll < 0.03) targetRarity = "oro";
-          else if (roll < 0.15) targetRarity = "holografico";
-          else if (roll < 0.40) targetRarity = "plata";
-          else targetRarity = "normal";
-        }
-
-        const pool = STICKERS.filter(s => s.id <= TOTAL_BASE_STICKERS && s.rarity === targetRarity);
-        const chosen = pool[Math.floor(Math.random() * pool.length)] || STICKERS[0];
-        const isNew = !state.pasted[chosen.id] && !state.unpasted[chosen.id];
-
-        if (isNew) state.unpasted[chosen.id] = 1;
-        else state.duplicates[chosen.id] = (state.duplicates[chosen.id] || 0) + 1;
-        pack.push({ sticker: chosen, isNew });
-      }
-      saveCurrentState();
-      updateAllUI();
-      return pack;
-    }
-
-    function buyPack(type) {
-      const cost = type === "premium" ? 500 : 100;
-      if (state.coins < cost) {
-        showToast("No tienes suficientes PuxaCoins");
-        return;
-      }
-      state.coins -= cost;
-      startPackOpening(type, type === "premium" ? "SOBRE PREMIUM" : "SOBRE ESTÁNDAR");
-    }
-
-    const FREE_PACK_INTERVAL_MS = 12 * 60 * 60 * 1000;
-    const MAX_FREE_PACKS = 2;
-
-    function getAvailableFreePacksCount() {
-      if (!state.lastFreePackTime) {
-        state.lastFreePackTime = Date.now() - FREE_PACK_INTERVAL_MS;
-        saveCurrentState();
-      }
-      const elapsed = Math.max(0, Date.now() - state.lastFreePackTime);
-      return Math.min(MAX_FREE_PACKS, Math.floor(elapsed / FREE_PACK_INTERVAL_MS));
-    }
-
-    function updateFreePackTimerUI() {
-      const timerEl = document.getElementById("freePackTimerText");
-      const stockEl = document.getElementById("freePackStockText");
-      const btnEl = document.getElementById("freePackBtn");
-      if (!timerEl || !stockEl || !btnEl) return;
-
-      const available = getAvailableFreePacksCount();
-      stockEl.textContent = `${available}/2 disponibles`;
-      btnEl.disabled = available <= 0;
-
-      if (available >= MAX_FREE_PACKS) {
-        timerEl.textContent = "Máx. 2/2 listos";
+      playFx("page");
+      if (leaf) {
+        leaf.classList.add(dir === "next" ? "page-turn-next" : "page-turn-prev");
+        setTimeout(() => {
+          state.currentPage = targetPageNum;
+          saveState();
+          renderAlbumPage();
+          leaf.classList.remove("page-turn-next", "page-turn-prev");
+        }, 150);
       } else {
-        const elapsed = Math.max(0, Date.now() - state.lastFreePackTime);
-        const rem = FREE_PACK_INTERVAL_MS - (elapsed % FREE_PACK_INTERVAL_MS);
-        const hrs = Math.floor(rem / 3600000);
-        const mins = Math.floor((rem % 3600000) / 60000);
-        const secs = Math.floor((rem % 60000) / 1000);
-        timerEl.textContent = `Próx: ${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        state.currentPage = targetPageNum;
+        saveState();
+        renderAlbumPage();
       }
     }
 
-    function claimFreePack() {
-      const available = getAvailableFreePacksCount();
-      if (available <= 0) {
-        showToast("Aún no tienes sobres gratuitos acumulados");
-        return;
-      }
-      if (available >= MAX_FREE_PACKS) {
-        // Al reclamar teniendo 2 acumulados, queda 1 disponible y reinicia la cuenta de 12h para el siguiente
-        state.lastFreePackTime = Date.now() - FREE_PACK_INTERVAL_MS;
-      } else {
-        state.lastFreePackTime += FREE_PACK_INTERVAL_MS;
-      }
-      saveCurrentState();
-      updateFreePackTimerUI();
-      startPackOpening("standard", "SOBRE GRATUITO");
-    }
-
-    function startPackOpening(type, label) {
-      currentPackCards = generatePackStickers(type);
-      currentRevealIdx = 0;
-      packTorn = false;
-
-      const isPremium = type === "premium";
-      const packImg = document.getElementById("packArtImg");
-      const packFallback = document.getElementById("packArtFallback");
-      if (packImg) {
-        packImg.style.display = "block";
-        packImg.style.transform = "scale(1) rotate(0deg)";
-        packImg.src = isPremium ? "sobre_premium.png" : "sobre_estandar.png";
-      }
-      if (packFallback) {
-        packFallback.style.display = "none";
-      }
-
-      const titleLabel = document.getElementById("packTitleLabel");
-      if (titleLabel) titleLabel.textContent = label;
-      document.getElementById("tearProgressBar").style.width = "0%";
-      document.getElementById("packTearStage").classList.remove("hidden");
-      document.getElementById("packRevealStage").classList.add("hidden");
-      document.getElementById("packOpeningModal").classList.remove("hidden");
-      lucide.createIcons();
-    }
-
-    function setupPackTearGesture() {
-      const envelope = document.getElementById("packEnvelope");
-      const bar = document.getElementById("tearProgressBar");
-      const packImg = document.getElementById("packArtImg");
-      let dragging = false;
-      let startX = 0;
-      let startY = 0;
-
-      const startDrag = (x, y) => {
-        if (packTorn) return;
-        dragging = true;
-        startX = x;
-        startY = y;
-      };
-
-      const updateDrag = (x, y) => {
-        if (!dragging || packTorn) return;
-        const dist = Math.hypot(x - startX, y - startY);
-        const pct = Math.min(100, Math.max(0, (dist / 120) * 100));
-        bar.style.width = `${pct}%`;
-        if (packImg) {
-          const tilt = Math.max(-8, Math.min(8, (x - startX) * 0.06));
-          packImg.style.transform = `scale(${1 + pct * 0.0008}) rotate(${tilt}deg)`;
-        }
-        if (pct >= 85) {
-          dragging = false;
-          completePackTear();
-        }
-      };
-
-      const endDrag = () => {
-        if (!dragging) return;
-        dragging = false;
-        if (!packTorn) {
-          bar.style.width = "0%";
-          if (packImg) packImg.style.transform = "scale(1) rotate(0deg)";
-        }
-      };
-
-      // Soporte unificado para táctil y ratón en toda el área del sobre
-      envelope.addEventListener("touchstart", e => {
-        if (e.target.closest("button")) return;
-        const t = e.touches[0];
-        startDrag(t.clientX, t.clientY);
-      }, { passive: true });
-
-      envelope.addEventListener("touchmove", e => {
-        if (!dragging) return;
-        const t = e.touches[0];
-        updateDrag(t.clientX, t.clientY);
-      }, { passive: true });
-
-      envelope.addEventListener("touchend", endDrag, { passive: true });
-
-      envelope.addEventListener("mousedown", e => {
-        if (e.target.closest("button")) return;
-        startDrag(e.clientX, e.clientY);
-      });
-      window.addEventListener("mousemove", e => updateDrag(e.clientX, e.clientY));
-      window.addEventListener("mouseup", endDrag);
-    }
-
-    function completePackTear() {
-      if (packTorn) return;
-      packTorn = true;
-      playFx("tear");
-      document.getElementById("packTearStage").classList.add("hidden");
-      document.getElementById("packRevealStage").classList.remove("hidden");
-      renderCurrentRevealCard();
-    }
-
-    function renderCurrentRevealCard() {
-      const item = currentPackCards[currentRevealIdx];
-      if (!item) return;
-      const st = item.sticker;
-
-      if (st.rarity === "holografico" || st.rarity === "oro") {
-        playFx("gold");
-      } else {
-        playFx("page");
-      }
-
-      document.getElementById("revealIndexLabel").textContent = currentRevealIdx + 1;
-      const tag = document.getElementById("revealStatusTag");
-      if (item.isNew) {
-        tag.textContent = "NUEVO";
-        tag.className = "px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs tracking-wider shadow";
-      } else {
-        tag.textContent = "REPE";
-        tag.className = "px-3.5 py-1 rounded-full bg-[#d61534] text-white font-black text-xs tracking-wider shadow";
-      }
-
-      const sizeClass = st.orientation === "landscape"
-        ? "w-80 aspect-[1063/744]"
-        : "w-60 aspect-[744/1063]";
-
-      document.getElementById("revealCardSlot").innerHTML = `
-        <div onclick="openFullStickerZoom(${st.id})" class="${sizeClass} rounded-xl overflow-hidden rarity-${st.rarity} shadow-2xl cursor-pointer transition-transform active:scale-95">
-          ${getCardVisualHtml(st, true)}
-        </div>
-      `;
-
-      document.getElementById("nextRevealBtn").textContent =
-        currentRevealIdx < 4 ? "Siguiente Cromo →" : "Guardar y Volver al Álbum";
-    }
-
-    function advancePackReveal() {
-      if (currentRevealIdx < 4) {
-        currentRevealIdx++;
-        renderCurrentRevealCard();
-      } else {
-        document.getElementById("packOpeningModal").classList.add("hidden");
-        updateAllUI();
-      }
-    }
-
-    function initRevealSwipe() {
-      const slot = document.getElementById("revealCardSlot");
-      let startX = 0;
-      slot.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
-      slot.addEventListener("touchend", e => {
-        const diff = e.changedTouches[0].clientX - startX;
-        if (Math.abs(diff) > 45) advancePackReveal();
-      }, { passive: true });
-    }
-
-    /* ---------------- DETALLE Y VISTA COMPLETA ---------------- */
+    /* ---------------- DETALLE DE CROMO Y ZOOM ---------------- */
     function openCardDetailModal(id) {
       const st = STICKER_MAP[id];
       if (!st) return;
+      const isPasted = Boolean(state.pasted[id]);
+      const owned = state.inventory[id] || 0;
 
-      document.getElementById("detailRarityBadge").textContent = `${st.rarity.toUpperCase()} • #${st.id}`;
+      document.getElementById("detailRarityBadge").textContent = `#${st.id} • ${st.rarity.toUpperCase()}`;
       document.getElementById("detailTitle").textContent = st.title;
       document.getElementById("detailSubtitle").textContent = `${st.section} • ${st.subtitle}`;
       document.getElementById("detailDesc").textContent = st.description;
 
-      const sizeClass = st.orientation === "landscape"
-        ? "w-56 aspect-[1063/744]"
-        : "w-40 aspect-[744/1063]";
+      const preview = document.getElementById("detailCardPreview");
+      const previewSize = st.orientation === "landscape" ? "w-64 h-44" : "w-40 h-56";
+      preview.innerHTML = createStickerVisualHTML(st, { customSizeClass: previewSize });
+      preview.onclick = () => openFullStickerZoom(id);
 
-      document.getElementById("detailCardPreview").innerHTML = `
-        <div onclick="openFullStickerZoom(${id})" class="${sizeClass} rounded-xl overflow-hidden rarity-${st.rarity} shadow-xl">
-          ${getCardVisualHtml(st, true)}
-        </div>
-      `;
-
-      const statsBox = document.getElementById("detailPlayerStatsContainer");
-      if (st.personData && st.personData.matches) {
-        statsBox.classList.remove("hidden");
-        const birthFormatted = formatBirthDateDDMMYYYY(st.personData.birthDate);
-        const rows = [
-          { label: "PARTIDOS", val: st.personData.matches, cls: "text-amber-400" },
-          { label: "TEMPORADAS", val: st.personData.years || "-", cls: "text-white" }
-        ];
-        if (st.personData.goals !== undefined && st.personData.goals !== null && st.personData.goals !== "") {
-          rows.push({ label: "GOLES", val: st.personData.goals, cls: "text-amber-300" });
-        }
-        if (st.personData.minutes !== undefined && st.personData.minutes !== null && st.personData.minutes !== "") {
-          rows.push({ label: "MINUTOS", val: st.personData.minutes, cls: "text-white" });
-        }
-        if (st.personData.starts !== undefined && st.personData.starts !== null && st.personData.starts !== "") {
-          rows.push({ label: "TITULARIDADES", val: st.personData.starts, cls: "text-white" });
-        }
-        if (st.personData.position) {
-          rows.push({ label: "DEMARCACIÓN", val: st.personData.position, cls: "text-white" });
-        }
-        if (birthFormatted) {
-          rows.push({ label: "NACIMIENTO", val: birthFormatted, cls: "text-white" });
-        }
-        if (st.personData.birthPlace) {
-          rows.push({ label: "LUGAR", val: st.personData.birthPlace, cls: "text-white" });
-        }
-        statsBox.innerHTML = rows.map(r => `
-          <div class="bg-black/30 rounded-lg py-1 px-1.5">
-            <div class="text-[9px] text-amber-200/70 font-bold">${r.label}</div>
-            <div class="text-xs font-black ${r.cls} truncate">${r.val}</div>
-          </div>
-        `).join("");
-      } else {
-        statsBox.classList.add("hidden");
-      }
-
-      document.getElementById("detailZoomBtn").onclick = () => openFullStickerZoom(id);
+      const zoomBtn = document.getElementById("detailZoomBtn");
+      zoomBtn.onclick = () => openFullStickerZoom(id);
 
       const pasteBtn = document.getElementById("detailPasteBtn");
-      if (!state.pasted[id] && (state.unpasted[id] || 0) > 0) {
+      if (!isPasted && owned > 0) {
         pasteBtn.classList.remove("hidden");
         pasteBtn.onclick = () => {
+          pasteSticker(id);
           closeCardDetailModal();
-          pasteSingleSticker(id);
         };
       } else {
         pasteBtn.classList.add("hidden");
       }
 
+      const statsBox = document.getElementById("detailPlayerStatsContainer");
+      if (st.personData && st.personData.matches) {
+        const pd = st.personData;
+        const birthFormatted = formatBirthDateDDMMYYYY(pd.birthDate);
+        statsBox.classList.remove("hidden");
+        statsBox.innerHTML = `
+          <div class="bg-black/30 rounded-lg p-1.5">
+            <div class="text-[9px] uppercase text-amber-300/80 font-bold">Partidos</div>
+            <div class="text-xs font-black text-white">${pd.matches}</div>
+          </div>
+          <div class="bg-black/30 rounded-lg p-1.5">
+            <div class="text-[9px] uppercase text-amber-300/80 font-bold">Goles</div>
+            <div class="text-xs font-black text-white">${pd.goals ?? 0}</div>
+          </div>
+          <div class="bg-black/30 rounded-lg p-1.5">
+            <div class="text-[9px] uppercase text-amber-300/80 font-bold">Temporadas</div>
+            <div class="text-xs font-black text-white">${pd.years || "-"}</div>
+          </div>
+          <div class="bg-black/30 rounded-lg p-1.5">
+            <div class="text-[9px] uppercase text-amber-300/80 font-bold">Minutos / Titular</div>
+            <div class="text-xs font-black text-white">${pd.minutes || "-"} / ${pd.starts || "-"}</div>
+          </div>
+          ${birthFormatted ? `
+          <div class="col-span-2 bg-black/30 rounded-lg p-1.5 text-left">
+            <div class="text-[9px] uppercase text-amber-300/80 font-bold">Nacimiento</div>
+            <div class="text-[11px] font-bold text-white">${birthFormatted}${pd.birthPlace ? ` • ${pd.birthPlace}` : ""}</div>
+          </div>` : ""}
+        `;
+      } else {
+        statsBox.classList.add("hidden");
+      }
+
       document.getElementById("cardDetailModal").classList.remove("hidden");
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     function closeCardDetailModal() {
@@ -1940,15 +1907,8 @@
     function openFullStickerZoom(id) {
       const st = STICKER_MAP[id];
       if (!st) return;
-      const sizeClass = st.orientation === "landscape"
-        ? "w-[92vw] max-w-[440px] aspect-[1063/744]"
-        : "w-[76vw] max-w-[330px] aspect-[744/1063]";
-
-      document.getElementById("fullZoomContainer").innerHTML = `
-        <div class="${sizeClass} rounded-2xl overflow-hidden rarity-${st.rarity} shadow-2xl">
-          ${getCardVisualHtml(st, true)}
-        </div>
-      `;
+      const zoomSize = st.orientation === "landscape" ? "w-[88vw] max-w-[420px] aspect-[1063/744]" : "w-[74vw] max-w-[330px] aspect-[744/1063]";
+      document.getElementById("fullZoomContainer").innerHTML = createStickerVisualHTML(st, { customSizeClass: zoomSize });
       document.getElementById("fullStickerZoomModal").classList.remove("hidden");
     }
 
@@ -1956,576 +1916,838 @@
       document.getElementById("fullStickerZoomModal").classList.add("hidden");
     }
 
-    /* ---------------- REPES ---------------- */
-    function getDuplicateSellValue(rarity) {
+    /* ---------------- KIOSKO, PROBABILIDADES Y APERTURA DE SOBRES ---------------- */
+    function openPackOddsModal(type) {
+      const titleEl = document.getElementById("packOddsTitle");
+      const bodyEl = document.getElementById("packOddsBody");
+      if (type === "standard") {
+        titleEl.textContent = "Sobre Estándar (5 Cromos)";
+        bodyEl.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-black/35 border border-white/15 space-y-1.5">
+            <div class="flex justify-between font-bold text-amber-300"><span>Oro</span><span>3%</span></div>
+            <div class="flex justify-between font-bold text-sky-300"><span>Holográfico</span><span>12%</span></div>
+            <div class="flex justify-between font-bold text-slate-200"><span>Plata</span><span>25%</span></div>
+            <div class="flex justify-between font-bold text-white/80"><span>Normal</span><span>60%</span></div>
+          </div>
+        `;
+      } else {
+        titleEl.textContent = "Sobre Premium (5 Cromos)";
+        bodyEl.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-black/35 border border-amber-400/35 space-y-1.5">
+            <div class="text-[10px] font-black uppercase text-amber-300 mb-1">1er Cromo Garantizado</div>
+            <div class="flex justify-between font-bold text-sky-300"><span>Holográfico</span><span>30%</span></div>
+            <div class="flex justify-between font-bold text-amber-300"><span>Oro</span><span>20%</span></div>
+            <div class="flex justify-between font-bold text-slate-200"><span>Plata</span><span>40%</span></div>
+            <div class="flex justify-between font-bold text-white/80"><span>Normal</span><span>10%</span></div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-black/35 border border-white/15 space-y-1.5">
+            <div class="text-[10px] font-black uppercase text-white/80 mb-1">4 Cromos Siguientes</div>
+            <div class="flex justify-between font-bold text-sky-300"><span>Holográfico</span><span>25%</span></div>
+            <div class="flex justify-between font-bold text-amber-300"><span>Oro</span><span>12%</span></div>
+            <div class="flex justify-between font-bold text-slate-200"><span>Plata</span><span>50%</span></div>
+            <div class="flex justify-between font-bold text-white/80"><span>Normal</span><span>13%</span></div>
+          </div>
+        `;
+      }
+      document.getElementById("packOddsModal").classList.remove("hidden");
+    }
+
+    function closePackOddsModal() {
+      document.getElementById("packOddsModal").classList.add("hidden");
+    }
+
+    function getFreePacksAvailableCount() {
+      const elapsed = Math.max(0, Date.now() - (state.freePackTimestamp || 0));
+      return Math.min(2, Math.floor(elapsed / TWELVE_HOURS_MS));
+    }
+
+    function updateFreePackTimerUI() {
+      const timerEl = document.getElementById("freePackTimerText");
+      const stockEl = document.getElementById("freePackStockText");
+      const btnEl = document.getElementById("freePackBtn");
+      if (!timerEl || !stockEl || !btnEl) return;
+
+      const available = getFreePacksAvailableCount();
+      stockEl.textContent = `${available}/2 disponibles`;
+      btnEl.disabled = available <= 0;
+
+      if (available >= 2) {
+        timerEl.textContent = "Máx. acumulado";
+      } else {
+        const elapsed = Math.max(0, Date.now() - (state.freePackTimestamp || 0));
+        const rem = TWELVE_HOURS_MS - (elapsed % TWELVE_HOURS_MS);
+        const h = String(Math.floor(rem / 3600000)).padStart(2, "0");
+        const m = String(Math.floor((rem % 3600000) / 60000)).padStart(2, "0");
+        const s = String(Math.floor((rem % 60000) / 1000)).padStart(2, "0");
+        timerEl.textContent = `Próx: ${h}:${m}:${s}`;
+      }
+    }
+
+    setInterval(updateFreePackTimerUI, 1000);
+
+    function claimFreePack() {
+      const available = getFreePacksAvailableCount();
+      if (available <= 0) {
+        showToast("Aún no tienes sobres gratuitos listos");
+        return;
+      }
+      if (available >= 2) {
+        state.freePackTimestamp = Date.now() - TWELVE_HOURS_MS;
+      } else {
+        state.freePackTimestamp += TWELVE_HOURS_MS;
+      }
+      saveState();
+      updateFreePackTimerUI();
+      openPackOpening("standard");
+    }
+
+    function buyPack(type) {
+      const cost = type === "premium" ? 500 : 100;
+      if (state.coins < cost) {
+        showToast("No tienes suficientes PuxaCoins");
+        return;
+      }
+      state.coins -= cost;
+      saveState();
+      updateHeaderAndBadges();
+      openPackOpening(type);
+    }
+
+    function pickStickerByRarity(rarity) {
+      const pool = STICKERS.filter((s) => s.id <= TOTAL_BASE_STICKERS && s.rarity === rarity);
+      const fallbackPool = STICKERS.filter((s) => s.id <= TOTAL_BASE_STICKERS);
+      const list = pool.length > 0 ? pool : fallbackPool;
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function rollRarity(odds) {
+      const r = Math.random() * 100;
+      let acc = 0;
+      for (const [rarity, pct] of odds) {
+        acc += pct;
+        if (r < acc) return rarity;
+      }
+      return "normal";
+    }
+
+    function generatePackCards(type) {
+      const cards = [];
+      for (let i = 0; i < 5; i++) {
+        let rarity;
+        if (type === "premium") {
+          if (i === 0) {
+            rarity = rollRarity([["holografico", 30], ["oro", 20], ["plata", 40], ["normal", 10]]);
+          } else {
+            rarity = rollRarity([["holografico", 25], ["oro", 12], ["plata", 50], ["normal", 13]]);
+          }
+        } else {
+          rarity = rollRarity([["oro", 3], ["holografico", 12], ["plata", 25], ["normal", 60]]);
+        }
+        cards.push(pickStickerByRarity(rarity));
+      }
+      return cards;
+    }
+
+    let currentPackCards = [];
+    let currentPackRevealIdx = 0;
+    let packTorn = false;
+
+    function openPackOpening(type) {
+      currentPackCards = generatePackCards(type);
+      currentPackRevealIdx = 0;
+      packTorn = false;
+
+      // Añadir cromos al inventario y marcar si son nuevos o repes
+      currentPackCards = currentPackCards.map((st) => {
+        const alreadyHave = Boolean(state.pasted[st.id]) || (state.inventory[st.id] || 0) > 0;
+        state.inventory[st.id] = (state.inventory[st.id] || 0) + 1;
+        return { sticker: st, isNew: !alreadyHave };
+      });
+      saveState();
+      updateHeaderAndBadges();
+
+      const artImg = document.getElementById("packArtImg");
+      const fallback = document.getElementById("packArtFallback");
+      const titleLabel = document.getElementById("packTitleLabel");
+      if (artImg && fallback) {
+        artImg.style.display = "block";
+        fallback.style.display = "none";
+        artImg.src = type === "premium" ? "sobre_premium.png" : "sobre_estandar.png";
+        if (titleLabel) titleLabel.textContent = type === "premium" ? "SOBRE PREMIUM" : "SOBRE ESTÁNDAR";
+      }
+
+      document.getElementById("tearProgressBar").style.width = "0%";
+      document.getElementById("packTearStage").classList.remove("hidden");
+      document.getElementById("packRevealStage").classList.add("hidden");
+      document.getElementById("packOpeningModal").classList.remove("hidden");
+    }
+
+    // Gesto de deslizar para rasgar el sobre (táctil y ratón)
+    (function setupPackTearGesture() {
+      const env = document.getElementById("packEnvelope");
+      if (!env) return;
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      const onStart = (x, y) => {
+        if (packTorn) return;
+        dragging = true;
+        startX = x;
+        startY = y;
+      };
+
+      const onMove = (x, y) => {
+        if (!dragging || packTorn) return;
+        const dist = Math.hypot(x - startX, y - startY);
+        const pct = Math.min(100, Math.round((dist / 95) * 100));
+        const bar = document.getElementById("tearProgressBar");
+        if (bar) bar.style.width = `${pct}%`;
+        if (pct >= 100) {
+          dragging = false;
+          packTorn = true;
+          playFx("tear");
+          setTimeout(startPackRevealStage, 140);
+        }
+      };
+
+      const onEnd = () => {
+        if (!dragging || packTorn) return;
+        dragging = false;
+        const bar = document.getElementById("tearProgressBar");
+        if (bar) bar.style.width = "0%";
+      };
+
+      env.addEventListener("touchstart", (e) => {
+        if (e.touches[0]) onStart(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      env.addEventListener("touchmove", (e) => {
+        if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      env.addEventListener("touchend", onEnd);
+
+      env.addEventListener("mousedown", (e) => onStart(e.clientX, e.clientY));
+      window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", onEnd);
+    })();
+
+    function startPackRevealStage() {
+      document.getElementById("packTearStage").classList.add("hidden");
+      document.getElementById("packRevealStage").classList.remove("hidden");
+      renderCurrentPackRevealCard();
+    }
+
+    function renderCurrentPackRevealCard() {
+      const item = currentPackCards[currentPackRevealIdx];
+      if (!item) {
+        document.getElementById("packOpeningModal").classList.add("hidden");
+        renderAlbumPage();
+        return;
+      }
+      const { sticker, isNew } = item;
+      if (sticker.rarity === "oro" || sticker.rarity === "holografico") {
+        playFx("rare");
+      } else {
+        playFx("page");
+      }
+
+      document.getElementById("revealIndexLabel").textContent = String(currentPackRevealIdx + 1);
+      const statusTag = document.getElementById("revealStatusTag");
+      if (isNew) {
+        statusTag.textContent = "NUEVO";
+        statusTag.className = "px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs tracking-wider shadow";
+      } else {
+        statusTag.textContent = "REPE";
+        statusTag.className = "px-3.5 py-1 rounded-full bg-[#d61534] text-white font-black text-xs tracking-wider shadow";
+      }
+
+      const cardSize = sticker.orientation === "landscape" ? "w-80 h-56" : "w-60 h-[340px]";
+      document.getElementById("revealCardSlot").innerHTML = createStickerVisualHTML(sticker, { customSizeClass: cardSize });
+
+      const nextBtn = document.getElementById("nextRevealBtn");
+      nextBtn.textContent = currentPackRevealIdx < 4 ? "Siguiente Cromo" : "Guardar en Álbum";
+    }
+
+    function advancePackReveal() {
+      currentPackRevealIdx++;
+      if (currentPackRevealIdx >= currentPackCards.length) {
+        document.getElementById("packOpeningModal").classList.add("hidden");
+        renderAlbumPage();
+        renderDuplicatesView();
+      } else {
+        renderCurrentPackRevealCard();
+      }
+    }
+
+    /* ---------------- CÓDIGOS PROMOCIONALES ---------------- */
+    const PROMO_CODES = {
+      PUXASPORTING: { coins: 200, label: "+200 PuxaCoins" },
+      DETIESPERAMOSMAS: { coins: 250, label: "+250 PuxaCoins" },
+      RSG1905: { coins: 195, label: "+195 PuxaCoins" },
+      ETERNOQUINI9: { coins: 300, label: "+300 PuxaCoins" },
+      REALSPORTING1905: { coins: 250, label: "+250 PuxaCoins" }
+    };
+
+    function redeemPromoCode() {
+      const input = document.getElementById("promoCodeInput");
+      if (!input) return;
+      const code = input.value.trim().toUpperCase();
+      if (!code) return;
+      if (state.redeemedCodes.includes(code)) {
+        showToast("Este código ya ha sido canjeado");
+        return;
+      }
+      const reward = PROMO_CODES[code];
+      if (!reward) {
+        showToast("Código no válido");
+        return;
+      }
+      state.redeemedCodes.push(code);
+      state.coins += reward.coins;
+      input.value = "";
+      playFx("coin");
+      saveState();
+      updateHeaderAndBadges();
+      showToast(`¡Código canjeado! ${reward.label}`);
+    }
+
+    /* ---------------- REPES (VENTA POR RAREZA: 20 / 40 / 75 / 100) ---------------- */
+    function getDuplicateSellPrice(rarity) {
       if (rarity === "oro") return 100;
       if (rarity === "holografico") return 75;
       if (rarity === "plata") return 40;
       return 20;
     }
 
+    function getDuplicatesList() {
+      const list = [];
+      Object.entries(state.inventory).forEach(([idStr, count]) => {
+        const id = Number(idStr);
+        const isPasted = Boolean(state.pasted[id]);
+        const extra = isPasted ? count : count - 1;
+        if (extra > 0 && STICKER_MAP[id]) {
+          list.push({ sticker: STICKER_MAP[id], extra });
+        }
+      });
+      return list.sort((a, b) => a.sticker.id - b.sticker.id);
+    }
+
     function renderDuplicatesView() {
       const container = document.getElementById("dupesListContainer");
-      if (!container) return;
-      const entries = Object.entries(state.duplicates).filter(([, qty]) => qty > 0);
-      const total = entries.reduce((acc, [, q]) => acc + q, 0);
+      const totalEl = document.getElementById("totalDupesCount");
+      if (!container || !totalEl) return;
 
-      document.getElementById("totalDupesCount").textContent = total;
+      const dupes = getDuplicatesList();
+      const totalExtra = dupes.reduce((sum, item) => sum + item.extra, 0);
+      totalEl.textContent = String(totalExtra);
 
-      if (entries.length === 0) {
-        container.innerHTML = `<div class="col-span-3 text-center text-xs text-amber-100/70 py-10">Aún no tienes cromos repetidos.</div>`;
+      if (dupes.length === 0) {
+        container.innerHTML = `<div class="col-span-3 text-center py-10 text-xs text-amber-100/70">No tienes cromos repetidos todavía. ¡Abre sobres en el Kiosko!</div>`;
         return;
       }
 
-      container.innerHTML = entries.map(([idStr, qty]) => {
-        const id = Number(idStr);
-        const st = STICKER_MAP[id];
-        if (!st) return "";
-        const sellVal = getDuplicateSellValue(st.rarity);
-        return `
-          <div class="rounded-xl bg-[#520915]/90 border border-white/15 p-1.5 flex flex-col items-center">
-            <div onclick="openCardDetailModal(${id})" class="w-full aspect-[744/1063] rounded-lg overflow-hidden rarity-${st.rarity} relative cursor-pointer">
-              ${getCardVisualHtml(st, false)}
-              <span class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-black/80 text-amber-300 font-black text-[9px]">x${qty}</span>
+      container.innerHTML = dupes
+        .map(({ sticker, extra }) => {
+          const price = getDuplicateSellPrice(sticker.rarity);
+          return `
+            <div class="rounded-xl bg-black/35 border border-white/15 p-1.5 flex flex-col items-center text-center">
+              <div class="relative cursor-pointer" onclick="openCardDetailModal(${sticker.id})">
+                ${createStickerVisualHTML(sticker, { customSizeClass: sticker.orientation === "landscape" ? "w-24 h-16 my-3" : "w-20 h-28" })}
+                <span class="absolute -top-1.5 -right-1.5 px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[9px] shadow">x${extra}</span>
+              </div>
+              <div class="mt-1 text-[10px] font-bold text-white truncate w-full">${sticker.title}</div>
+              <button onclick="sellDuplicate(${sticker.id})" class="mt-1 w-full py-1 rounded-lg bg-[#d61534] hover:bg-red-500 text-white font-black text-[10px] flex items-center justify-center gap-1 active:scale-95">
+                <span>Vender +${price}</span>
+              </button>
             </div>
-            <button onclick="sellDuplicate(${id})" class="mt-1.5 w-full py-1 rounded-lg bg-white/15 hover:bg-white/25 text-amber-300 font-extrabold text-[9px] uppercase">
-              Vender (+${sellVal})
-            </button>
-          </div>
-        `;
-      }).join("");
+          `;
+        })
+        .join("");
     }
 
     function sellDuplicate(id) {
-      if (!state.duplicates[id] || state.duplicates[id] <= 0) return;
       const st = STICKER_MAP[id];
-      const sellVal = getDuplicateSellValue(st?.rarity);
-      state.duplicates[id]--;
-      if (state.duplicates[id] <= 0) delete state.duplicates[id];
-      state.coins += sellVal;
-      playFx("paste");
-      saveCurrentState();
-      updateAllUI();
-      showToast(`Repe vendido: +${sellVal} PuxaCoins`);
+      if (!st) return;
+      const isPasted = Boolean(state.pasted[id]);
+      const count = state.inventory[id] || 0;
+      const extra = isPasted ? count : count - 1;
+      if (extra <= 0) return;
+
+      state.inventory[id] -= 1;
+      if (state.inventory[id] <= 0) delete state.inventory[id];
+      const price = getDuplicateSellPrice(st.rarity);
+      state.coins += price;
+      playFx("coin");
+      saveState();
+      updateHeaderAndBadges();
+      renderDuplicatesView();
+      showToast(`+${price} PuxaCoins por ${st.title}`);
     }
 
-    /* ---------------- TRIVIAL DIARIO DE 5 PREGUNTAS DESDE JSON ---------------- */
-    let TRIVIA_BANK = [
-      { cat: "Estadio", q: "¿En qué año se inauguró oficialmente El Molinón?", opts: ["1905", "1908", "1912", "1920"], ans: 1 },
-      { cat: "Leyendas", q: "¿Cuántos Trofeos Pichichi ganó Quini con la camiseta del Real Sporting?", opts: ["3", "4", "5", "6"], ans: 2 },
-      { cat: "Historia", q: "¿En qué temporada fue subcampeón de Primera División el Real Sporting?", opts: ["1974-75", "1978-79", "1981-82", "1986-87"], ans: 1 },
-      { cat: "Récords", q: "¿Qué futbolista disputó más partidos oficiales en la historia del club (514)?", opts: ["Cundi", "Jesús Castro", "Joaquín Alonso", "Quini"], ans: 2 },
-      { cat: "Europa", q: "¿Ante qué club italiano debutó el Sporting en la Copa de la UEFA en 1978?", opts: ["AC Milan", "Torino FC", "Inter de Milán", "Juventus"], ans: 1 },
-      { cat: "Cantera", q: "¿En qué año se inauguró la Escuela de Fútbol de Mareo?", opts: ["1972", "1975", "1978", "1982"], ans: 2 },
-      { cat: "Gestas", q: "¿Quién era el entrenador del Sporting en el histórico ascenso de 2008?", opts: ["Abelardo Fernández", "Marcelino García Toral", "Manolo Preciado", "Ciriaco Cano"], ans: 2 },
-      { cat: "Europa", q: "¿Qué resultado logró el Sporting en El Molinón ante el AC Milan en 1987?", opts: ["1-0", "2-1", "3-0", "0-0"], ans: 0 },
-      { cat: "Portería", q: "¿Cuántos Trofeos Zamora conquistó Juan Carlos Ablanedo?", opts: ["1", "2", "3", "4"], ans: 2 },
-      { cat: "Fundación", q: "¿Quién fue el primer presidente y fundador del Sporting Gijonés en 1905?", opts: ["Anselmo López", "Enrique Castro", "Manuel Meana", "Ramón Herrera"], ans: 0 }
+    /* ---------------- TRIVIAL DIARIO (5 PREGUNTAS DEL JSON) ---------------- */
+    const FALLBACK_TRIVIA_QUESTIONS = [
+      { question: "¿En qué año se fundó el Real Sporting de Gijón?", options: ["1905", "1912", "1920", "1899"], answer: "1905" },
+      { question: "¿Quién es el máximo goleador histórico del Sporting de Gijón?", options: ["Quini", "Joaquín", "Ferrero", "Ortiz"], answer: "Quini" },
+      { question: "¿Qué portero ganó 3 Trofeos Zamora con el Sporting en los años 80?", options: ["Juan Carlos Ablanedo", "Jesús Castro", "Diego Mariño", "Iván Cuéllar"], answer: "Juan Carlos Ablanedo" },
+      { question: "¿En qué año se inauguró la Escuela de Fútbol de Mareo?", options: ["1978", "1982", "1969", "1990"], answer: "1978" },
+      { question: "¿Qué equipo italiano cayó 1-0 en El Molinón en la Copa de la UEFA 1987?", options: ["AC Milan", "Torino FC", "Juventus", "Inter de Milán"], answer: "AC Milan" }
     ];
 
-    function ensureDailyTriviaState() {
-      const today = getTodayKey();
-      if (state.triviaDailyDate !== today) {
-        state.triviaDailyDate = today;
-        state.triviaDailyAnswered = 0;
-        state.triviaDailyCorrect = 0;
-        saveCurrentState();
-      }
-    }
-
-    function getDaily5Questions() {
-      const today = getTodayKey();
-      let seed = 0;
-      for (let i = 0; i < today.length; i++) seed = (seed * 31 + today.charCodeAt(i)) >>> 0;
-      const picked = [];
-      const used = new Set();
-      const total = TRIVIA_BANK.length;
-      const limit = Math.min(5, total);
-      let step = 0;
-      while (picked.length < limit && step < total * 4) {
-        const idx = (seed + step * 7) % total;
-        if (!used.has(idx)) {
-          used.add(idx);
-          picked.push(TRIVIA_BANK[idx]);
+    function ensureDailyTriviaSetup() {
+      const today = getTodayDateStr();
+      const bank = triviaQuestionsBank.length >= 5 ? triviaQuestionsBank : FALLBACK_TRIVIA_QUESTIONS;
+      if (state.triviaDate !== today || !Array.isArray(state.triviaQuestionIndices) || state.triviaQuestionIndices.length !== 5) {
+        const indices = [];
+        const max = bank.length;
+        while (indices.length < 5 && indices.length < max) {
+          const r = Math.floor(Math.random() * max);
+          if (!indices.includes(r)) indices.push(r);
         }
-        step++;
+        state.triviaDate = today;
+        state.triviaQuestionIndices = indices;
+        state.triviaCurrentStep = 0;
+        state.triviaCorrectCount = 0;
+        state.triviaFinishedToday = false;
+        saveState();
       }
-      return picked;
     }
 
     function renderTriviaQuestion() {
-      ensureDailyTriviaState();
-      const dailyList = getDaily5Questions();
-      const box = document.getElementById("triviaCardContainer");
-      if (!box) return;
+      ensureDailyTriviaSetup();
+      const bank = triviaQuestionsBank.length >= 5 ? triviaQuestionsBank : FALLBACK_TRIVIA_QUESTIONS;
+      const catEl = document.getElementById("triviaCategory");
+      const counterEl = document.getElementById("triviaDailyCounter");
+      const qEl = document.getElementById("triviaQuestion");
+      const optEl = document.getElementById("triviaOptions");
+      if (!qEl || !optEl) return;
 
-      if (state.triviaDailyAnswered >= 5) {
-        box.innerHTML = `
-          <div class="text-center py-6 space-y-2.5">
-            <div class="text-xs font-black uppercase tracking-widest text-amber-300">Reto Diario Completado</div>
-            <div class="text-2xl font-black text-white">${state.triviaDailyCorrect} / 5 aciertos</div>
-            <p class="text-xs text-amber-100/80">Vuelve mañana para responder 5 nuevas preguntas del Real Sporting.</p>
+      if (state.triviaFinishedToday || state.triviaCurrentStep >= 5) {
+        if (catEl) catEl.textContent = "Reto Completado";
+        if (counterEl) counterEl.textContent = "5 / 5";
+        qEl.textContent = `Has acertado ${state.triviaCorrectCount} de 5 preguntas hoy.`;
+        optEl.innerHTML = `
+          <div class="p-3 rounded-xl bg-black/35 border border-amber-400/40 text-center space-y-1">
+            <div class="text-xs font-black text-amber-300">¡Vuelve mañana para 5 nuevas preguntas!</div>
+            <div class="text-[11px] text-white/80">Premio ganado hoy: +${state.triviaCorrectCount * 40 + (state.triviaCorrectCount === 5 ? 50 : 0)} PuxaCoins</div>
           </div>
         `;
         return;
       }
 
-      const item = dailyList[state.triviaDailyAnswered];
-      if (!item) return;
+      const qIdx = state.triviaQuestionIndices[state.triviaCurrentStep] ?? 0;
+      const qObj = bank[qIdx] || bank[0];
+      if (catEl) catEl.textContent = qObj.category || "Trivial Sportinguista";
+      if (counterEl) counterEl.textContent = `${state.triviaCurrentStep + 1} / 5`;
+      qEl.textContent = qObj.question;
+
       const letters = ["A", "B", "C", "D"];
-      box.innerHTML = `
-        <div class="flex items-center justify-between mb-1.5">
-          <span id="triviaCategory" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">${item.cat}</span>
-          <span id="triviaDailyCounter" class="text-[11px] font-black text-white bg-black/40 px-2.5 py-0.5 rounded-full border border-white/15">${state.triviaDailyAnswered + 1} / 5</span>
-        </div>
-        <h3 id="triviaQuestion" class="text-sm font-extrabold text-white leading-snug">${item.q}</h3>
-        <div id="triviaOptions" class="mt-3.5 space-y-2">
-          ${item.opts.map((opt, idx) => `
-            <button onclick="answerTrivia(${idx})" class="w-full text-left px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs font-bold text-white flex items-center gap-2.5 transition active:scale-98">
-              <span class="w-6 h-6 rounded-lg bg-[#c8102e] text-white font-black text-[11px] flex items-center justify-center shrink-0">${letters[idx]}</span>
-              <span>${opt}</span>
-            </button>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    function answerTrivia(selectedIdx) {
-      ensureDailyTriviaState();
-      if (state.triviaDailyAnswered >= 5) return;
-      const dailyList = getDaily5Questions();
-      const item = dailyList[state.triviaDailyAnswered];
-      if (!item) return;
-
-      state.triviaDailyAnswered++;
-      if (selectedIdx === item.ans) {
-        state.coins += 40;
-        state.triviaDailyCorrect++;
-        state.triviaStreak++;
-        if (state.triviaDailyAnswered === 5 && state.triviaDailyCorrect === 5) {
-          state.coins += 50;
-          playFx("gold");
-          showToast("¡5/5 aciertos! +40 y +50 PuxaCoins extra");
-        } else {
-          playFx("gold");
-          showToast("¡Correcto! +40 PuxaCoins");
-        }
-      } else {
-        state.triviaStreak = 0;
-        playFx("page");
-        showToast(`Incorrecto. Era: ${item.opts[item.ans]}`);
-      }
-      saveCurrentState();
-      updateAllUI();
-      renderTriviaQuestion();
-    }
-
-    /* ---------------- MODALES EXTRAS ---------------- */
-    function openPackOddsModal(type) {
-      const isPremium = type === "premium";
-      document.getElementById("packOddsTitle").textContent = isPremium ? "Sobre Premium (500)" : "Sobre Estándar (100)";
-      document.getElementById("packOddsBody").innerHTML = isPremium
-        ? `
-          <div class="p-2.5 rounded-xl bg-black/40 border border-amber-400/30 space-y-1.5 text-white">
-            <div class="font-bold text-amber-300">1er cromo del sobre:</div>
-            <div class="flex justify-between"><span>Cromo Holográfico</span><span class="font-black text-sky-300">30%</span></div>
-            <div class="flex justify-between"><span>Cromo Oro</span><span class="font-black text-amber-300">20%</span></div>
-            <div class="flex justify-between"><span>Cromo Plata</span><span class="font-black">40%</span></div>
-            <div class="flex justify-between"><span>Cromo Normal</span><span class="font-black text-white/75">10%</span></div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-black/40 border border-white/15 space-y-1.5 text-white">
-            <div class="font-bold text-amber-200">Cromos siguientes (4):</div>
-            <div class="flex justify-between"><span>Cromo Holográfico</span><span class="font-black text-sky-300">25%</span></div>
-            <div class="flex justify-between"><span>Cromo Oro</span><span class="font-black text-amber-300">12%</span></div>
-            <div class="flex justify-between"><span>Cromo Plata</span><span class="font-black">50%</span></div>
-            <div class="flex justify-between"><span>Cromo Normal</span><span class="font-black text-white/75">13%</span></div>
-          </div>
+      optEl.innerHTML = (qObj.options || [])
+        .map(
+          (opt, i) => `
+          <button onclick="answerTrivia(${i})" class="trivia-opt-btn w-full p-2.5 rounded-xl bg-black/35 hover:bg-black/50 border border-white/20 text-left text-xs font-bold text-white flex items-center gap-2.5 transition active:scale-[0.99]">
+            <span class="w-6 h-6 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-300 font-black flex items-center justify-center shrink-0">${letters[i] || i + 1}</span>
+            <span class="flex-1">${opt}</span>
+          </button>
         `
-        : `
-          <div class="p-2.5 rounded-xl bg-black/40 border border-white/15 space-y-1.5 text-white">
-            <div class="font-bold text-amber-200">Probabilidades por cada cromo (5):</div>
-            <div class="flex justify-between"><span>Cromo Normal</span><span class="font-black">60%</span></div>
-            <div class="flex justify-between"><span>Cromo Plata</span><span class="font-black">25%</span></div>
-            <div class="flex justify-between"><span>Cromo Holográfico</span><span class="font-black text-sky-300">12%</span></div>
-            <div class="flex justify-between"><span>Cromo Oro</span><span class="font-black text-amber-300">3%</span></div>
-          </div>
-        `;
-      document.getElementById("packOddsModal").classList.remove("hidden");
+        )
+        .join("");
     }
-    function closePackOddsModal() { document.getElementById("packOddsModal").classList.add("hidden"); }
 
-    function openChecklistModal() {
-      const grid = document.getElementById("checklistGrid");
-      let html = "";
-      for (let i = 1; i <= TOTAL_BASE_STICKERS; i++) {
-        const isPasted = !!state.pasted[i];
-        const isReady = !isPasted && (state.unpasted[i] || 0) > 0;
-        const pageObj = ALBUM_PAGES.find(p => i >= p.startId && i <= p.endId);
-        const targetPage = pageObj ? pageObj.page : 1;
-        const cls = isPasted
-          ? "bg-emerald-500 text-slate-950 font-black"
-          : isReady
-          ? "bg-amber-400 text-slate-950 font-black"
-          : "bg-white/10 text-white/75";
-        html += `<button onclick="closeChecklistModal(); jumpToPage(${targetPage});" class="py-1 rounded text-[10px] ${cls}">${i}</button>`;
-      }
-      grid.innerHTML = html;
-      document.getElementById("checklistModal").classList.remove("hidden");
-    }
-    function closeChecklistModal() { document.getElementById("checklistModal").classList.add("hidden"); }
+    let triviaAnsweringLock = false;
+    function answerTrivia(optIndex) {
+      if (triviaAnsweringLock || state.triviaFinishedToday) return;
+      triviaAnsweringLock = true;
 
-    const ACHIEVEMENTS = [
-      // Cadena 1: Progreso total en el álbum
-      {
-        id: "album_25",
-        chain: "album",
-        title: "Primeros pasos",
-        desc: "Pega 25 cromos en el álbum",
-        rewardCoins: 50,
-        rewardLabel: "+50",
-        check: () => Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS).length >= 25
-      },
-      {
-        id: "album_50",
-        chain: "album",
-        requires: "album_25",
-        title: "Sportinguista novato",
-        desc: "Pega 50 cromos en el álbum",
-        rewardCoins: 50,
-        rewardLabel: "+50",
-        check: () => Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS).length >= 50
-      },
-      {
-        id: "album_115",
-        chain: "album",
-        requires: "album_50",
-        title: "Sportinguista medio",
-        desc: "Pega 115 cromos en el álbum",
-        rewardCoins: 100,
-        rewardLabel: "+100",
-        check: () => Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS).length >= 115
-      },
-      {
-        id: "album_200",
-        chain: "album",
-        requires: "album_115",
-        title: "Sportinguista de pro",
-        desc: "Pega 200 cromos en el álbum",
-        rewardPack: "premium",
-        rewardLabel: "Sobre Premium",
-        check: () => Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS).length >= 200
-      },
+      const bank = triviaQuestionsBank.length >= 5 ? triviaQuestionsBank : FALLBACK_TRIVIA_QUESTIONS;
+      const qIdx = state.triviaQuestionIndices[state.triviaCurrentStep] ?? 0;
+      const qObj = bank[qIdx] || bank[0];
+      const chosen = qObj.options[optIndex];
+      const isCorrect = chosen === qObj.answer;
 
-      // Cadena 2: Escudo Actual
-      {
-        id: "crest9",
-        chain: "crest",
-        title: "Escudo completo",
-        desc: "Completa el mosaico 3×3 del escudo actual",
-        rewardCoins: 100,
-        rewardLabel: "+100",
-        check: () => [18, 19, 20, 21, 22, 23, 24, 25, 26].every(id => state.pasted[id])
-      },
-
-      // Cadena 3: Cromos Dorados
-      {
-        id: "gold_1",
-        chain: "gold",
-        title: "Primer Oro",
-        desc: "Pega tu primer cromo dorado",
-        rewardCoins: 50,
-        rewardLabel: "+50",
-        check: () => Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS && STICKER_MAP[id]?.rarity === "oro").length >= 1
-      },
-      {
-        id: "gold_5",
-        chain: "gold",
-        requires: "gold_1",
-        title: "Cinco de Oros",
-        desc: "Pega cinco cromos dorados",
-        rewardCoins: 100,
-        rewardLabel: "+100",
-        check: () => Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS && STICKER_MAP[id]?.rarity === "oro").length >= 5
-      },
-      {
-        id: "gold_15",
-        chain: "gold",
-        requires: "gold_5",
-        title: "Rey de Oros",
-        desc: "Pega quince cromos dorados",
-        rewardPack: "premium",
-        rewardLabel: "Sobre Premium",
-        check: () => Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS && STICKER_MAP[id]?.rarity === "oro").length >= 15
-      },
-      {
-        id: "gold_all",
-        chain: "gold",
-        requires: "gold_15",
-        title: "As de Oros",
-        desc: "Pega todos los cromos dorados",
-        rewardPack: "premium",
-        rewardLabel: "Sobre Premium",
-        check: () => {
-          const allGoldIds = STICKERS.filter(s => s.id <= TOTAL_BASE_STICKERS && s.rarity === "oro").map(s => s.id);
-          return allGoldIds.length > 0 && allGoldIds.every(id => state.pasted[id]);
+      const buttons = document.querySelectorAll(".trivia-opt-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (qObj.options[idx] === qObj.answer) {
+          btn.classList.add("!bg-emerald-600/80", "!border-emerald-300");
+        } else if (idx === optIndex && !isCorrect) {
+          btn.classList.add("!bg-red-700/80", "!border-red-300");
         }
-      },
+      });
 
-      // Cadena 4: Jugadores Leyendas (+100 partidos: IDs 82 a 222)
-      {
-        id: "legends_25",
-        chain: "legends",
-        title: "Leyenda de bronce",
-        desc: "Pega 25 cromos de los jugadores leyendas",
-        rewardCoins: 50,
-        rewardLabel: "+50",
-        check: () => Object.keys(state.pasted).filter(id => Number(id) >= 82 && Number(id) <= 222).length >= 25
-      },
-      {
-        id: "legends_50",
-        chain: "legends",
-        requires: "legends_25",
-        title: "Leyenda de plata",
-        desc: "Pega 50 cromos de los jugadores leyendas",
-        rewardCoins: 50,
-        rewardLabel: "+50",
-        check: () => Object.keys(state.pasted).filter(id => Number(id) >= 82 && Number(id) <= 222).length >= 50
-      },
-      {
-        id: "legends_100",
-        chain: "legends",
-        requires: "legends_50",
-        title: "Leyenda de oro",
-        desc: "Pega 100 cromos de los jugadores leyendas",
-        rewardPack: "premium",
-        rewardLabel: "Sobre Premium",
-        check: () => Object.keys(state.pasted).filter(id => Number(id) >= 82 && Number(id) <= 222).length >= 100
-      },
-      {
-        id: "legends_all",
-        chain: "legends",
-        requires: "legends_100",
-        title: "Leyenda de diamante",
-        desc: "Pega todos los jugadores leyendas",
-        rewardPack: "premium",
-        rewardLabel: "Sobre Premium",
-        check: () => Object.keys(state.pasted).filter(id => Number(id) >= 82 && Number(id) <= 222).length >= 141
+      if (isCorrect) {
+        state.triviaCorrectCount += 1;
+        state.coins += 40;
+        playFx("coin");
+        showToast("¡Correcto! +40 PuxaCoins");
+      } else {
+        playFx("page");
+        showToast(`Incorrecto • Era: ${qObj.answer}`);
       }
+
+      setTimeout(() => {
+        state.triviaCurrentStep += 1;
+        if (state.triviaCurrentStep >= 5) {
+          state.triviaFinishedToday = true;
+          if (state.triviaCorrectCount === 5) {
+            state.coins += 50;
+            playFx("rare");
+            launchConfetti();
+            showToast("¡Pleno 5/5! +50 PuxaCoins extra");
+          }
+        }
+        saveState();
+        updateHeaderAndBadges();
+        triviaAnsweringLock = false;
+        renderTriviaQuestion();
+      }, 1000);
+    }
+
+    /* ---------------- LOGROS PROGRESIVOS ---------------- */
+    const ACHIEVEMENT_CHAINS = [
+      [
+        { id: "album_25", title: "Primeros pasos", desc: "Pega 25 cromos en el álbum", target: 25, type: "album", rewardType: "coins", rewardAmount: 50, rewardLabel: "+50 PuxaCoins" },
+        { id: "album_50", title: "Sportinguista novato", desc: "Pega 50 cromos en el álbum", target: 50, type: "album", rewardType: "coins", rewardAmount: 50, rewardLabel: "+50 PuxaCoins" },
+        { id: "album_115", title: "Sportinguista medio", desc: "Pega 115 cromos en el álbum", target: 115, type: "album", rewardType: "coins", rewardAmount: 100, rewardLabel: "+100 PuxaCoins" },
+        { id: "album_200", title: "Sportinguista de pro", desc: "Pega 200 cromos en el álbum", target: 200, type: "album", rewardType: "premium_pack", rewardAmount: 1, rewardLabel: "1 Sobre Premium" }
+      ],
+      [
+        { id: "crest_9", title: "Escudo completo", desc: "Completa el mosaico 3×3 del escudo actual", target: 9, type: "crest", rewardType: "coins", rewardAmount: 100, rewardLabel: "+100 PuxaCoins" }
+      ],
+      [
+        { id: "gold_1", title: "Primer Oro", desc: "Pega tu primer cromo dorado", target: 1, type: "gold", rewardType: "coins", rewardAmount: 50, rewardLabel: "+50 PuxaCoins" },
+        { id: "gold_5", title: "Cinco de Oros", desc: "Pega cinco cromos dorados", target: 5, type: "gold", rewardType: "coins", rewardAmount: 100, rewardLabel: "+100 PuxaCoins" },
+        { id: "gold_15", title: "Rey de Oros", desc: "Pega quince cromos dorados", target: 15, type: "gold", rewardType: "premium_pack", rewardAmount: 1, rewardLabel: "1 Sobre Premium" },
+        { id: "gold_all", title: "As de oros", desc: "Pega todos los cromos dorados", target: "all_gold", type: "gold", rewardType: "premium_pack", rewardAmount: 1, rewardLabel: "1 Sobre Premium" }
+      ],
+      [
+        { id: "legend_25", title: "Leyenda de bronce", desc: "Pega 25 cromos de los jugadores leyendas", target: 25, type: "legend", rewardType: "coins", rewardAmount: 50, rewardLabel: "+50 PuxaCoins" },
+        { id: "legend_50", title: "Leyenda de plata", desc: "Pega 50 cromos de los jugadores leyendas", target: 50, type: "legend", rewardType: "coins", rewardAmount: 50, rewardLabel: "+50 PuxaCoins" },
+        { id: "legend_100", title: "Leyenda de oro", desc: "Pega 100 cromos de los jugadores leyendas", target: 100, type: "legend", rewardType: "premium_pack", rewardAmount: 1, rewardLabel: "1 Sobre Premium" },
+        { id: "legend_141", title: "Leyenda de diamante", desc: "Pega todos los jugadores leyendas", target: 141, type: "legend", rewardType: "premium_pack", rewardAmount: 1, rewardLabel: "1 Sobre Premium" }
+      ]
     ];
 
+    function getAchievementMetric(type) {
+      let pastedAlbum = 0;
+      let pastedCrest = 0;
+      let pastedGold = 0;
+      let totalGoldBase = 0;
+      let pastedLegend = 0;
+
+      for (let id = 1; id <= TOTAL_BASE_STICKERS; id++) {
+        const st = STICKER_MAP[id];
+        if (!st) continue;
+        if (st.rarity === "oro") totalGoldBase++;
+        if (state.pasted[id]) {
+          pastedAlbum++;
+          if (id >= 18 && id <= 26) pastedCrest++;
+          if (st.rarity === "oro") pastedGold++;
+          if (id >= 82 && id <= 222) pastedLegend++;
+        }
+      }
+      if (type === "album") return pastedAlbum;
+      if (type === "crest") return pastedCrest;
+      if (type === "gold") return { current: pastedGold, totalGoldBase };
+      if (type === "legend") return pastedLegend;
+      return 0;
+    }
+
     function getVisibleAchievements() {
-      return ACHIEVEMENTS.filter(a => !a.requires || state.claimedAchievements.includes(a.requires));
+      const visible = [];
+      ACHIEVEMENT_CHAINS.forEach((chain) => {
+        const nextUnclaimed = chain.find((ach) => !state.claimedAchievements.includes(ach.id));
+        const item = nextUnclaimed || chain[chain.length - 1];
+        const metric = getAchievementMetric(item.type);
+        let currentVal = 0;
+        let targetVal = 1;
+        if (item.type === "gold") {
+          currentVal = metric.current;
+          targetVal = item.target === "all_gold" ? Math.max(1, metric.totalGoldBase) : item.target;
+        } else {
+          currentVal = metric;
+          targetVal = item.target;
+        }
+        const isClaimed = state.claimedAchievements.includes(item.id);
+        const isReady = !isClaimed && currentVal >= targetVal;
+        visible.push({ ...item, currentVal, targetVal, isClaimed, isReady });
+      });
+      return visible;
     }
 
     function openAchievementsModal() {
-      const visibleList = getVisibleAchievements();
-      document.getElementById("achievementsList").innerHTML = visibleList.map(a => {
-        const done = a.check();
-        const claimed = state.claimedAchievements.includes(a.id);
-        return `
-          <div class="rounded-xl bg-black/35 border border-white/15 p-2.5 flex items-center justify-between gap-2">
-            <div>
-              <div class="text-xs font-black text-white">${a.title}</div>
-              <div class="text-[10px] text-amber-100/75">${a.desc}</div>
+      const listEl = document.getElementById("achievementsList");
+      if (!listEl) return;
+      const items = getVisibleAchievements();
+      listEl.innerHTML = items
+        .map((ach) => {
+          const pct = Math.min(100, Math.round((ach.currentVal / ach.targetVal) * 100));
+          return `
+            <div class="rounded-xl bg-black/35 border ${ach.isReady ? "border-amber-400" : "border-white/15"} p-2.5 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-black text-white">${ach.title}</div>
+                  <div class="text-[10px] text-amber-100/80">${ach.desc}</div>
+                </div>
+                <span class="text-[10px] font-black text-amber-300 shrink-0">${ach.rewardLabel}</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                <div class="h-full bg-amber-400" style="width:${pct}%"></div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold text-white/75">${Math.min(ach.currentVal, ach.targetVal)} / ${ach.targetVal}</span>
+                ${
+                  ach.isClaimed
+                    ? `<span class="text-[10px] font-black text-emerald-300">Completado</span>`
+                    : ach.isReady
+                    ? `<button onclick="claimAchievement('${ach.id}')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-[10px] uppercase active:scale-95">Reclamar</button>`
+                    : `<span class="text-[10px] text-white/45">En progreso</span>`
+                }
+              </div>
             </div>
-            ${claimed
-              ? `<span class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold shrink-0">Reclamado</span>`
-              : done
-              ? `<button onclick="claimAchievement('${a.id}')" class="px-2.5 py-1 rounded bg-amber-400 text-slate-950 font-black text-[10px] uppercase shrink-0">${a.rewardLabel}</button>`
-              : `<span class="text-[10px] text-amber-200/70 font-bold shrink-0">${a.rewardLabel}</span>`
-            }
-          </div>
-        `;
-      }).join("");
+          `;
+        })
+        .join("");
       document.getElementById("achievementsModal").classList.remove("hidden");
     }
-    function closeAchievementsModal() { document.getElementById("achievementsModal").classList.add("hidden"); }
 
-    function claimAchievement(id) {
-      const ach = ACHIEVEMENTS.find(a => a.id === id);
-      if (!ach || !ach.check() || state.claimedAchievements.includes(id)) return;
-      if (ach.requires && !state.claimedAchievements.includes(ach.requires)) return;
+    function closeAchievementsModal() {
+      document.getElementById("achievementsModal").classList.add("hidden");
+    }
 
-      state.claimedAchievements.push(id);
-      if (ach.rewardCoins) {
-        state.coins += ach.rewardCoins;
-      }
-      playFx("gold");
-      saveCurrentState();
-      updateAllUI();
+    function claimAchievement(achId) {
+      if (state.claimedAchievements.includes(achId)) return;
+      const allAchs = ACHIEVEMENT_CHAINS.flat();
+      const ach = allAchs.find((a) => a.id === achId);
+      if (!ach) return;
 
-      if (ach.rewardPack) {
-        closeAchievementsModal();
-        showToast(`¡Logro "${ach.title}" reclamado!`);
-        startPackOpening(ach.rewardPack, `PREMIO: ${ach.title.toUpperCase()}`);
-      } else {
+      state.claimedAchievements.push(achId);
+      if (ach.rewardType === "coins") {
+        state.coins += ach.rewardAmount;
+        playFx("coin");
+        showToast(`¡Logro reclamado! ${ach.rewardLabel}`);
+        saveState();
+        updateHeaderAndBadges();
         openAchievementsModal();
-        showToast(`Logro reclamado: ${ach.rewardLabel} PuxaCoins`);
+      } else if (ach.rewardType === "premium_pack") {
+        saveState();
+        updateHeaderAndBadges();
+        closeAchievementsModal();
+        showToast(`¡Logro reclamado! Abriendo Sobre Premium`);
+        openPackOpening("premium");
       }
     }
-    function redeemPromoCode() {
-      const input = document.getElementById("promoCodeInput");
-      const code = input.value.trim().toUpperCase();
-      if (!code) return;
-      const PROMOS = {
-        PUXASPORTING: { coins: 150 },
-        DETIESPERAMOSMAS: { coins: 200 },
-        RSG1905: { coins: 150 },
-        ETERNOQUINI9: { coins: 300 },
-        REALSPORTING1905: { coins: 200 }
-      };
-      if (!PROMOS[code]) { showToast("Código no válido"); return; }
-      if (state.redeemedCodes.includes(code)) { showToast("Este código ya fue canjeado"); return; }
-      state.redeemedCodes.push(code);
-      state.coins += PROMOS[code].coins;
-      input.value = "";
-      playFx("gold");
-      saveCurrentState();
-      updateAllUI();
-      showToast(`¡Código ${code} canjeado! +${PROMOS[code].coins} PuxaCoins`);
+
+    /* ---------------- PASAR LISTA (1 AL 222) ---------------- */
+    function openChecklistModal() {
+      const grid = document.getElementById("checklistGrid");
+      if (!grid) return;
+      const cells = [];
+      for (let id = 1; id <= TOTAL_BASE_STICKERS; id++) {
+        const isPasted = Boolean(state.pasted[id]);
+        const hasReady = !isPasted && (state.inventory[id] || 0) > 0;
+        const cls = isPasted
+          ? "bg-emerald-500 text-slate-950 font-black"
+          : hasReady
+          ? "bg-amber-400 text-slate-950 font-black"
+          : "bg-white/10 text-white/60 font-semibold";
+        cells.push(
+          `<button onclick="jumpToStickerPage(${id})" class="h-7 rounded-md text-[10px] flex items-center justify-center ${cls} active:scale-95">${id}</button>`
+        );
+      }
+      grid.innerHTML = cells.join("");
+      document.getElementById("checklistModal").classList.remove("hidden");
     }
 
-    function getTodayKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    function closeChecklistModal() {
+      document.getElementById("checklistModal").classList.add("hidden");
     }
 
-    const STREAK_REWARDS = [50, 75, 100, 125, 200, 250, 500];
+    function jumpToStickerPage(id) {
+      const pageObj = ALBUM_PAGES.find((p) => p.ids.includes(id));
+      closeChecklistModal();
+      switchMainTab("album");
+      if (pageObj) {
+        jumpToPage(pageObj.pageNum);
+      }
+    }
+
+    /* ---------------- RECOMPENSA DIARIA 7 DÍAS ---------------- */
+    const STREAK_REWARDS = [
+      { day: 1, label: "+50", type: "coins", amount: 50 },
+      { day: 2, label: "+75", type: "coins", amount: 75 },
+      { day: 3, label: "Sobre", type: "standard_pack", amount: 1 },
+      { day: 4, label: "+100", type: "coins", amount: 100 },
+      { day: 5, label: "+150", type: "coins", amount: 150 },
+      { day: 6, label: "+200", type: "coins", amount: 200 },
+      { day: 7, label: "Premium", type: "premium_pack", amount: 1 }
+    ];
+
+    function canClaimDailyStreak() {
+      return state.lastStreakClaimDate !== getTodayDateStr();
+    }
 
     function openStreakModal() {
-      const today = getTodayKey();
-      const claimedToday = state.lastStreakDate === today;
-      const currentDay = (state.streakCount % 7) + (claimedToday ? 0 : 1);
-      document.getElementById("streakDaysGrid").innerHTML = STREAK_REWARDS.map((rew, idx) => {
-        const day = idx + 1;
-        const isCurrent = !claimedToday && day === currentDay;
-        const done = day < currentDay || (claimedToday && day <= currentDay);
+      const grid = document.getElementById("streakDaysGrid");
+      const btn = document.getElementById("claimStreakBtn");
+      if (!grid || !btn) return;
+
+      const canClaim = canClaimDailyStreak();
+      const activeDay = ((state.streakDay - 1) % 7) + 1;
+
+      grid.innerHTML = STREAK_REWARDS.map((r) => {
+        const isCurrent = r.day === activeDay;
+        const isPast = r.day < activeDay;
         return `
-          <div class="rounded-xl p-2 text-center border ${isCurrent ? "bg-white/25 border-white ring-2 ring-white" : done ? "bg-white/15 border-white/60 text-white" : "bg-black/35 border-white/15 text-amber-100/80"}">
-            <div class="text-[9px] font-black uppercase">Día ${day}</div>
-            <div class="text-xs font-black mt-0.5 text-white">+${rew}</div>
+          <div class="rounded-xl p-2 text-center border ${
+            isCurrent ? "bg-white text-[#8c0b20] border-white font-black" : isPast ? "bg-white/20 text-white/70 border-white/25" : "bg-black/35 text-white border-white/15"
+          } ${r.day === 7 ? "col-span-2" : ""}">
+            <div class="text-[9px] uppercase font-bold opacity-80">Día ${r.day}</div>
+            <div class="text-xs font-black mt-0.5">${r.label}</div>
           </div>
         `;
       }).join("");
-      const btn = document.getElementById("claimStreakBtn");
-      btn.disabled = claimedToday;
-      btn.textContent = claimedToday ? "Ya reclamado hoy" : "Reclamar Premio de Hoy";
+
+      btn.disabled = !canClaim;
+      btn.textContent = canClaim ? "Reclamar Premio de Hoy" : "Premio de Hoy Reclamado";
+      btn.classList.toggle("opacity-50", !canClaim);
       document.getElementById("streakModal").classList.remove("hidden");
     }
-    function closeStreakModal() { document.getElementById("streakModal").classList.add("hidden"); }
+
+    function closeStreakModal() {
+      document.getElementById("streakModal").classList.add("hidden");
+    }
 
     function claimDailyStreak() {
-      const today = getTodayKey();
-      if (state.lastStreakDate === today) return;
-      const dayIdx = state.streakCount % 7;
-      const reward = STREAK_REWARDS[dayIdx];
-      state.streakCount++;
-      state.lastStreakDate = today;
-      state.coins += reward;
-      playFx("gold");
-      saveCurrentState();
-      updateAllUI();
-      openStreakModal();
-      showToast(`Recompensa diaria Día ${dayIdx + 1}: +${reward} PuxaCoins`);
+      if (!canClaimDailyStreak()) return;
+      const activeDay = ((state.streakDay - 1) % 7) + 1;
+      const reward = STREAK_REWARDS[activeDay - 1];
+      state.lastStreakClaimDate = getTodayDateStr();
+      state.streakDay = activeDay >= 7 ? 1 : activeDay + 1;
+
+      if (reward.type === "coins") {
+        state.coins += reward.amount;
+        playFx("coin");
+        showToast(`¡Recompensa diaria! +${reward.amount} PuxaCoins`);
+        saveState();
+        updateHeaderAndBadges();
+        openStreakModal();
+      } else if (reward.type === "standard_pack") {
+        saveState();
+        updateHeaderAndBadges();
+        closeStreakModal();
+        openPackOpening("standard");
+      } else if (reward.type === "premium_pack") {
+        saveState();
+        updateHeaderAndBadges();
+        closeStreakModal();
+        openPackOpening("premium");
+      }
     }
 
+    /* ---------------- COPIA DE SEGURIDAD ---------------- */
     function openBackupModal() {
-      document.getElementById("backupCodeBox").value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      const box = document.getElementById("backupCodeBox");
+      if (box) box.value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
       document.getElementById("backupModal").classList.remove("hidden");
     }
-    function closeBackupModal() { document.getElementById("backupModal").classList.add("hidden"); }
+
+    function closeBackupModal() {
+      document.getElementById("backupModal").classList.add("hidden");
+    }
 
     function copyBackupCode() {
       const box = document.getElementById("backupCodeBox");
+      if (!box) return;
       box.select();
       document.execCommand("copy");
-      showToast("Código de guardado copiado");
+      showToast("Código copiado al portapapeles");
     }
 
     function restoreBackupCode() {
+      const box = document.getElementById("backupCodeBox");
+      if (!box || !box.value.trim()) return;
       try {
-        const raw = document.getElementById("backupCodeBox").value.trim();
-        const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
-        if (decoded && typeof decoded.coins === "number") {
-          state = { ...state, ...decoded };
-          saveCurrentState();
-          updateAllUI();
-          closeBackupModal();
-          showToast("Progreso restaurado correctamente");
-        }
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(box.value.trim()))));
+        state = Object.assign(JSON.parse(JSON.stringify(defaultState)), decoded);
+        saveState();
+        updateHeaderAndBadges();
+        renderAlbumPage();
+        renderDuplicatesView();
+        closeBackupModal();
+        showToast("Progreso restaurado correctamente");
       } catch (e) {
         showToast("Código de copia no válido");
       }
     }
 
-    /* ---------------- NAVEGACIÓN DE PESTAÑAS Y UI GLOBAL ---------------- */
-    function switchMainTab(tabName) {
-      ["album", "kiosko", "repes", "trivial"].forEach(t => {
+    /* ---------------- NAVEGACIÓN DE PESTAÑAS Y CABECERA ---------------- */
+    function switchMainTab(tab) {
+      ["album", "kiosko", "repes", "trivial"].forEach((t) => {
         const view = document.getElementById(`view${t.charAt(0).toUpperCase() + t.slice(1)}`);
         const btn = document.getElementById(`tabBtn-${t}`);
-        if (t === tabName) {
-          view.classList.remove("hidden");
-          btn.className = "py-1.5 rounded-xl bg-[#d61534] text-white font-extrabold text-[11px] flex flex-col items-center justify-center gap-0.5 transition";
-        } else {
-          view.classList.add("hidden");
-          btn.className = "py-1.5 rounded-xl bg-white/10 text-amber-100/85 font-bold text-[11px] flex flex-col items-center justify-center gap-0.5 transition";
+        if (view) view.classList.toggle("hidden", t !== tab);
+        if (btn) {
+          if (t === tab) {
+            btn.className = "relative py-1.5 rounded-xl bg-[#d61534] text-white font-extrabold text-[11px] flex flex-col items-center justify-center gap-0.5 transition";
+          } else {
+            btn.className = "relative py-1.5 rounded-xl bg-white/10 text-amber-100/85 font-bold text-[11px] flex flex-col items-center justify-center gap-0.5 transition";
+          }
         }
       });
-      if (tabName === "repes") renderDuplicatesView();
-      if (tabName === "trivial") renderTriviaQuestion();
-      lucide.createIcons();
+
+      if (tab === "album") renderAlbumPage();
+      if (tab === "kiosko") updateFreePackTimerUI();
+      if (tab === "repes") renderDuplicatesView();
+      if (tab === "trivial") renderTriviaQuestion();
+      if (window.lucide) lucide.createIcons();
     }
 
-    function updateAllUI() {
-      document.getElementById("coinsDisplay").textContent = state.coins;
-      const pastedCount = Object.keys(state.pasted).filter(id => Number(id) <= TOTAL_BASE_STICKERS).length;
-      const pct = Math.round((pastedCount / TOTAL_BASE_STICKERS) * 100);
-      document.getElementById("headerProgressText").textContent = `${pastedCount}/${TOTAL_BASE_STICKERS}`;
-      document.getElementById("headerPctText").textContent = `${pct}%`;
+    function updateHeaderAndBadges() {
+      const coinsEl = document.getElementById("coinsDisplay");
+      if (coinsEl) coinsEl.textContent = String(state.coins);
 
-      const totalDupes = Object.values(state.duplicates).reduce((a, b) => a + b, 0);
-      const dupesBadge = document.getElementById("navDupesBadge");
-      if (totalDupes > 0) {
-        dupesBadge.textContent = totalDupes;
-        dupesBadge.classList.remove("hidden");
-      } else {
-        dupesBadge.classList.add("hidden");
+      let pastedBase = 0;
+      for (let i = 1; i <= TOTAL_BASE_STICKERS; i++) {
+        if (state.pasted[i]) pastedBase++;
+      }
+      const progEl = document.getElementById("headerProgressText");
+      const pctEl = document.getElementById("headerPctText");
+      if (progEl) progEl.textContent = `${pastedBase}/${TOTAL_BASE_STICKERS}`;
+      if (pctEl) pctEl.textContent = `${Math.floor((pastedBase / TOTAL_BASE_STICKERS) * 100)}%`;
+
+      const dupesCount = getDuplicatesList().reduce((sum, item) => sum + item.extra, 0);
+      const navBadge = document.getElementById("navDupesBadge");
+      if (navBadge) {
+        if (dupesCount > 0) {
+          navBadge.textContent = String(dupesCount);
+          navBadge.classList.remove("hidden");
+        } else {
+          navBadge.classList.add("hidden");
+        }
       }
 
-      const streakReady = state.lastStreakDate !== getTodayKey();
-      document.getElementById("streakDot").classList.toggle("hidden", !streakReady);
+      const achDot = document.getElementById("achDot");
+      if (achDot) {
+        const hasReadyAch = getVisibleAchievements().some((a) => a.isReady);
+        achDot.classList.toggle("hidden", !hasReadyAch);
+      }
 
-      const hasUnclaimedAch = getVisibleAchievements().some(a => a.check() && !state.claimedAchievements.includes(a.id));
-      document.getElementById("achDot").classList.toggle("hidden", !hasUnclaimedAch);
-
-      renderAlbumPage();
-      renderDuplicatesView();
-      updateFreePackTimerUI();
-      lucide.createIcons();
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const banner = document.getElementById("toastBanner");
-      document.getElementById("toastText").textContent = msg;
-      banner.classList.remove("opacity-0");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => banner.classList.add("opacity-0"), 2400);
+      const streakDot = document.getElementById("streakDot");
+      if (streakDot) {
+        streakDot.classList.toggle("hidden", !canClaimDailyStreak());
+      }
     }
 
     /* ---------------- INICIALIZACIÓN ---------------- */
     window.addEventListener("DOMContentLoaded", () => {
-      loadSavedState();
-      document.getElementById("soundBtn").innerHTML = `<i data-lucide="${state.soundEnabled ? "volume-2" : "volume-x"}" class="w-3.5 h-3.5"></i>`;
-      initSwipeGestures();
-      setupPackTearGesture();
-      initRevealSwipe();
-      renderTriviaQuestion();
-      updateAllUI();
-      setInterval(updateFreePackTimerUI, 1000);
+      updateSoundButtonUI();
+      updateHeaderAndBadges();
+      updateFreePackTimerUI();
+      renderAlbumPage();
       loadExternalDataAndGitHub();
-      if (state.lastStreakDate !== getTodayKey()) {
-        setTimeout(() => openStreakModal(), 350);
+      if (window.lucide) lucide.createIcons();
+      if (canClaimDailyStreak()) {
+        setTimeout(openStreakModal, 350);
       }
     });
   </script>
