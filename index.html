@@ -1682,8 +1682,8 @@
       const isLandscape = s.orientation === "landscape";
 
       const defaultSize = isLandscape
-        ? "w-[140px] h-[98px] sm:w-[156px] sm:h-[109px]"
-        : "w-[92px] h-[122px] sm:w-[102px] sm:h-[134px]";
+        ? "w-[154px] h-[108px] sm:w-[172px] sm:h-[120px]"
+        : "w-[101px] h-[134px] sm:w-[112px] sm:h-[147px]";
       const sizeClass = customSizeClass || defaultSize;
 
       if (isPasted) {
@@ -1748,19 +1748,19 @@
 
       if (page.layout === "grid-2x4-land") {
         grid.innerHTML = `
-          <div class="w-full h-full grid grid-cols-2 gap-x-5 gap-y-4 sm:gap-x-7 sm:gap-y-5 place-items-center content-center py-2">
+          <div class="w-full h-full grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-x-5 sm:gap-y-4 place-items-center content-center py-1">
             ${page.ids.map(id => renderSlotHTML(id)).join("")}
           </div>
         `;
       } else if (page.layout === "puzzle-3x3") {
         grid.innerHTML = `
           <div class="grid grid-cols-3 gap-0 rounded-xl overflow-hidden shadow-2xl border-2 border-amber-400/50">
-            ${page.ids.map(id => renderSlotHTML(id, "w-[96px] h-[126px] sm:w-[106px] sm:h-[138px]", true)).join("")}
+            ${page.ids.map(id => renderSlotHTML(id, "w-[106px] h-[139px] sm:w-[117px] sm:h-[152px]", true)).join("")}
           </div>
         `;
       } else if (page.layout === "squad-cover") {
         grid.innerHTML = `
-          <div class="w-full h-full grid grid-cols-3 gap-x-4 gap-y-5 sm:gap-x-5 sm:gap-y-6 place-items-center content-center py-2">
+          <div class="w-full h-full grid grid-cols-3 gap-x-2.5 gap-y-3.5 sm:gap-x-4 sm:gap-y-4 place-items-center content-center py-1">
             ${renderSlotHTML(page.ids[0])}
             <div class="col-span-2 w-full flex flex-col items-center justify-center text-center select-none px-1">
               <div class="w-full font-elegant-sans season-2627-effect text-2xl sm:text-3xl font-extrabold tracking-[0.14em] leading-none uppercase">PLANTILLA</div>
@@ -1771,8 +1771,8 @@
         `;
       } else if (page.layout === "centenary-cover") {
         grid.innerHTML = `
-          <div class="w-full h-full grid grid-cols-3 gap-x-4 gap-y-5 sm:gap-x-5 sm:gap-y-6 place-items-center content-center py-2">
-            <div class="col-span-3 w-full text-center py-1 select-none">
+          <div class="w-full h-full grid grid-cols-3 gap-x-2.5 gap-y-3.5 sm:gap-x-4 sm:gap-y-4 place-items-center content-center py-1">
+            <div class="col-span-3 w-full text-center py-0.5 select-none">
               <h3 class="w-full font-display text-3xl sm:text-4xl font-black tracking-[0.18em] text-white drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">LEYENDAS</h3>
               <p class="w-full font-display text-xs sm:text-sm font-bold text-amber-200 mt-1 drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">Jugadores con más de cien partidos en el Sporting</p>
             </div>
@@ -1781,13 +1781,13 @@
         `;
       } else if (page.layout === "grid-3x2") {
         grid.innerHTML = `
-          <div class="w-full h-full grid grid-cols-3 gap-x-4 gap-y-12 sm:gap-x-6 sm:gap-y-16 place-items-center content-center py-4">
+          <div class="w-full h-full grid grid-cols-3 gap-x-2.5 gap-y-10 sm:gap-x-4 sm:gap-y-14 place-items-center content-center py-3">
             ${page.ids.map(id => renderSlotHTML(id)).join("")}
           </div>
         `;
       } else {
         grid.innerHTML = `
-          <div class="w-full h-full grid grid-cols-3 gap-x-4 gap-y-5 sm:gap-x-5 sm:gap-y-6 place-items-center content-center py-2">
+          <div class="w-full h-full grid grid-cols-3 gap-x-2.5 gap-y-3.5 sm:gap-x-4 sm:gap-y-4 place-items-center content-center py-1">
             ${page.ids.map(id => renderSlotHTML(id)).join("")}
           </div>
         `;
