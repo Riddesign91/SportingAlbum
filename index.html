@@ -336,6 +336,9 @@
             <h2 class="font-display text-base font-black text-amber-400">CROMOS REPETIDOS</h2>
             <p class="text-[10px] text-amber-100/85">Disponibles: <span id="totalDupesCount" class="font-bold text-white">0</span> cromos repetidos</p>
           </div>
+          <button id="sellAllDupesBtn" onclick="sellAllDuplicates()" class="hidden px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] uppercase tracking-tight shadow-md active:scale-95 transition shrink-0">
+            Vender Todos (+<span id="sellAllDupesValue">0</span>)
+          </button>
         </div>
 
         <div id="dupesListContainer" class="flex-1 overflow-y-auto no-scrollbar grid grid-cols-3 gap-2 content-start pb-2"></div>
@@ -2291,11 +2294,22 @@
       const container = document.getElementById("dupesListContainer");
       const countEl = document.getElementById("totalDupesCount");
       const badge = document.getElementById("navDupesBadge");
+      const sellAllBtn = document.getElementById("sellAllDupesBtn");
+      const sellAllVal = document.getElementById("sellAllDupesValue");
       if (!container) return;
 
       const dupes = getDuplicateItems();
       const totalExtra = dupes.reduce((acc, d) => acc + d.extra, 0);
+      const totalCoins = dupes.reduce((acc, d) => acc + d.extra * getDuplicateSaleValue(d.sticker.rarity), 0);
       if (countEl) countEl.textContent = String(totalExtra);
+      if (sellAllBtn && sellAllVal) {
+        if (totalExtra > 0) {
+          sellAllVal.textContent = String(totalCoins);
+          sellAllBtn.classList.remove("hidden");
+        } else {
+          sellAllBtn.classList.add("hidden");
+        }
+      }
       if (badge) {
         if (totalExtra > 0) {
           badge.textContent = String(totalExtra);
@@ -2325,6 +2339,31 @@
           </div>
         `;
       }).join("");
+    }
+
+    function sellAllDuplicates() {
+      const dupes = getDuplicateItems();
+      if (dupes.length === 0) return;
+
+      let totalSold = 0;
+      let totalCoins = 0;
+      dupes.forEach(({ sticker, extra }) => {
+        const minKeep = state.pasted[sticker.id] ? 0 : 1;
+        if (minKeep === 0) {
+          delete state.inventory[sticker.id];
+        } else {
+          state.inventory[sticker.id] = minKeep;
+        }
+        totalSold += extra;
+        totalCoins += extra * getDuplicateSaleValue(sticker.rarity);
+      });
+
+      state.coins += totalCoins;
+      playFx("win");
+      saveState();
+      updateGlobalStatsUI();
+      renderDuplicatesView();
+      showToast(`¡${totalSold} repes vendidos por +${totalCoins} PuxaCoins!`);
     }
 
     function sellDuplicate(id) {
