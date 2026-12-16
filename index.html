@@ -1107,6 +1107,9 @@
       222: "222_cromo_sporting_zurdi.png"
     };
 
+    let githubFileIndex = {};
+    let triviaQuestionsBank = [];
+
     function parseRarityFromFileName(fileName) {
       const lower = String(fileName || "").toLowerCase();
       if (/_holo\.png$/.test(lower)) return "holografico";
@@ -1129,9 +1132,6 @@
     function isStickerUploadedInGitHub(id) {
       return Boolean(GITHUB_EXACT_FILES[id] || githubFileIndex[id]);
     }
-
-    let githubFileIndex = {};
-    let triviaQuestionsBank = [];
 
     function refreshAllVisibleStickerViews() {
       renderAlbumPage();
@@ -1515,8 +1515,22 @@
         .join("/");
     }
 
+    function getGitHubRawBaseUrl() {
+      try {
+        const host = window.location.hostname || "";
+        const pathParts = (window.location.pathname || "").split("/").filter(Boolean);
+        if (host.endsWith(".github.io")) {
+          const owner = host.replace(".github.io", "");
+          const repo = pathParts[0] || `${owner}.github.io`;
+          return `https://raw.githubusercontent.com/${owner}/${repo}/main/`;
+        }
+      } catch (e) {}
+      return "";
+    }
+
     function getStickerCandidateUrls(sticker) {
       const urls = [];
+      const rawBase = getGitHubRawBaseUrl();
       const addUnique = (u) => {
         if (u && !urls.includes(u)) urls.push(u);
       };
@@ -1524,19 +1538,22 @@
       const addFileVariants = (fileName) => {
         if (!fileName) return;
         const clean = String(fileName).replace(/^\/+/, "");
-        const variants = [clean];
+        const baseSet = new Set([clean, clean.normalize("NFC"), clean.normalize("NFD")]);
         if (clean.includes("\u00a0")) {
-          variants.push(clean.replace(/\u00a0/g, " "));
-          variants.push(clean.replace(/\u00a0/g, "_"));
-          variants.push(clean.replace(/\u00a0/g, "a"));
+          baseSet.add(clean.replace(/\u00a0/g, " "));
+          baseSet.add(clean.replace(/\u00a0/g, "_"));
+          baseSet.add(clean.replace(/\u00a0/g, "a"));
+          baseSet.add(clean.replace(/\u00a0/g, "á"));
         }
-        variants.forEach((v) => {
-          addUnique(encodeRepoPath(v));
-          addUnique(v);
-          if (!v.startsWith("cromos/")) {
-            addUnique(encodeRepoPath(`cromos/${v}`));
-            addUnique(`cromos/${v}`);
-          }
+        baseSet.forEach((v) => {
+          const paths = v.startsWith("cromos/") ? [v] : [v, `cromos/${v}`];
+          paths.forEach((p) => {
+            addUnique(encodeRepoPath(p));
+            addUnique(p);
+            if (rawBase) {
+              addUnique(rawBase + encodeRepoPath(p));
+            }
+          });
         });
       };
 
