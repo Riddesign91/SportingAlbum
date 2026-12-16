@@ -721,63 +721,154 @@
 
     // 82 - 222: Páginas 12 a 27 - 141 Jugadores +100 Partidos en orden alfabético
     const CENTENARY_PLAYERS_RAW = [
-      ["Abel", 112, "1980-1985"], ["Ablanedo I", 136, "1982-1994"], ["Ablanedo II", 401, "1984-1999"],
-      ["Adolfo", 118, "1944-1951"], ["Aguilar", 159, "1977-1983"], ["Alberto", 142, "1999-2005"],
-      ["Alcázar", 115, "1989-1993"], ["Alonso", 198, "1965-1973"], ["Álvarez", 124, "1952-1958"],
-      ["Amado", 104, "1968-1973"], ["Andreu", 109, "2006-2010"], ["Ángel", 131, "1994-1999"],
-      ["Armando", 114, "1960-1966"], ["Arturo", 163, "1988-1995"], ["Avelino", 129, "1991-1996"],
-      ["Bango", 187, "1990-1998"], ["Barral", 206, "2006-2012"], ["Bedia", 103, "1985-1990"],
-      ["Bernardo", 118, "2013-2016"], ["Bielsa", 111, "1957-1962"], ["Bilic", 146, "2008-2013"],
-      ["Bio", 102, "1974-1978"], ["Borja", 119, "1997-2003"], ["Botia", 105, "2009-2012"],
-      ["Cabrera", 134, "1970-1976"], ["Camacho", 116, "2007-2011"], ["Campuzano", 108, "2021-2025"],
-      ["Canella", 314, "2006-2019"], ["Cano", 148, "1968-1975"], ["Carlos", 121, "1987-1992"],
-      ["Carmona", 293, "2012-2021"], ["Cases", 232, "2011-2017"], ["Castaño", 137, "1995-2001"],
-      ["Castro", 248, "1967-1974"], ["Cervigón", 110, "1945-1951"], ["Churruca", 271, "1967-1976"],
-      ["Ciriaco", 292, "1968-1981"], ["Clemente", 126, "1971-1977"], ["Cola", 114, "1950-1956"],
-      ["Cote", 165, "2009-2025"], ["Cristian", 117, "2002-2007"], ["Cuéllar", 243, "2008-2023"],
-      ["Cundi", 425, "1974-1990"], ["Dani Borreguero", 156, "2001-2006"], ["David", 133, "1996-2002"],
-      ["De las Cuevas", 129, "2009-2013"], ["Diego Castro", 178, "2006-2011"], ["Dindurra", 184, "1942-1953"],
-      ["Djurdjevic", 232, "2018-2024"], ["Dorado", 142, "2003-2008"], ["Doria", 107, "1975-1980"],
-      ["Echevarría", 119, "1954-1960"], ["Eguren", 104, "2010-2013"], ["Eloy", 327, "1982-1996"],
-      ["Emilio", 162, "1985-1992"], ["Eraña", 145, "1964-1971"], ["Escudero", 128, "1958-1964"],
-      ["Esteban", 174, "1984-1991"], ["Fabián", 122, "1972-1978"], ["Felipe", 135, "1986-1992"],
-      ["Fernando", 151, "1992-1998"], ["Ferrero", 318, "1975-1985"], ["Florín", 113, "1951-1957"],
-      ["Fredi", 120, "1995-2000"], ["Gallego", 141, "1962-1969"], ["García", 115, "1948-1954"],
-      ["Gaspar Campos", 145, "2020-2025"], ["Gerardo", 168, "1998-2007"], ["Germán", 138, "1949-1956"],
-      ["Gómez", 127, "1981-1987"], ["Gonzalo", 112, "1963-1968"], ["Gregory", 108, "2009-2013"],
-      ["Guerrero", 154, "1999-2005"], ["Guille Rosas", 135, "2020-2025"], ["Herrera", 132, "1966-1972"],
-      ["Herrero I", 176, "1966-1974"], ["Herrero II", 169, "1968-1976"], ["Ignacio", 119, "1973-1979"],
-      ["Iñaki", 125, "1993-1998"], ["Isma López", 147, "2013-2018"], ["Iván Hernández", 179, "2007-2015"],
-      ["Jaime", 158, "1984-1991"], ["Javier", 123, "1990-1995"], ["Javi Fuego", 134, "2002-2019"],
-      ["Jean-Sylvain Babin", 172, "2016-2022"], ["Jesús Castro", 417, "1967-1985"], ["Jiménez", 464, "1979-1991"],
-      ["Joaquín", 514, "1976-1992"], ["Jony", 138, "2014-2023"], ["Jorge", 144, "2004-2012"],
-      ["José", 121, "1955-1961"], ["José Ángel", 165, "2009-2025"], ["Juan", 130, "1983-1989"],
-      ["Juan Muñiz", 111, "2010-2016"], ["Juanele", 169, "1991-1994"], ["Julio", 126, "1959-1965"],
-      ["Kike Mateo", 109, "2007-2010"], ["Lediakhov", 229, "1994-2002"], ["Lora", 287, "2007-2018"],
-      ["Lozano", 139, "1997-2003"], ["Luis Enrique", 112, "1989-1991"], ["Luis Hernández", 140, "2012-2016"],
-      ["Luis Sierra", 196, "1987-1995"], ["Maceda", 221, "1977-1985"], ["Manjarín", 137, "1989-1993"],
-      ["Manolo", 183, "1983-1992"], ["Manuel", 128, "1946-1952"], ["Marcelino", 149, "1969-1975"],
-      ["Marcos", 153, "1994-2000"], ["Mariño", 223, "2017-2023"], ["Mario", 131, "2000-2006"],
-      ["Matabuena", 114, "2007-2011"], ["Mateo", 122, "1961-1967"], ["Mauricio", 116, "1972-1978"],
-      ["Medina", 167, "1964-1972"], ["Megido", 191, "1969-1975"], ["Menéndez", 143, "1953-1960"],
-      ["Mesa", 319, "1975-1987"], ["Michel", 156, "2005-2010"], ["Miguel", 135, "1998-2004"],
-      ["Molinucu", 178, "1944-1955"], ["Morán", 194, "1973-1981"], ["Muñiz", 188, "1988-1996"],
-      ["Nacho Cases", 232, "2011-2017"], ["Nacho Méndez", 215, "2017-2025"], ["Neru", 142, "2004-2009"],
-      ["Nikiforov", 118, "1996-1998"], ["Óscar", 161, "1988-1995"], ["Pablo Álvarez", 166, "2001-2006"],
-      ["Pablo Pérez", 189, "2014-2022"], ["Paco", 134, "1956-1962"], ["Pedro", 152, "1986-1993"],
-      ["Pedro Díaz", 158, "2019-2023"], ["Pepe", 125, "1947-1953"], ["Peral", 139, "1965-1971"],
-      ["Pio", 146, "1943-1950"], ["Prendes", 171, "1946-1955"], ["Puente", 182, "1963-1972"],
-      ["Quini", 448, "1968-1987"], ["Redondo", 285, "1972-1985"], ["Rivera", 124, "2009-2012"],
-      ["Roberto", 151, "2002-2008"], ["Sastre", 175, "2001-2011"], ["Sergio Álvarez", 186, "2010-2018"],
-      ["Solabarrieta", 162, "1962-1970"], ["Tati Valdés", 358, "1965-1979"], ["Tomás", 195, "1990-1998"],
-      ["Uría", 204, "1977-1984"], ["Valdés", 211, "1966-1975"], ["Villa", 113, "2001-2003"],
-      ["Zurdi", 176, "1982-1989"]
+      ["Abel", "Abelardo Díez Tejerina", "1953-01-31", "Boñar (León)", 276, 200, 18589, 77, 1976, 1984],
+      ["Abelardo", "Abelardo Fernández Antuña", "1970-04-19", "Gijón (Asturias)", 212, 212, 18939, 16, 1989, 1994],
+      ["Ablanedo I", "José Luis Ablanedo Iglesias", "1962-08-22", "Mieres (Asturias)", 206, 190, 16828, 10, 1980, 1994],
+      ["Ablanedo II", "Juan Carlos Ablanedo Iglesias", "1963-09-02", "Mieres (Asturias)", 458, 457, 40768, 0, 1982, 1999],
+      ["Aitor García", "Aitor García Flores", "1994-03-25", "Gibraleón (Huelva)", 165, 118, 9674, 23, 2018, 2023],
+      ["Alberto", "Alberto", "1943-05-06", "Gijón (Asturias)", 122, 122, 10980, 17, 1962, 1968],
+      ["Alcázar", "Javier Alcázar", "1967-09-14", "Madrid (Madrid)", 139, 119, 10918, 4, 1989, 1993],
+      ["Alonso", "José Antonio Alonso", "1942-05-10", "Gijón (Asturias)", 237, 232, 20735, 1, 1961, 1974],
+      ["Altisent", "José Altisent", "1930-03-19", "Barcelona (Barcelona)", 250, 250, 22316, 0, 1952, 1963],
+      ["Amengual", "Miguel Amengual", "1942-07-19", "Palma de Mallorca (Islas Baleares)", 157, 157, 14133, 24, 1962, 1968],
+      ["Arturo", "Arturo Martínez", "1969-03-22", "Gijón (Asturias)", 142, 119, 10754, 1, 1987, 1994],
+      ["Avelino", "Avelino", "1971-06-12", "Gijón (Asturias)", 109, 75, 6649, 2, 1991, 1998],
+      ["Babin", "Jean-Sylvain Claude Babin", "1986-10-14", "Corbeil-Essonnes (Francia)", 170, 166, 14670, 8, 2016, 2022],
+      ["Barral", "David Barral Torres", "1983-05-18", "San Fernando (Cádiz)", 213, 149, 13914, 55, 2006, 2012],
+      ["Bernardo", "Bernardo José Espinosa Zúñiga", "1989-07-11", "Cali (Colombia)", 120, 120, 10663, 9, 2012, 2016],
+      ["Biempica", "José Antonio Biempica", "1937-02-14", "Gijón (Asturias)", 229, 229, 20583, 55, 1955, 1964],
+      ["Bilić", "Mate Bilić", "1980-10-23", "Split (Croacia)", 212, 129, 12242, 59, 2003, 2013],
+      ["Cabal", "José Luis Cabal", "1929-10-04", "Gijón (Asturias)", 150, 150, 13500, 3, 1949, 1958],
+      ["Calleja", "José María Calleja", "1910-06-24", "Gijón (Asturias)", 177, 177, 15930, 14, 1933, 1946],
+      ["Campuzano", "Víctor Campuzano Bonilla", "1997-05-31", "Barcelona (Barcelona)", 111, 35, 3769, 14, 2020, 2025],
+      ["Canella", "Roberto Canella Suárez", "1988-02-07", "Pola de Laviana (Asturias)", 313, 300, 26346, 8, 2006, 2019],
+      ["Carlos Castro", "Carlos Castro García", "1995-06-01", "Ujo, Mieres (Asturias)", 105, 36, 4089, 21, 2014, 2018],
+      ["Carmelo", "Carmelo González Jiménez", "1983-07-09", "Las Palmas de Gran Canaria (Las Palmas)", 101, 58, 5424, 9, 2008, 2013],
+      ["Carmona", "Carlos Carmona Bonet", "1987-07-05", "Palma de Mallorca (Islas Baleares)", 293, 209, 18464, 43, 2012, 2021],
+      ["Castañer", "José Castañer", "1932-04-14", "Barcelona (Barcelona)", 118, 118, 10669, 1, 1957, 1962],
+      ["Castro", "Jesús Castro González", "1951-01-23", "Oviedo (Asturias)", 471, 470, 42166, 0, 1967, 1985],
+      ["Cástulo", "Cástulo", "1920-09-28", "Gijón (Asturias)", 123, 123, 11070, 2, 1947, 1953],
+      ["Cervigón", "José Luis Cervigón", "1914-05-03", "Gijón (Asturias)", 206, 206, 18485, 13, 1940, 1951],
+      ["Cheryshev", "Dmitri Nikolayevich Cheryshev", "1969-05-11", "Nizhni Nóvgorod (Rusia)", 172, 135, 12405, 51, 1996, 2001],
+      ["Cholo Dindurra", "José María Dindurra", "1919-03-08", "Gijón (Asturias)", 262, 262, 23512, 72, 1939, 1953],
+      ["Churruca", "Ignacio Churruca Sistiaga", "1949-01-28", "Zarautz (Guipúzcoa)", 302, 302, 26570, 64, 1967, 1976],
+      ["Ciriaco", "Ciriaco Cano González", "1948-08-04", "Plasencia (Cáceres)", 362, 321, 28363, 36, 1971, 1983],
+      ["Cote", "José Ángel Valdés Díaz", "1989-09-05", "Gijón (Asturias)", 160, 129, 11941, 6, 2008, 2025],
+      ["Cuéllar", "Iván Cuéllar Sacristán", "1984-05-27", "Mérida (Badajoz)", 247, 247, 22036, 0, 2008, 2023],
+      ["Cundi", "Secundino Suárez Vázquez", "1955-04-13", "Noreña (Asturias)", 406, 387, 33908, 17, 1973, 1990],
+      ["Dani Borreguero", "Daniel Borreguero Reina", "1975-11-16", "Barcelona (Barcelona)", 148, 136, 12060, 12, 2001, 2005],
+      ["David", "David", "1956-04-21", "Gijón (Asturias)", 127, 86, 7995, 3, 1978, 1985],
+      ["David Cano", "David Cano", "1974-10-09", "Madrid (Madrid)", 179, 143, 12597, 11, 1993, 2001],
+      ["De las Cuevas", "Miguel de las Cuevas Barberá", "1986-06-19", "Alicante (Alicante)", 127, 103, 8682, 18, 2009, 2013],
+      ["Diego Castro", "Diego Castro Giménez", "1982-07-02", "Pontevedra (Pontevedra)", 174, 157, 13736, 39, 2006, 2011],
+      ["Diego Sánchez", "Diego Sánchez Pérez", "2003-07-18", "Avilés (Asturias)", 121, 97, 8905, 2, 2021, 2027],
+      ["Djurdjević", "Uroš Djurdjević", "1994-03-02", "Belgrado (Serbia)", 232, 187, 16622, 66, 2018, 2024],
+      ["Dorado", "Javier Dorado Bielsa", "1977-02-17", "Talavera de la Reina (Toledo)", 152, 145, 12956, 2, 2001, 2006],
+      ["Doria", "Andrés Doria", "1948-11-30", "Gijón (Asturias)", 216, 189, 17049, 22, 1973, 1983],
+      ["Echevarría", "José Luis Echevarría", "1945-03-11", "Bilbao (Vizcaya)", 157, 153, 13669, 0, 1965, 1973],
+      ["Eloy", "Eloy José Olaya Prendes", "1964-07-10", "Gijón (Asturias)", 278, 238, 21645, 51, 1979, 1997],
+      ["Emilio", "Emilio Gutiérrez González", "1965-01-03", "Avilés (Asturias)", 148, 129, 11551, 13, 1982, 1991],
+      ["Eraña", "Juan Eraña", "1938-03-27", "Eibar (Guipúzcoa)", 207, 202, 18403, 22, 1962, 1970],
+      ["Espinosa", "José Antonio Espinosa", "1959-06-21", "Gijón (Asturias)", 206, 192, 16925, 2, 1982, 1988],
+      ["Esteban", "Esteban Gutiérrez Fernández", "1960-01-20", "Cudillero (Asturias)", 219, 208, 18364, 11, 1982, 1988],
+      ["Fabián", "Fabián", "1948-08-20", "Gijón (Asturias)", 155, 151, 13556, 1, 1970, 1976],
+      ["Fanjul", "José Manuel Fanjul", "1946-04-08", "Gijón (Asturias)", 175, 136, 12069, 25, 1970, 1978],
+      ["Ferrero", "Enzo Ferrero Águila", "1953-01-03", "Campana (Argentina)", 340, 326, 28155, 89, 1975, 1985],
+      ["Florín", "Florín", "1937-11-09", "Gijón (Asturias)", 152, 152, 13603, 0, 1961, 1970],
+      ["Gaspar", "Gaspar Campos-Ansó Fernández", "2000-03-27", "Gijón (Asturias)", 200, 133, 11347, 24, 2019, 2027],
+      ["Gerardo", "Gerardo Noriega Santoveña", "1982-03-10", "Cue, Llanes (Asturias)", 109, 77, 6898, 9, 2001, 2007],
+      ["Germán", "Germán", "1924-02-18", "Gijón (Asturias)", 152, 152, 13615, 9, 1948, 1956],
+      ["Herrero I", "José Antonio Herrero", "1942-12-03", "Gijón (Asturias)", 126, 121, 10866, 2, 1967, 1973],
+      ["Herrero II", "José Manuel Herrero", "1950-05-16", "Gijón (Asturias)", 155, 113, 10458, 15, 1967, 1976],
+      ["Isma", "Ismael Piñera Zea", "1977-03-25", "Gijón (Asturias)", 110, 103, 8891, 4, 1997, 2005],
+      ["Isma López", "Ismael López Blanco", "1990-01-29", "Pamplona (Navarra)", 137, 105, 9552, 8, 2013, 2018],
+      ["Iván Hernández", "Iván Hernández Soto", "1980-02-27", "Madrid (Madrid)", 165, 154, 13876, 2, 2007, 2015],
+      ["Jaime", "Jaime Jordán de Urríes", "1962-02-02", "Oviedo (Asturias)", 125, 110, 9389, 3, 1984, 1991],
+      ["Javi Fuego", "Javier Fuego Martínez", "1984-01-04", "Pola de Siero (Asturias)", 192, 147, 13026, 4, 2001, 2021],
+      ["Jiménez", "Manuel Enrique Jiménez Abalo", "1956-10-27", "Vilagarcía de Arousa (Pontevedra)", 534, 531, 47796, 10, 1979, 1991],
+      ["Joaquín", "Joaquín Alonso González", "1956-06-09", "Oviedo (Asturias)", 646, 629, 55906, 80, 1976, 1992],
+      ["Joaquín Villa", "Joaquín Villa", "1961-04-12", "Mieres (Asturias)", 161, 126, 11079, 32, 1983, 1990],
+      ["Jony", "Jonathan Rodríguez Menéndez", "1991-07-09", "Cangas del Narcea (Asturias)", 132, 103, 9188, 22, 2013, 2023],
+      ["Jorge", "Jorge García Torre", "1984-01-13", "Gijón (Asturias)", 125, 110, 10199, 6, 2005, 2011],
+      ["José Manuel", "José Manuel Fernández García", "1946-11-11", "Gijón (Asturias)", 303, 297, 26543, 7, 1967, 1978],
+      ["Juan", "Juan González", "1977-04-15", "Gijón (Asturias)", 207, 189, 15649, 9, 2000, 2006],
+      ["Juan Pablo", "Juan Pablo Colinas Ferreras", "1978-09-02", "León (León)", 120, 117, 10684, 0, 2009, 2013],
+      ["Juanele", "Juan Castaño Quirós", "1971-04-10", "Gijón (Asturias)", 115, 86, 7896, 26, 1990, 1994],
+      ["Juanma", "Juan Manuel", "1966-07-18", "Gijón (Asturias)", 140, 74, 7139, 12, 1986, 1992],
+      ["Ladreda", "José Luis Ladreda", "1924-11-15", "Gijón (Asturias)", 121, 121, 10874, 2, 1946, 1955],
+      ["Lediakhov", "Igor Anatolievich Lediakhov", "1968-05-22", "Sochi (Rusia)", 234, 213, 17951, 48, 1994, 2003],
+      ["Lora", "Alberto Lora Ramos", "1985-09-11", "Móstoles (Madrid)", 267, 237, 21401, 5, 2006, 2018],
+      ["Lozano", "Raúl Lozano Marcos", "1977-01-24", "Salamanca (Salamanca)", 115, 85, 7371, 12, 1999, 2003],
+      ["Luis Hernández", "Luis Hernández Rodríguez", "1989-04-14", "Madrid (Madrid)", 139, 132, 11987, 1, 2012, 2016],
+      ["Luis Morán", "Luis Morán Sánchez", "1987-07-26", "Luanco (Asturias)", 114, 56, 5457, 12, 2006, 2012],
+      ["Luis Sierra", "Luis Sierra", "1965-12-07", "Gijón (Asturias)", 186, 174, 15012, 3, 1987, 1994],
+      ["Luisín", "Luis García 'Luisín'", "1911-04-19", "Gijón (Asturias)", 188, 188, 16850, 0, 1928, 1944],
+      ["Maceda", "Antonio Maceda Francés", "1957-05-16", "Sagunto (Valencia)", 292, 281, 25044, 30, 1975, 1985],
+      ["Manjarín", "Javier Manjarín Pereda", "1969-12-31", "Gijón (Asturias)", 137, 101, 9681, 23, 1988, 1993],
+      ["Mariño", "Diego Mariño Villar", "1990-05-09", "Vigo (Pontevedra)", 222, 222, 20018, 0, 2016, 2023],
+      ["Mario Cotelo", "Mario Gutiérrez Cotelo", "1975-02-10", "La Felguera, Langreo (Asturias)", 163, 128, 11530, 10, 1993, 2001],
+      ["Medina", "Manuel Medina García", "1932-08-18", "Gijón (Asturias)", 356, 356, 32019, 20, 1951, 1966],
+      ["Megido", "Rafael Megido", "1952-07-17", "Gijón (Asturias)", 123, 107, 9300, 21, 1971, 1976],
+      ["Mesa", "Manuel Mesa Quirós", "1952-07-26", "San Roque (Cádiz)", 443, 391, 35670, 48, 1975, 1987],
+      ["Míchel", "Miguel Marcos Madera", "1985-11-08", "Pola de Lena (Asturias)", 145, 120, 10262, 7, 2005, 2010],
+      ["Mingo", "Carles Domingo Pladevall", "1977-06-10", "Hostalric (Gerona)", 107, 107, 9404, 3, 1997, 2000],
+      ["Molinucu", "José Luis Rodríguez 'Molinucu'", "1925-05-12", "Gijón (Asturias)", 310, 310, 27856, 31, 1944, 1957],
+      ["Monchu", "Ramón María Suárez del Valle", "1968-09-05", "Gijón (Asturias)", 100, 74, 6501, 20, 1988, 2001],
+      ["Montes", "Manuel Montes Busto", "1939-06-15", "Gijón (Asturias)", 257, 257, 23120, 64, 1959, 1969],
+      ["Muñiz", "Juan Ramón López Muñiz", "1968-11-02", "Gijón (Asturias)", 187, 185, 16479, 8, 1990, 1996],
+      ["Nacho Cases", "Ignacio Cases Mora", "1987-12-22", "Gijón (Asturias)", 183, 157, 13977, 10, 2010, 2017],
+      ["Nacho Martín", "Ignacio Martín Gómez", "2001-09-13", "Noreña (Asturias)", 119, 75, 6723, 1, 2021, 2027],
+      ["Nacho Méndez", "Ignacio Méndez-Navia Fernández", "1998-05-07", "Luanco (Asturias)", 218, 149, 13507, 17, 2017, 2025],
+      ["Nani", "Nani", "1905-10-11", "Gijón (Asturias)", 109, 109, 9778, 18, 1928, 1934],
+      ["Ortiz", "Francisco Ortiz Vázquez", "1931-12-03", "Gijón (Asturias)", 341, 341, 30750, 131, 1949, 1963],
+      ["Óscar", "Óscar Celada", "1966-03-09", "Luarca (Asturias)", 159, 143, 12708, 12, 1988, 1994],
+      ["Otero", "Juan Ferney Otero Tovar", "1995-05-26", "Sipí (Colombia)", 172, 152, 13128, 46, 2022, 2027],
+      ["Pablo", "Pablo Díaz Stalla", "1971-08-05", "Buenos Aires (Argentina)", 258, 237, 21242, 5, 1990, 1998],
+      ["Pablo Álvarez", "Pablo Álvarez Núñez", "1980-05-14", "Oviedo (Asturias)", 168, 144, 12903, 27, 2000, 2006],
+      ["Pablo García", "Pablo García Carrasco", "2000-06-05", "Gijón (Asturias)", 132, 65, 6428, 2, 2020, 2027],
+      ["Pablo Pérez", "Pablo Pérez Rodríguez", "1993-09-20", "Gijón (Asturias)", 190, 64, 6616, 12, 2013, 2022],
+      ["Pascual", "Pascual", "1945-04-12", "Gijón (Asturias)", 145, 131, 11760, 3, 1970, 1975],
+      ["Pedro Díaz", "Pedro Díaz Fanjul", "1998-06-05", "Siero (Asturias)", 155, 127, 10850, 14, 2017, 2023],
+      ["Pellicer", "José Pellicer", "1930-05-21", "Barcelona (Barcelona)", 107, 107, 9599, 2, 1956, 1960],
+      ["Pena", "José Luis Pena", "1910-02-07", "Gijón (Asturias)", 133, 133, 11970, 3, 1925, 1940],
+      ["Pin", "José María Peña 'Pin'", "1909-09-12", "Gijón (Asturias)", 209, 209, 18646, 102, 1926, 1943],
+      ["Pío", "Pío", "1925-06-19", "Gijón (Asturias)", 134, 134, 12060, 95, 1944, 1955],
+      ["Pocholo", "José Antonio Álvarez 'Pocholo'", "1943-09-18", "Gijón (Asturias)", 226, 226, 20349, 92, 1960, 1968],
+      ["Prendes", "José Prendes", "1930-07-11", "Gijón (Asturias)", 178, 178, 15918, 87, 1948, 1957],
+      ["Puente", "José María Puente", "1941-04-22", "Gijón (Asturias)", 249, 237, 21143, 15, 1962, 1973],
+      ["Queipo", "Daniel Queipo Menéndez", "2002-05-22", "Oviedo (Asturias)", 117, 48, 4500, 6, 2021, 2026],
+      ["Quini", "Enrique Castro González", "1949-09-23", "Oviedo (Asturias)", 521, 481, 43117, 272, 1968, 1987],
+      ["Quirós", "Quirós", "1906-04-02", "Gijón (Asturias)", 108, 108, 9705, 1, 1928, 1935],
+      ["Redondo", "José Antonio Redondo García", "1953-03-08", "Turón, Mieres (Asturias)", 358, 347, 30227, 6, 1972, 1985],
+      ["Rivero", "José Antonio Rivero", "1955-08-29", "Gijón (Asturias)", 116, 112, 10181, 0, 1973, 1985],
+      ["Roberto", "Roberto Fernández Alvarellos", "1979-01-25", "Chantada (Lugo)", 199, 199, 17864, 0, 2002, 2008],
+      ["Rosas", "Guillermo Rosas Alonso", "2000-05-17", "Gijón (Asturias)", 210, 179, 16399, 9, 2019, 2027],
+      ["Rubén Suárez", "Rubén Suárez Estrada", "1979-02-19", "Gijón (Asturias)", 110, 47, 5302, 12, 1998, 2004],
+      ["Sánchez", "José Luis Sánchez González", "1926-08-14", "Gijón (Asturias)", 299, 299, 26775, 64, 1945, 1959],
+      ["Sastre", "Rafael Sastre Reus", "1975-10-20", "Binissalem (Islas Baleares)", 324, 311, 27519, 4, 2001, 2011],
+      ["Sergio Álvarez", "Sergio Álvarez Díaz", "1992-01-23", "Avilés (Asturias)", 186, 176, 15330, 11, 2009, 2018],
+      ["Sión", "Asunción García 'Sión'", "1928-08-15", "Gijón (Asturias)", 247, 246, 21653, 0, 1949, 1961],
+      ["Sión I", "Asunción García 'Sión I'", "1905-08-15", "Gijón (Asturias)", 130, 130, 11500, 0, 1930, 1936],
+      ["Sión III", "Asunción García 'Sión III'", "1917-08-15", "Gijón (Asturias)", 129, 129, 11567, 1, 1941, 1948],
+      ["Solabarrieta", "José María Solabarrieta", "1940-03-30", "Ondarroa (Vizcaya)", 121, 121, 10932, 84, 1963, 1969],
+      ["Tamayo", "José Luis Tamayo González", "1918-04-10", "Gijón (Asturias)", 334, 334, 30051, 5, 1940, 1955],
+      ["Tati", "Santiago Valdés 'Tati'", "1964-03-14", "Gijón (Asturias)", 191, 180, 15999, 0, 1985, 1993],
+      ["Tomás", "Tomás Hervás Girón", "1970-11-25", "Ponferrada (León)", 179, 139, 12218, 13, 1990, 1998],
+      ["Tronchín", "Tronchín", "1906-07-19", "Gijón (Asturias)", 107, 107, 9630, 2, 1928, 1936],
+      ["Uría", "Francisco Javier Uría", "1950-02-02", "Gijón (Asturias)", 217, 203, 18062, 7, 1977, 1983],
+      ["Uribe", "José María Uribe", "1938-09-04", "Gijón (Asturias)", 186, 186, 16775, 0, 1963, 1969],
+      ["Valdés", "José Manuel Valdés González", "1947-10-12", "Gijón (Asturias)", 360, 313, 28250, 45, 1965, 1979],
+      ["Valencia", "Juan José Valencia", "1971-11-28", "San Sebastián (Guipúzcoa)", 120, 120, 10639, 0, 1999, 2004],
+      ["Velasco", "José Ignacio Velasco", "1972-11-17", "Madrid (Madrid)", 116, 92, 8600, 5, 1994, 1998],
+      ["Yáñez", "Rubén Yáñez Alabart", "1993-03-28", "Blanes (Gerona)", 136, 136, 12123, 0, 2023, 2027],
+      ["Zurdi", "Manuel González 'Zurdi'", "1963-05-29", "Gijón (Asturias)", 158, 91, 9286, 14, 1980, 1988]
     ];
 
     CENTENARY_PLAYERS_RAW.sort((a, b) => a[0].localeCompare(b[0], 'es', { sensitivity: 'base' }));
 
     CENTENARY_PLAYERS_RAW.slice(0, 141).forEach((p, idx) => {
-      const [name, matches, years] = p;
+      const [apodo, fullName, birthDate, birthPlace, matches, starts, minutes, goals, startSeason, endSeason] = p;
+      const years = `${startSeason}-${endSeason}`;
       let rarity = "normal";
       if (matches >= 350) rarity = "holografico";
       else if (matches >= 220) rarity = "oro";
@@ -785,18 +876,23 @@
 
       addSticker({
         id: 82 + idx,
-        section: "+100 Partidos",
-        title: name,
+        section: "Leyendas",
+        title: apodo,
         subtitle: `${matches} partidos • ${years}`,
         rarity,
-        description: `Leyenda centenaria del Real Sporting de Gijón con ${matches} encuentros oficiales disputados (${years}).`,
+        description: `${fullName}. Leyenda del Real Sporting de Gijón con ${matches} partidos oficiales disputados (${years}).`,
         orientation: "portrait",
         visualType: "person",
         personData: {
-          pos: "CENTENARIO",
+          pos: "LEYENDA",
           dorsal: `${matches}`,
           matches,
-          years
+          years,
+          goals,
+          minutes,
+          starts,
+          birthDate,
+          birthPlace
         }
       });
     });
@@ -836,36 +932,41 @@
     });
 
     const TOTAL_BASE_STICKERS = 222;
-    const CUSTOM_FILE_MIN_ID = 1;
-    const CUSTOM_FILE_MAX_ID = 240;
+    const GITHUB_UPLOADED_RANGES = [
+      [9, 18],
+      [66, 222]
+    ];
 
-    /* ---------------- ESTRUCTURA DE PÁGINAS DEL ÁLBUM ---------------- */
+    function isStickerUploadedInGitHub(id) {
+      return GITHUB_UPLOADED_RANGES.some(([min, max]) => id >= min && id <= max);
+    }
+
     function buildAlbumPages() {
       const pages = [
         { page: 1, title: "El Molinón", layout: "grid4x2", startId: 1, endId: 8 },
         { page: 2, title: "Escudos Históricos", layout: "grid3x3", startId: 9, endId: 17 },
         { page: 3, title: "Escudo Actual", layout: "puzzle3x3", startId: 18, endId: 26 },
-        { page: 4, title: "PLANTILLA 26/27", layout: "coachSquad7", startId: 27, endId: 33 },
-        { page: 5, title: "PLANTILLA 26/27", layout: "grid2x3", startId: 34, endId: 39 },
-        { page: 6, title: "PLANTILLA 26/27", layout: "grid2x3", startId: 40, endId: 45 },
-        { page: 7, title: "PLANTILLA 26/27", layout: "grid2x3", startId: 46, endId: 51 },
-        { page: 8, title: "PLANTILLA 26/27", layout: "grid2x3", startId: 52, endId: 57 },
+        { page: 4, title: "Plantilla Actual", layout: "coachSquad7", startId: 27, endId: 33 },
+        { page: 5, title: "Plantilla Actual", layout: "grid2x3", startId: 34, endId: 39 },
+        { page: 6, title: "Plantilla Actual", layout: "grid2x3", startId: 40, endId: 45 },
+        { page: 7, title: "Plantilla Actual", layout: "grid2x3", startId: 46, endId: 51 },
+        { page: 8, title: "Plantilla Actual", layout: "grid2x3", startId: 52, endId: 57 },
         { page: 9, title: "Grandes Gestas", layout: "grid4x2", startId: 58, endId: 65 },
-        { page: 10, title: "EUROSPORTING", layout: "grid4x2", startId: 66, endId: 73 },
-        { page: 11, title: "EUROSPORTING", layout: "grid4x2", startId: 74, endId: 81 },
-        { page: 12, title: "LEYENDAS", layout: "centenaryHeader6", startId: 82, endId: 87 }
+        { page: 10, title: "Sporting en la UEFA", layout: "grid4x2", startId: 66, endId: 73 },
+        { page: 11, title: "Sporting en la UEFA", layout: "grid4x2", startId: 74, endId: 81 },
+        { page: 12, title: "Leyendas (+100 partidos)", layout: "centenaryHeader6", startId: 82, endId: 87 }
       ];
 
-      let currentStart = 88;
+      let nextStart = 88;
       for (let p = 13; p <= 27; p++) {
         pages.push({
           page: p,
-          title: "LEYENDAS",
+          title: "Leyendas (+100 partidos)",
           layout: "grid3x3",
-          startId: currentStart,
-          endId: currentStart + 8
+          startId: nextStart,
+          endId: nextStart + 8
         });
-        currentStart += 9;
+        nextStart += 9;
       }
 
       pages.push({
@@ -947,29 +1048,30 @@
     function applyCentenaryJsonList(list) {
       if (!Array.isArray(list) || list.length === 0) return false;
       const sorted = [...list].sort((a, b) =>
-        String(a.nombre || a.name || "").localeCompare(String(b.nombre || b.name || ""), "es", { sensitivity: "base" })
+        String(a.apodo || a.nombre || a.name || "").localeCompare(String(b.apodo || b.nombre || b.name || ""), "es", { sensitivity: "base" })
       );
       sorted.slice(0, 141).forEach((item, idx) => {
         const st = STICKER_MAP[82 + idx];
         if (!st) return;
-        const playerName = item.nombre || item.name || st.title;
+        const playerName = item.apodo || item.nombre || item.name || st.title;
+        const fullName = item.nombre_completo || playerName;
         st.title = playerName;
-        const pj = item.partidos_totales ?? item.partidos ?? item.matches ?? st.personData?.matches;
-        const temp = item.temporadas ?? item.seasons ?? item.years ?? st.personData?.years ?? "";
+        const pj = item.partidos_jugados ?? item.partidos_totales ?? item.partidos ?? item.matches ?? st.personData?.matches;
+        const temp = (item.temporada_inicio && item.temporada_final)
+          ? `${item.temporada_inicio}-${item.temporada_final}`
+          : (item.temporadas ?? item.seasons ?? item.years ?? st.personData?.years ?? "");
         st.subtitle = `${pj} partidos${temp ? ` • ${temp}` : ""}`;
         if (item.nivel_cromo || item.rareza || item.rarity) {
           st.rarity = String(item.nivel_cromo || item.rareza || item.rarity).toLowerCase();
         }
-        if (item.descripcion || item.biografia || item.description) {
-          st.description = item.descripcion || item.biografia || item.description;
-        }
+        st.description = item.descripcion || item.biografia || `${fullName}. Leyenda del Real Sporting de Gijón con ${pj} partidos oficiales disputados${temp ? ` (${temp})` : ""}.`;
         st.personData = {
           ...st.personData,
           matches: pj,
           years: temp,
-          goals: item.goles_totales ?? item.goles ?? item.goals,
-          minutes: item.minutos_totales ?? item.minutos ?? item.minutes,
-          starts: item.titularidades ?? item.titular ?? item.starts,
+          goals: item.goles ?? item.goles_totales ?? item.goals,
+          minutes: item.minutos ?? item.minutos_totales ?? item.minutes,
+          starts: item.partidos_titular ?? item.titularidades ?? item.starts,
           position: item.demarcacion ?? item.posicion ?? item.position,
           birthDate: item.fecha_nacimiento ?? item.nacimiento ?? item.birthDate,
           birthPlace: item.lugar_nacimiento ?? item.ciudad ?? item.birthPlace
@@ -1035,9 +1137,10 @@
         } catch (e) {}
       }
 
-      // 2. Cargar JSON de preguntas del Trivial
+      // 2. Cargar JSON de las 500 preguntas del Trivial
       const candidateTriviaJsons = [
         ...discoveredJsonPaths.filter(p => /trivial|pregunta/i.test(p)),
+        "preguntas_sporting_500.json",
         "preguntas_trivial_sporting.json",
         "trivial_sporting.json",
         "preguntas_sporting.json",
@@ -1050,21 +1153,16 @@
           const raw = await r.json();
           const arr = Array.isArray(raw) ? raw : (Array.isArray(raw?.preguntas) ? raw.preguntas : []);
           const parsed = arr.map(q => {
-            const question = q.pregunta || q.question || q.enunciado;
-            const opts = q.opciones || q.options || q.respuestas;
-            let ans = typeof q.respuesta_correcta === "number"
-              ? q.respuesta_correcta
-              : typeof q.correcta === "number"
-              ? q.correcta
-              : typeof q.ans === "number"
-              ? q.ans
-              : 0;
-            if (typeof q.respuesta_correcta === "string" && Array.isArray(opts)) {
-              const idx = opts.findIndex(o => o.trim().toLowerCase() === q.respuesta_correcta.trim().toLowerCase());
+            const question = q.question || q.pregunta || q.enunciado;
+            const opts = q.options || q.opciones || q.respuestas;
+            const rawAns = q.answer !== undefined ? q.answer : (q.respuesta_correcta !== undefined ? q.respuesta_correcta : (q.correcta !== undefined ? q.correcta : q.ans));
+            let ans = typeof rawAns === "number" ? rawAns : 0;
+            if (typeof rawAns === "string" && Array.isArray(opts)) {
+              const idx = opts.findIndex(o => String(o).trim().toLowerCase() === rawAns.trim().toLowerCase());
               if (idx >= 0) ans = idx;
             }
             return question && Array.isArray(opts) && opts.length >= 2
-              ? { cat: q.categoria || q.category || "Real Sporting", q: question, opts, ans }
+              ? { cat: q.categoria || q.category || "Leyendas del Sporting", q: question, opts, ans }
               : null;
           }).filter(Boolean);
 
@@ -1087,7 +1185,7 @@
       if (githubFileIndex[sticker.id]) {
         urls.push(encodeURI(githubFileIndex[sticker.id]));
       }
-      if (sticker.id >= CUSTOM_FILE_MIN_ID && sticker.id <= CUSTOM_FILE_MAX_ID) {
+      if (isStickerUploadedInGitHub(sticker.id)) {
         const padded3 = String(sticker.id).padStart(3, "0");
         const padded2 = String(sticker.id).padStart(2, "0");
         const slug = normalizeSlug(sticker.title);
