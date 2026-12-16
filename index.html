@@ -1429,36 +1429,46 @@
       const list = [];
       const exactName = GITHUB_EXACT_FILES[id];
       const indexedPath = githubFileIndex[id];
+      const basePath = (window.location.pathname || "/").replace(/\/[^\/]*$/, "/");
 
       if (indexedPath) {
-        list.push(encodeURI(indexedPath));
+        const encodedTreePath = indexedPath.split("/").map(seg => encodeURIComponent(seg)).join("/");
+        list.push(encodedTreePath);
+        list.push(`${basePath}${encodedTreePath}`);
         list.push(indexedPath);
         if (resolvedRepoConfig.owner && resolvedRepoConfig.repo) {
-          list.push(`https://raw.githubusercontent.com/${resolvedRepoConfig.owner}/${resolvedRepoConfig.repo}/${encodeURIComponent(resolvedRepoConfig.branch)}/${encodeURI(indexedPath)}`);
+          list.push(`https://raw.githubusercontent.com/${resolvedRepoConfig.owner}/${resolvedRepoConfig.repo}/${encodeURIComponent(resolvedRepoConfig.branch)}/${encodedTreePath}`);
         }
       }
 
       if (exactName) {
         const altSpaceName = exactName.replace(/\u00a0/g, " ");
         const altAsciiName = exactName.replace(/\u00a0/g, "a");
-        const names = [...new Set([exactName, altSpaceName, altAsciiName])];
+        const altNfdName = exactName.normalize("NFD");
+        const names = [...new Set([exactName, altSpaceName, altAsciiName, altNfdName])];
         for (const n of names) {
-          list.push(`Cromos/${encodeURIComponent(n)}`);
-          list.push(`cromos/${encodeURIComponent(n)}`);
-          list.push(encodeURIComponent(n));
+          const encN = encodeURIComponent(n);
+          list.push(`Cromos/${encN}`);
+          list.push(`${basePath}Cromos/${encN}`);
+          list.push(`./Cromos/${encN}`);
+          list.push(`cromos/${encN}`);
+          list.push(`${basePath}cromos/${encN}`);
+          list.push(encN);
           list.push(`Cromos/${n}`);
-          list.push(n);
           if (resolvedRepoConfig.owner && resolvedRepoConfig.repo) {
             const rawBase = `https://raw.githubusercontent.com/${resolvedRepoConfig.owner}/${resolvedRepoConfig.repo}/${encodeURIComponent(resolvedRepoConfig.branch)}`;
-            list.push(`${rawBase}/Cromos/${encodeURIComponent(n)}`);
-            list.push(`${rawBase}/${encodeURIComponent(n)}`);
+            list.push(`${rawBase}/Cromos/${encN}`);
+            list.push(`${rawBase}/cromos/${encN}`);
+            list.push(`${rawBase}/${encN}`);
           }
         }
       }
       return [...new Set(list)];
     }
 
+    let lastImageErrorUrl = "";
     function handleStickerImgError(imgEl) {
+      lastImageErrorUrl = imgEl.src || lastImageErrorUrl;
       const rawList = imgEl.getAttribute("data-candidates") || "";
       const candidates = rawList ? rawList.split("||") : [];
       const idx = Number(imgEl.getAttribute("data-cand-idx") || "0") + 1;
