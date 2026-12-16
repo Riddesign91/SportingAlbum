@@ -1509,14 +1509,19 @@
 
       if (GITHUB_EXACT_FILES[sticker.id]) {
         const exact = GITHUB_EXACT_FILES[sticker.id];
+        addUnique(`cromos/${encodeURIComponent(exact)}`);
+        addUnique(`cromos/${exact}`);
+        addUnique(`./cromos/${encodeURIComponent(exact)}`);
         addUnique(encodeURIComponent(exact));
         addUnique(exact);
-        addUnique(`./${encodeURIComponent(exact)}`);
         // Variantes por si GitHub normalizó el espacio no separable a espacio normal o guion bajo
         if (exact.includes("\u00a0")) {
           const withSpace = exact.replace(/\u00a0/g, " ");
           const withUnderscore = exact.replace(/\u00a0/g, "_");
           const withoutAccents = exact.replace(/\u00a0/g, "a");
+          addUnique(`cromos/${encodeURIComponent(withSpace)}`);
+          addUnique(`cromos/${withUnderscore}`);
+          addUnique(`cromos/${withoutAccents}`);
           addUnique(encodeURIComponent(withSpace));
           addUnique(withUnderscore);
           addUnique(withoutAccents);
@@ -1525,6 +1530,9 @@
 
       const padded3 = String(sticker.id).padStart(3, "0");
       const slug = slugifyApodo(sticker.title);
+      addUnique(`cromos/${sticker.id}_cromo_sporting_${slug}.png`);
+      addUnique(`cromos/${padded3}_cromo_sporting_${slug}.png`);
+      addUnique(`cromos/${sticker.id}.png`);
       addUnique(`${sticker.id}_cromo_sporting_${slug}.png`);
       addUnique(`${padded3}_cromo_sporting_${slug}.png`);
       addUnique(`${sticker.id}.png`);
