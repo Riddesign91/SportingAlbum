@@ -2236,7 +2236,8 @@
       DETIESPERAMOSMAS: { coins: 250, label: "+250 PuxaCoins" },
       RSG1905: { coins: 195, label: "+195 PuxaCoins" },
       ETERNOQUINI9: { coins: 300, label: "+300 PuxaCoins" },
-      REALSPORTING1905: { coins: 250, label: "+250 PuxaCoins" }
+      REALSPORTING1905: { coins: 250, label: "+250 PuxaCoins" },
+      RL77: { coins: 1000, label: "+1000 PuxaCoins", unlimited: true }
     };
 
     function redeemPromoCode() {
@@ -2244,16 +2245,18 @@
       if (!input) return;
       const code = input.value.trim().toUpperCase();
       if (!code) return;
-      if (state.redeemedCodes.includes(code)) {
-        showToast("Este código ya ha sido canjeado");
-        return;
-      }
       const reward = PROMO_CODES[code];
       if (!reward) {
         showToast("Código no válido");
         return;
       }
-      state.redeemedCodes.push(code);
+      if (!reward.unlimited && state.redeemedCodes.includes(code)) {
+        showToast("Este código ya ha sido canjeado");
+        return;
+      }
+      if (!reward.unlimited) {
+        state.redeemedCodes.push(code);
+      }
       state.coins += reward.coins;
       input.value = "";
       saveState();
