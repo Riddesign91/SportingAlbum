@@ -2149,8 +2149,8 @@
     }
 
     function pickStickerByRarity(rarity) {
-      const pool = STICKERS.filter((s) => s.id <= TOTAL_BASE_STICKERS && s.rarity === rarity);
-      const fallbackPool = STICKERS.filter((s) => s.id <= TOTAL_BASE_STICKERS);
+      const pool = STICKERS.filter((s) => s.id >= 66 && s.id <= TOTAL_BASE_STICKERS && s.rarity === rarity);
+      const fallbackPool = STICKERS.filter((s) => s.id >= 66 && s.id <= TOTAL_BASE_STICKERS);
       const list = pool.length > 0 ? pool : fallbackPool;
       return list[Math.floor(Math.random() * list.length)];
     }
