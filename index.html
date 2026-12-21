@@ -222,7 +222,7 @@
           </button>
 
           <div class="flex-1 min-w-0 flex items-center justify-start">
-            <h2 id="pageTitle" class="text-xs sm:text-sm font-black uppercase tracking-wide truncate text-white text-left leading-tight">El Molinón</h2>
+            <h2 id="pageTitle" class="text-xs sm:text-sm font-black uppercase tracking-wide truncate text-white text-left leading-tight">Escudo Actual</h2>
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
@@ -597,7 +597,7 @@
       return String(rawDate);
     }
 
-    // 1 - 8: Página 1 - El Molinón (4 filas x 2 columnas horizontales)
+    // 1 - 8: Página 3 - El Molinón (4 filas x 2 columnas horizontales)
     [
       { name: "Panorámica El Molinón 1908", year: "1908", rarity: "plata", desc: "El estadio más antiguo del fútbol profesional español en sus orígenes." },
       { name: "Tribuna Oeste Histórica", year: "1924", rarity: "normal", desc: "La emblemática cubierta de madera que marcó época en Gijón." },
@@ -645,7 +645,7 @@
       });
     });
 
-    // 18 - 26: Página 3 - Mosaico 3x3 de 9 cromos verticales unidos sin separación que forman el Escudo Actual en grande
+    // 18 - 26: Página 1 - Mosaico 3x3 de 9 cromos verticales unidos sin separación que forman el Escudo Actual en grande
     const PUZZLE_LABELS = [
       "Corona Real (Izq)", "Corona Real (Centro)", "Corona Real (Der)",
       "Franja Superior Izq", "Monograma RSG", "Franja Superior Der",
@@ -665,7 +665,7 @@
       });
     }
 
-    // 27 - 57: Páginas 4 a 8 - Plantilla Actual (Pág 4: Entrenador + 6; Págs 5-8: 6 cada una)
+    // 27 - 57: Páginas 4 a 7 - Plantilla Actual (Pág 4: 7 izq, Pág 5: 7 der, Pág 6 y 7: 6)
     const CURRENT_SQUAD = [
       { name: "Rubén Albés", pos: "ENTRENADOR", dorsal: "DT", rarity: "oro" },
       { name: "Rubén Yáñez", pos: "POR", dorsal: "1", rarity: "plata" },
@@ -715,19 +715,27 @@
       });
     });
 
-    // 58 - 65: Página 9 - 8 cromos de Grandes Gestas (4x2 horizontales)
+    // 50 - 65: Páginas 8 y 9 - 16 Grandes Gestas en orden cronológico (8 y 8)
     [
       { name: "Fundación del Sporting Gijonés", year: "1905", rarity: "oro" },
       { name: "Primer Ascenso a Primera", year: "1944", rarity: "oro" },
+      { name: "Ascenso a Primera (100 goles)", year: "1951", rarity: "plata" },
+      { name: "Ascenso a Primera", year: "1957", rarity: "plata" },
+      { name: "Ascenso a Primera (Carriega)", year: "1970", rarity: "oro" },
+      { name: "Ascenso a Primera", year: "1977", rarity: "oro" },
+      { name: "EuroSporting (Debut en la UEFA)", year: "1978", rarity: "holografico" },
       { name: "Subcampeones de Liga", year: "1978-79", rarity: "holografico" },
       { name: "Final Copa del Rey (Madrid)", year: "1981", rarity: "oro" },
       { name: "Final Copa del Rey (Valladolid)", year: "1982", rarity: "oro" },
+      { name: "Quini: 5 Trofeos Pichichi", year: "1974-1982", rarity: "holografico" },
+      { name: "Ablanedo II: 3 Trofeos Zamora", year: "1985-1990", rarity: "oro" },
+      { name: "Villa mandando callar en el Tartiere", year: "2001", rarity: "oro" },
       { name: "Ascenso con Manolo Preciado", year: "2008", rarity: "holografico" },
       { name: "0-1 en el Santiago Bernabéu", year: "2011", rarity: "oro" },
       { name: "El Ascenso de los Guajes", year: "2015", rarity: "holografico" }
     ].forEach((g, idx) => {
       addSticker({
-        id: 58 + idx,
+        id: 50 + idx,
         section: "Grandes Gestas",
         title: g.name,
         subtitle: g.year,
@@ -1213,14 +1221,14 @@
 
     function buildAlbumPages() {
       const pages = [
-        { pageNum: 1, title: "El Molinón", layout: "grid-2x4-land", ids: [1, 2, 3, 4, 5, 6, 7, 8] },
+        { pageNum: 1, title: "Escudo Actual", layout: "puzzle-3x3", ids: [18, 19, 20, 21, 22, 23, 24, 25, 26] },
         { pageNum: 2, title: "Escudos Históricos", layout: "grid-3x3", ids: [9, 10, 11, 12, 13, 14, 15, 16, 17] },
-        { pageNum: 3, title: "Escudo Actual", layout: "puzzle-3x3", ids: [18, 19, 20, 21, 22, 23, 24, 25, 26] },
+        { pageNum: 3, title: "El Molinón", layout: "grid-2x4-land", ids: [1, 2, 3, 4, 5, 6, 7, 8] },
         { pageNum: 4, title: "Plantilla Actual", layout: "squad-cover", ids: [27, 28, 29, 30, 31, 32, 33] },
-        { pageNum: 5, title: "Plantilla Actual", layout: "grid-3x2", ids: [34, 35, 36, 37, 38, 39] },
-        { pageNum: 6, title: "Plantilla Actual", layout: "grid-3x2", ids: [40, 41, 42, 43, 44, 45] },
-        { pageNum: 7, title: "Plantilla Actual", layout: "grid-3x2", ids: [46, 47, 48, 49, 50, 51] },
-        { pageNum: 8, title: "Plantilla Actual", layout: "grid-3x2", ids: [52, 53, 54, 55, 56, 57] },
+        { pageNum: 5, title: "Plantilla Actual", layout: "squad-cover-right", ids: [34, 35, 36, 37, 38, 39, 40] },
+        { pageNum: 6, title: "Plantilla Actual", layout: "grid-3x2", ids: [41, 42, 43, 44, 45, 46] },
+        { pageNum: 7, title: "Plantilla Actual", layout: "grid-3x2", ids: [47, 48, 49, 50, 51, 52] },
+        { pageNum: 8, title: "Grandes Gestas", layout: "grid-2x4-land", ids: [50, 51, 52, 53, 54, 55, 56, 57] },
         { pageNum: 9, title: "Grandes Gestas", layout: "grid-2x4-land", ids: [58, 59, 60, 61, 62, 63, 64, 65] },
         { pageNum: 10, title: "Sporting en la UEFA", layout: "grid-2x4-land", ids: [66, 67, 68, 69, 70, 71, 72, 73] },
         { pageNum: 11, title: "Sporting en la UEFA", layout: "grid-2x4-land", ids: [74, 75, 76, 77, 78, 79, 80, 81] },
@@ -1834,6 +1842,17 @@
               <div class="w-full font-elegant-sans season-2627-effect text-2xl sm:text-3xl font-extrabold tracking-[0.14em] leading-none uppercase">PLANTILLA</div>
               <div class="w-full font-elegant-sans season-2627-effect text-[4.2rem] sm:text-[5.15rem] font-extrabold leading-[0.92] tracking-tight mt-0.5">26/27</div>
             </div>
+            ${page.ids.slice(1).map(id => renderSlotHTML(id)).join("")}
+          </div>
+        `;
+      } else if (page.layout === "squad-cover-right") {
+        grid.innerHTML = `
+          <div class="w-full h-full grid grid-cols-3 gap-x-2.5 gap-y-3.5 sm:gap-x-4 sm:gap-y-4 place-items-center content-center py-1">
+            <div class="col-span-2 w-full flex flex-col items-center justify-center text-center select-none px-1">
+              <div class="w-full font-elegant-sans season-2627-effect text-2xl sm:text-3xl font-extrabold tracking-[0.14em] leading-none uppercase">PLANTILLA</div>
+              <div class="w-full font-elegant-sans season-2627-effect text-[4.2rem] sm:text-[5.15rem] font-extrabold leading-[0.92] tracking-tight mt-0.5">26/27</div>
+            </div>
+            ${renderSlotHTML(page.ids[0])}
             ${page.ids.slice(1).map(id => renderSlotHTML(id)).join("")}
           </div>
         `;
