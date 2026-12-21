@@ -1438,13 +1438,13 @@
       };
     }
 
-    function renderSlotHTML(id, customSizeClass = null, isPuzzlePiece = false) {
+    function renderSlotHTML(id, customSizeClass = null, isPuzzlePiece = false, forceOrientation = null) {
       const s = STICKER_MAP[id];
       if (!s) return "";
       const isPasted = !!state.pasted[id];
       const invCount = Number(state.inventory[id] || 0);
       const isReady = !isPasted && invCount > 0;
-      const isLandscape = s.orientation === "landscape";
+      const isLandscape = forceOrientation ? forceOrientation === "landscape" : s.orientation === "landscape";
 
       const defaultSize = isLandscape
         ? "w-[154px] h-[108px] sm:w-[172px] sm:h-[120px]"
@@ -1869,7 +1869,7 @@
       } else if (page.layout === "grid-3x2") {
         grid.innerHTML = `
           <div class="w-full h-full grid grid-cols-3 gap-x-2.5 gap-y-10 sm:gap-x-4 sm:gap-y-14 place-items-center content-center py-3">
-            ${page.ids.map(id => renderSlotHTML(id)).join("")}
+            ${page.ids.map(id => renderSlotHTML(id, null, false, page.pageNum === 7 ? "portrait" : null)).join("")}
           </div>
         `;
       } else {
