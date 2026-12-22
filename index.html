@@ -1450,17 +1450,17 @@
         const altSpaceName = exactName.replace(/\u00a0/g, " ");
         const altNfcName = exactName.normalize("NFC");
         const altNfdName = exactName.normalize("NFD");
-        derivedNames.push(cleanAsciiName, exactName, altSpaceName, altNfcName, altNfdName);
+        derivedNames.push(exactName, cleanAsciiName, altSpaceName, altNfcName, altNfdName);
       }
 
-      if (id >= 82 && id <= 222) {
+      if (id >= 60 && id <= 200) {
         const rSuffix = sticker.rarity === "holografico" ? "_holo" : (sticker.rarity === "oro" ? "_oro" : (sticker.rarity === "plata" ? "_plata" : ""));
         const slugAscii = slugifyApodo(sticker.title);
         const slugAcc = slugifyWithAccents(sticker.title);
         const suffixes = [...new Set([rSuffix, "", "_plata", "_oro", "_holo"])];
         for (const suf of suffixes) {
-          derivedNames.push(`${id}_cromo_sporting_${slugAscii}${suf}.png`);
           derivedNames.push(`${id}_cromo_sporting_${slugAcc}${suf}.png`);
+          derivedNames.push(`${id}_cromo_sporting_${slugAscii}${suf}.png`);
           derivedNames.push(`${id}_cromo_sporting_${slugAcc.normalize("NFD")}${suf}.png`);
         }
       }
@@ -1468,15 +1468,17 @@
       const names = [...new Set(derivedNames.filter(Boolean))];
       for (const n of names) {
         const encN = encodeURIComponent(n);
+        list.push(`cromos_sporting/${encN}`);
+        list.push(`${basePath}cromos_sporting/${encN}`);
+        list.push(`./cromos_sporting/${encN}`);
+        list.push(`cromos_sporting/${n}`);
         list.push(`Cromos/${encN}`);
         list.push(`${basePath}Cromos/${encN}`);
-        list.push(`./Cromos/${encN}`);
-        list.push(`Cromos/${n}`);
         list.push(`cromos/${encN}`);
-        list.push(`${basePath}cromos/${encN}`);
         list.push(encN);
         if (resolvedRepoConfig.owner && resolvedRepoConfig.repo) {
           const rawBase = `https://raw.githubusercontent.com/${resolvedRepoConfig.owner}/${resolvedRepoConfig.repo}/${encodeURIComponent(resolvedRepoConfig.branch)}`;
+          list.push(`${rawBase}/cromos_sporting/${encN}`);
           list.push(`${rawBase}/Cromos/${encN}`);
           list.push(`${rawBase}/cromos/${encN}`);
           list.push(`${rawBase}/${encN}`);
