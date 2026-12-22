@@ -645,7 +645,7 @@
       });
     });
 
-    // 18 - 26: Página 1 - Mosaico 3x3 de 9 cromos verticales unidos sin separación que forman el Escudo Actual en grande
+    // 1 - 9: Página 1 - Mosaico 3x3 de 9 cromos verticales unidos que forman el Escudo Actual
     const PUZZLE_LABELS = [
       "Corona Real (Izq)", "Corona Real (Centro)", "Corona Real (Der)",
       "Franja Superior Izq", "Monograma RSG", "Franja Superior Der",
@@ -653,7 +653,7 @@
     ];
     for (let i = 0; i < 9; i++) {
       addSticker({
-        id: 18 + i,
+        id: 1 + i,
         section: "Escudo Actual",
         title: `Escudo Actual (${i + 1}/9)`,
         subtitle: PUZZLE_LABELS[i],
@@ -665,77 +665,77 @@
       });
     }
 
-    // 27 - 57: Páginas 4 a 7 - Plantilla Actual (Pág 4: 7 izq, Pág 5: 7 der, Pág 6 y 7: 6)
-    const CURRENT_SQUAD = [
-      { name: "Rubén Albés", pos: "ENTRENADOR", dorsal: "DT", rarity: "oro" },
-      { name: "Rubén Yáñez", pos: "POR", dorsal: "1", rarity: "plata" },
-      { name: "Christian Joel", pos: "POR", dorsal: "13", rarity: "normal" },
-      { name: "Guille Rosas", pos: "DEF", dorsal: "2", rarity: "oro" },
-      { name: "Cote", pos: "DEF", dorsal: "3", rarity: "oro" },
-      { name: "Pablo Insua", pos: "DEF", dorsal: "4", rarity: "plata" },
-      { name: "Róber Pier", pos: "DEF", dorsal: "15", rarity: "plata" },
-      { name: "Diego Sánchez", pos: "DEF", dorsal: "23", rarity: "plata" },
-      { name: "Nikola Maras", pos: "DEF", dorsal: "24", rarity: "normal" },
-      { name: "Eric Curbelo", pos: "DEF", dorsal: "5", rarity: "normal" },
-      { name: "Kevin Vázquez", pos: "DEF", dorsal: "22", rarity: "normal" },
-      { name: "Pierre Mbemba", pos: "DEF", dorsal: "27", rarity: "normal" },
-      { name: "Nacho Méndez", pos: "MED", dorsal: "10", rarity: "oro" },
-      { name: "Lander Olaetxea", pos: "MED", dorsal: "6", rarity: "plata" },
-      { name: "Jesús Bernal", pos: "MED", dorsal: "8", rarity: "plata" },
-      { name: "Nacho Martín", pos: "MED", dorsal: "14", rarity: "plata" },
-      { name: "César Gelabert", pos: "MED", dorsal: "17", rarity: "oro" },
-      { name: "Álex Oyón", pos: "MED", dorsal: "20", rarity: "normal" },
-      { name: "Iker Martínez", pos: "DEF", dorsal: "26", rarity: "normal" },
-      { name: "Yann Kembo", pos: "DEF", dorsal: "28", rarity: "normal" },
-      { name: "Aarón Quintana", pos: "MED", dorsal: "29", rarity: "normal" },
-      { name: "Jonathan Dubasin", pos: "DEL", dorsal: "11", rarity: "oro" },
-      { name: "Gaspar Campos", pos: "DEL", dorsal: "7", rarity: "holografico" },
-      { name: "Juan Otero", pos: "DEL", dorsal: "19", rarity: "oro" },
-      { name: "Dani Queipo", pos: "DEL", dorsal: "9", rarity: "plata" },
-      { name: "Víctor Campuzano", pos: "DEL", dorsal: "18", rarity: "plata" },
-      { name: "Jordy Caicedo", pos: "DEL", dorsal: "16", rarity: "normal" },
-      { name: "Esteban Lozano", pos: "DEL", dorsal: "21", rarity: "normal" },
-      { name: "Amadou Coundoul", pos: "DEL", dorsal: "30", rarity: "normal" },
-      { name: "Elmo", pos: "POR", dorsal: "25", rarity: "normal" },
-      { name: "Escuela de Mareo", pos: "CANTERA", dorsal: "1978", rarity: "holografico" }
-    ];
-    CURRENT_SQUAD.forEach((p, idx) => {
+    // 10 - 18: Página 2 - 9 Escudos Históricos (3x3 verticales)
+    [
+      { name: "Escudo 1912", year: "1912", rarity: "normal", text: "RSC 1912" },
+      { name: "Escudo 1912 Camiseta", year: "1912", rarity: "normal", text: "1912" },
+      { name: "Escudo 1921", year: "1921", rarity: "holografico", text: "RSG 1921" },
+      { name: "Escudo 1931", year: "1931", rarity: "normal", text: "SG 1931" },
+      { name: "Escudo 1940", year: "1940", rarity: "normal", text: "SG 1940" },
+      { name: "Escudo 1943", year: "1943", rarity: "normal", text: "RG 1943" },
+      { name: "Escudo 1950", year: "1950", rarity: "plata", text: "RG 1950" },
+      { name: "Escudo 1966", year: "1966", rarity: "normal", text: "RSG 1966" },
+      { name: "Escudo 1978", year: "1978", rarity: "oro", text: "RSG 1978" }
+    ].forEach((c, idx) => {
       addSticker({
-        id: 27 + idx,
-        section: "Plantilla Actual",
-        title: p.name,
-        subtitle: p.pos === "ENTRENADOR" ? "Primer Entrenador" : `${p.pos} • Dorsal #${p.dorsal}`,
-        rarity: p.rarity,
-        description: p.pos === "ENTRENADOR"
-          ? "Técnico del primer equipo del Real Sporting de Gijón."
-          : `Jugador de la primera plantilla del Real Sporting de Gijón (${p.pos}).`,
+        id: 10 + idx,
+        section: "Escudos Históricos",
+        title: c.name,
+        subtitle: c.year,
+        rarity: c.rarity,
+        description: `Escudo histórico del club utilizado en el año ${c.year}.`,
         orientation: "portrait",
-        visualType: "person",
-        personData: { pos: p.pos, dorsal: p.dorsal }
+        visualType: "crest",
+        crestData: c
       });
     });
 
-    // 50 - 65: Páginas 8 y 9 - 16 Grandes Gestas en orden cronológico (8 y 8)
+    // 19 - 27: Página 3 - 9 Entrenadores Históricos (3x3 verticales)
     [
-      { name: "Fundación del Sporting Gijonés", year: "1905", rarity: "oro" },
+      { name: "Amadeo Sánchez", year: "Entrenador Histórico", rarity: "holografico" },
+      { name: "Barrio", year: "Entrenador Histórico", rarity: "normal" },
+      { name: "Molinuevo", year: "Entrenador Histórico", rarity: "plata" },
+      { name: "Carriega", year: "Entrenador Histórico", rarity: "normal" },
+      { name: "Miera", year: "Entrenador Histórico", rarity: "holografico" },
+      { name: "Novoa", year: "Entrenador Histórico", rarity: "oro" },
+      { name: "Ciriaco", year: "Entrenador Histórico", rarity: "normal" },
+      { name: "Manolo Preciado", year: "Entrenador Histórico", rarity: "oro" },
+      { name: "Abelardo", year: "Entrenador Histórico", rarity: "plata" }
+    ].forEach((m, idx) => {
+      addSticker({
+        id: 19 + idx,
+        section: "Entrenadores Históricos",
+        title: m.name,
+        subtitle: m.year,
+        rarity: m.rarity,
+        description: "Técnico inolvidable en los banquillos del Real Sporting de Gijón.",
+        orientation: "portrait",
+        visualType: "person",
+        personData: { pos: "ENTRENADOR", dorsal: "DT" }
+      });
+    });
+
+    // 28 - 43: Páginas 4 y 5 - 16 Grandes Gestas en orden cronológico (8 y 8 horizontales)
+    [
+      { name: "Primera Foto Oficial", year: "1905", rarity: "oro" },
       { name: "Primer Ascenso a Primera", year: "1944", rarity: "oro" },
-      { name: "Ascenso a Primera (100 goles)", year: "1951", rarity: "plata" },
-      { name: "Ascenso a Primera", year: "1957", rarity: "plata" },
-      { name: "Ascenso a Primera (Carriega)", year: "1970", rarity: "oro" },
-      { name: "Ascenso a Primera", year: "1977", rarity: "oro" },
-      { name: "EuroSporting (Debut en la UEFA)", year: "1978", rarity: "holografico" },
-      { name: "Subcampeones de Liga", year: "1978-79", rarity: "holografico" },
-      { name: "Final Copa del Rey (Madrid)", year: "1981", rarity: "oro" },
-      { name: "Final Copa del Rey (Valladolid)", year: "1982", rarity: "oro" },
-      { name: "Quini: 5 Trofeos Pichichi", year: "1974-1982", rarity: "holografico" },
-      { name: "Ablanedo II: 3 Trofeos Zamora", year: "1985-1990", rarity: "oro" },
-      { name: "Villa mandando callar en el Tartiere", year: "2001", rarity: "oro" },
-      { name: "Ascenso con Manolo Preciado", year: "2008", rarity: "holografico" },
-      { name: "0-1 en el Santiago Bernabéu", year: "2011", rarity: "oro" },
-      { name: "El Ascenso de los Guajes", year: "2015", rarity: "holografico" }
+      { name: "Segundo Ascenso a Primera", year: "1951", rarity: "plata" },
+      { name: "Tercer Ascenso a Primera", year: "1957", rarity: "plata" },
+      { name: "Cuarto Ascenso a Primera", year: "1970", rarity: "plata" },
+      { name: "Quinto Ascenso a Primera", year: "1977", rarity: "plata" },
+      { name: "EuroSporting (Debut UEFA)", year: "1978", rarity: "normal" },
+      { name: "Subcampeonato de Liga", year: "1978-1979", rarity: "holografico" },
+      { name: "Final Copa del Rey 1981", year: "1981", rarity: "holografico" },
+      { name: "Final Copa del Rey 1982", year: "1982", rarity: "holografico" },
+      { name: "Quini Pichichi", year: "1974-1982", rarity: "normal" },
+      { name: "Ablanedo Zamora", year: "1985-1990", rarity: "normal" },
+      { name: "Ganar el Derby", year: "2001", rarity: "normal" },
+      { name: "Sexto Ascenso a Primera", year: "2008", rarity: "plata" },
+      { name: "Ganar en el Bernabéu", year: "2011", rarity: "normal" },
+      { name: "Séptimo Ascenso a Primera", year: "2015", rarity: "plata" }
     ].forEach((g, idx) => {
       addSticker({
-        id: 50 + idx,
+        id: 28 + idx,
         section: "Grandes Gestas",
         title: g.name,
         subtitle: g.year,
@@ -746,27 +746,27 @@
       });
     });
 
-    // 66 - 81: Páginas 10 y 11 - Sporting en la UEFA (Pág 10: 8 [4x2], Pág 11: 8 [4x2])
+    // 44 - 59: Páginas 6 y 7 - Sporting en la UEFA / EuroSporting (8 y 8 horizontales)
     [
-      { name: "Estreno Europeo vs Torino", year: "1978", rarity: "oro" },
       { name: "Sporting 3 - 0 Torino", year: "13/09/1978", rarity: "holografico" },
-      { name: "Vuelta en el Comunale de Turín", year: "27/09/1978", rarity: "plata" },
-      { name: "Eliminatoria vs Estrella Roja", year: "1978", rarity: "plata" },
-      { name: "Noche de Gala vs PSV Eindhoven", year: "1979", rarity: "oro" },
-      { name: "Visita al Philips Stadion", year: "1979", rarity: "normal" },
-      { name: "Duelo frente al Bohemians Praga", year: "1980", rarity: "plata" },
-      { name: "Visita al FC Köln", year: "1985", rarity: "plata" },
-      { name: "Sporting 1 - 0 AC Milan", year: "16/09/1987", rarity: "holografico" },
-      { name: "Eliminatoria en San Siro", year: "30/09/1987", rarity: "oro" },
-      { name: "Ida vs Partizán de Belgrado", year: "1991", rarity: "plata" },
-      { name: "Prórroga y Penaltis en Estambul", year: "02/10/1991", rarity: "oro" },
-      { name: "Sporting 2 - 2 Steaua Bucarest", year: "23/10/1991", rarity: "plata" },
-      { name: "Despedida Europea en Bucarest", year: "06/11/1991", rarity: "oro" },
-      { name: "Marea Rojiblanca en Turín", year: "1978", rarity: "plata" },
-      { name: "El Molinón Vestido de Europa", year: "1987", rarity: "oro" }
+      { name: "Torino - Sporting", year: "27/09/1978", rarity: "holografico" },
+      { name: "Sporting - Estrella Roja", year: "1978", rarity: "normal" },
+      { name: "Estrella Roja - Sporting", year: "1978", rarity: "normal" },
+      { name: "Sporting - PSV Eindhoven", year: "1979", rarity: "normal" },
+      { name: "PSV Eindhoven - Sporting", year: "1979", rarity: "normal" },
+      { name: "Bohemians Praga - Sporting", year: "1980", rarity: "normal" },
+      { name: "Sporting - Bohemians Praga", year: "1980", rarity: "plata" },
+      { name: "Colonia - Sporting", year: "1985", rarity: "normal" },
+      { name: "Sporting - Colonia", year: "1985", rarity: "normal" },
+      { name: "Sporting 1 - 0 AC Milan", year: "16/09/1987", rarity: "oro" },
+      { name: "AC Milan - Sporting", year: "30/09/1987", rarity: "normal" },
+      { name: "Sporting - Partizán", year: "1991", rarity: "plata" },
+      { name: "Partizán - Sporting", year: "1991", rarity: "normal" },
+      { name: "Sporting - Steaua Bucarest", year: "23/10/1991", rarity: "normal" },
+      { name: "Steaua Bucarest - Sporting", year: "06/11/1991", rarity: "plata" }
     ].forEach((u, idx) => {
       addSticker({
-        id: 66 + idx,
+        id: 44 + idx,
         section: "Sporting en la UEFA",
         title: u.name,
         subtitle: u.year,
@@ -777,7 +777,7 @@
       });
     });
 
-    // 82 - 222: Páginas 12 a 27 - 141 Jugadores +100 Partidos en orden alfabético
+    // 60 - 200: Páginas 8 a 23 - 141 Jugadores +100 Partidos en orden alfabético
     const CENTENARY_PLAYERS_RAW = [
       ["Abel", "Abelardo Díez Tejerina", "1953-01-31", "Boñar (León)", 276, 200, 18589, 77, 1976, 1984, 8, 9, 0],
       ["Abelardo", "Abelardo Fernández Antuña", "1970-04-19", "Gijón (Asturias)", 212, 212, 18939, 16, 1989, 1994, 6, 48, 6],
@@ -933,7 +933,7 @@
       else if (matches >= 155) rarity = "plata";
 
       addSticker({
-        id: 82 + idx,
+        id: 60 + idx,
         section: "Leyendas",
         title: apodo,
         subtitle: `${matches} partidos • ${years}`,
@@ -961,30 +961,82 @@
       });
     });
 
-    // 223 - 240: 2 Hojas Especiales Desbloqueables al completar los 232 cromos base
-    const SPECIAL_END_CARDS = [
-      { name: "Quini Balón de Oro Sportinguista", sub: "Edición Diamante #1", desc: "Tributo eterno al máximo goleador de la historia del Real Sporting." },
-      { name: "Joaquín Capitán Eterno", sub: "Edición Diamante #2", desc: "El jugador con más partidos oficiales de la historia del club (514)." },
-      { name: "Jesús Castro Ángel de la Guarda", sub: "Edición Diamante #3", desc: "Portero legendario e icono de entrega y valentía rojiblanca." },
-      { name: "Enzo Ferrero la Zurda Mágica", sub: "Edición Diamante #4", desc: "El extremo argentino que enamoró a El Molinón en la época dorada." },
-      { name: "Cundi el Lateral de Oro", sub: "Edición Diamante #5", desc: "425 partidos defendiendo con honor la banda izquierda del Sporting." },
-      { name: "Ablanedo II el Gato de Mieres", sub: "Edición Diamante #6", desc: "Tres veces Trofeo Zamora y guardián histórico de la portería gijonesa." },
-      { name: "Tati Valdés Corazón Rojiblanco", sub: "Edición Diamante #7", desc: "Símbolo de la cantera y alma del centro del campo durante 14 temporadas." },
-      { name: "Manolo Preciado Eterno", sub: "Edición Diamante #8", desc: "El entrenador que devolvió la ilusión y el orgullo a toda una ciudad." },
-      { name: "La Mareona Patrimonio Rojiblanco", sub: "Edición Diamante #9", desc: "La mejor afición de España, fiel en Primera, Segunda y en toda Europa." },
-      { name: "Anselmo López Fundador 1905", sub: "Edición Diamante #10", desc: "Primer presidente y fundador del Sporting Gijonés en 1905." },
-      { name: "Ramón Herrera el Tanque", sub: "Edición Diamante #11", desc: "Goleador histórico de los años veinte y referente rojiblanco." },
-      { name: "Maceda Muro de la Selección", sub: "Edición Diamante #12", desc: "Central legendario formado en Mareo e internacional absoluto." },
-      { name: "Mesa el Pulmón de El Molinón", sub: "Edición Diamante #13", desc: "319 partidos de entrega inagotable en el centro del campo." },
-      { name: "Eloy Olaya Talento de Cantera", sub: "Edición Diamante #14", desc: "Internacional español formado en la Escuela de Fútbol de Mareo." },
-      { name: "Juanele el Pichón de Roces", sub: "Edición Diamante #15", desc: "Magia, desborde y orgullo gijonés sobre el césped." },
-      { name: "Lediakhov el Zar de Gijón", sub: "Edición Diamante #16", desc: "Elegancia rusa que dejó una huella imborrable en El Molinón." },
-      { name: "Diego Castro el Mago", sub: "Edición Diamante #17", desc: "Líder ofensivo del regreso y permanencia en Primera División." },
-      { name: "Campeón Coleccionista RSG 1905", sub: "Edición Diamante #18", desc: "Certificado oficial por completar los 232 cromos de la colección base." }
+    // 201 - 232: Páginas 24 a 27 - Plantilla Actual 26/27 (32 cromos)
+    const CURRENT_SQUAD = [
+      { name: "Larcamón", pos: "ENTRENADOR", dorsal: "DT", rarity: "normal" },
+      { name: "Álex Diego", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Arana", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Casas", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Conde", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Corredera", pos: "PLANTILLA", dorsal: "", rarity: "plata" },
+      { name: "Cuenca", pos: "PLANTILLA", dorsal: "", rarity: "plata" },
+      { name: "De la Fuente", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Diego Sánchez", pos: "PLANTILLA", dorsal: "", rarity: "holografico" },
+      { name: "Duñabeitia", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Ferrari", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Ferreres", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Gaspar", pos: "PLANTILLA", dorsal: "", rarity: "oro" },
+      { name: "Gelabert", pos: "PLANTILLA", dorsal: "", rarity: "plata" },
+      { name: "Guillamón", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Gularte", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Iker Martínez", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Iosifov", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Jorge Sáenz", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Loum", pos: "PLANTILLA", dorsal: "", rarity: "plata" },
+      { name: "Manu Rodríguez", pos: "PLANTILLA", dorsal: "", rarity: "plata" },
+      { name: "Matabuena", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Nacho Martín", pos: "PLANTILLA", dorsal: "", rarity: "holografico" },
+      { name: "Otero", pos: "PLANTILLA", dorsal: "", rarity: "plata" },
+      { name: "Pablo García", pos: "PLANTILLA", dorsal: "", rarity: "holografico" },
+      { name: "Pablo Vázquez", pos: "PLANTILLA", dorsal: "", rarity: "plata" },
+      { name: "Prendes", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Rosas", pos: "PLANTILLA", dorsal: "", rarity: "holografico" },
+      { name: "Rubio", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Sarco", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Vega", pos: "PLANTILLA", dorsal: "", rarity: "normal" },
+      { name: "Yáñez", pos: "PLANTILLA", dorsal: "", rarity: "plata" }
     ];
+    CURRENT_SQUAD.forEach((p, idx) => {
+      addSticker({
+        id: 201 + idx,
+        section: "Plantilla Actual",
+        title: p.name,
+        subtitle: p.pos === "ENTRENADOR" ? "Primer Entrenador" : "Temporada 26/27",
+        rarity: p.rarity,
+        description: p.pos === "ENTRENADOR"
+          ? "Técnico del primer equipo del Real Sporting de Gijón."
+          : "Jugador de la plantilla 26/27 del Real Sporting de Gijón.",
+        orientation: "portrait",
+        visualType: "person",
+        personData: { pos: p.pos, dorsal: p.dorsal }
+      });
+    });
+
+    // 233 - 250: 2 Hojas Especiales Desbloqueables al completar los 232 cromos base
+    const SPECIAL_END_CARDS = [
+      { name: "Quini • Diamante", sub: "Leyenda Eterna", desc: "Edición Diamante conmemorativa del máximo goleador histórico del Sporting." },
+      { name: "Joaquín • Diamante", sub: "646 Partidos", desc: "Edición Diamante en homenaje al jugador con más partidos en la historia del club." },
+      { name: "Castro • Diamante", sub: "Portero Mítico", desc: "Edición Diamante dedicada al eterno guardameta Jesús Castro." },
+      { name: "Ablanedo II • Diamante", sub: "3× Zamora", desc: "Edición Diamante por sus tres Trofeos Zamora defendiendo la portería rojiblanca." },
+      { name: "Jiménez • Diamante", sub: "534 Partidos", desc: "Edición Diamante para el gran capitán Manuel Enrique Jiménez." },
+      { name: "Mesa • Diamante", sub: "443 Partidos", desc: "Edición Diamante en honor a Manuel Mesa." },
+      { name: "Cundi • Diamante", sub: "406 Partidos", desc: "Edición Diamante para el histórico lateral rojiblanco." },
+      { name: "Ferrero • Diamante", sub: "Extremo Legendario", desc: "Edición Diamante conmemorativa de Enzo Ferrero." },
+      { name: "Maceda • Diamante", sub: "Central de Época", desc: "Edición Diamante en homenaje a Antonio Maceda." },
+      { name: "El Molinón 1908", sub: "Templo Rojiblanco", desc: "Edición Diamante del estadio más antiguo del fútbol profesional español." },
+      { name: "EuroSporting 1978", sub: "Gesta Europea", desc: "Edición Diamante del debut en la Copa de la UEFA." },
+      { name: "Sporting 1-0 AC Milan", sub: "Noche Mágica", desc: "Edición Diamante de la histórica victoria en El Molinón ante el Milan." },
+      { name: "Subcampeonato 78/79", sub: "Edad de Oro", desc: "Edición Diamante del mejor Sporting en Primera División." },
+      { name: "Final Copa 1981", sub: "Finalista", desc: "Edición Diamante del camino a la final de Copa del Rey de 1981." },
+      { name: "Final Copa 1982", sub: "Finalista", desc: "Edición Diamante de la segunda final consecutiva de Copa del Rey." },
+      { name: "La Mareona • Diamante", sub: "Afición Fiel", desc: "Edición Diamante dedicada a la mejor afición del mundo." },
+      { name: "Escudo 1905", sub: "Orígenes", desc: "Edición Diamante de los orígenes del Real Sporting de Gijón." },
+      { name: "Coleccionista 100%", sub: "Álbum Completo", desc: "Premio especial por completar los 232 cromos oficiales del álbum." }
+    ];
+
     SPECIAL_END_CARDS.forEach((sp, idx) => {
       addSticker({
-        id: 223 + idx,
+        id: 233 + idx,
         section: "Especiales",
         title: sp.name,
         subtitle: sp.sub,
@@ -997,6 +1049,15 @@
 
     const TOTAL_BASE_STICKERS = 232;
     const GITHUB_EXACT_FILES = {
+      1: "1_cromo_escudo_1997.png",
+      2: "2_cromo_escudo_1997.png",
+      3: "3_cromo_escudo_1997.png",
+      4: "4_cromo_escudo_1997.png",
+      5: "5_cromo_escudo_1997.png",
+      6: "6_cromo_escudo_1997.png",
+      7: "7_cromo_escudo_1997.png",
+      8: "8_cromo_escudo_1997.png",
+      9: "9_cromo_escudo_1997.png",
       10: "10_cromo_escudo_1912.png",
       11: "11_cromo_escudo_1912_camiseta.png",
       12: "12_cromo_escudo_1921_holo.png",
@@ -1006,163 +1067,220 @@
       16: "16_cromo_escudo_1950_plata.png",
       17: "17_cromo_escudo_1966.png",
       18: "18_cromo_escudo_1978_oro.png",
-      66: "66_cromo_sporting_torino_holo.png",
-      67: "67_cromo_torino_sporting_holo.png",
-      68: "68_cromo_sporting_estrella_roja.png",
-      69: "69_cromo_estrella_roja_sporting.png",
-      70: "70_cromo_sporting_psv.png",
-      71: "71_cromo_psv_sporting.png",
-      72: "72_cromo_bohemians_sporting.png",
-      73: "73_cromo_sporting_bohemians_plata.png",
-      74: "74_cromo_colonia_sporting.png",
-      75: "75_cromo_sporting_colonia.png",
-      76: "76_cromo_sporting_milan_oro.png",
-      77: "77_cromo_milan_sporting.png",
-      78: "78_cromo_sporting_partizan_plata.png",
-      79: "79_cromo_partizan_sporting.png",
-      80: "80_cromo_sporting_steaua.png",
-      81: "81_cromo_steaua_sporting_plata.png",
-      82: "82_cromo_sporting_abel_plata.png",
-      83: "83_cromo_sporting_abelardo_plata.png",
-      84: "84_cromo_sporting_ablanedo_i_plata.png",
-      85: "85_cromo_sporting_ablanedo_ii_oro.png",
-      86: "86_cromo_sporting_aitor_garcia.png",
-      87: "87_cromo_sporting_alberto.png",
-      88: "88_cromo_sporting_alcazar.png",
-      89: "89_cromo_sporting_alonso_plata.png",
-      90: "90_cromo_sporting_altisent_plata.png",
-      91: "91_cromo_sporting_amengual.png",
-      92: "92_cromo_sporting_arturo.png",
-      93: "93_cromo_sporting_avelino.png",
-      94: "94_cromo_sporting_babin.png",
-      95: "95_cromo_sporting_barral_plata.png",
-      96: "96_cromo_sporting_bernardo.png",
-      97: "97_cromo_sporting_biempica_plata.png",
-      98: "98_cromo_sporting_bilic_plata.png",
-      99: "99_cromo_sporting_cabal.png",
-      100: "100_cromo_sporting_calleja.png",
-      101: "101_cromo_sporting_campuzano.png",
-      102: "102_cromo_sporting_canella_holo.png",
-      103: "103_cromo_sporting_carlos_castro.png",
-      104: "104_cromo_sporting_carmelo.png",
-      105: "105_cromo_sporting_carmona_holo.png",
-      106: "106_cromo_sporting_castaner.png",
-      107: "107_cromo_sporting_castro_oro.png",
-      108: "108_cromo_sporting_castulo.png",
-      109: "109_cromo_sporting_cervigon_plata.png",
-      110: "110_cromo_sporting_cheryshev.png",
-      111: "111_cromo_sporting_cholo_dindurra_plata.png",
-      112: "112_cromo_sporting_churruca_holo.png",
-      113: "113_cromo_sporting_ciriaco_holo.png",
-      114: "114_cromo_sporting_cote.png",
-      115: "115_cromo_sporting_cuellar_plata.png",
-      116: "116_cromo_sporting_cundi_holo.png",
-      117: "117_cromo_sporting_dani_borreguero.png",
-      118: "118_cromo_sporting_david.png",
-      119: "119_cromo_sporting_david_cano.png",
-      120: "120_cromo_sporting_de_las_cuevas.png",
-      121: "121_cromo_sporting_diego_castro.png",
-      122: "122_cromo_sporting_diego_sanchez.png",
-      123: "123_cromo_sporting_djurdjevic_plata.png",
-      124: "124_cromo_sporting_dorado.png",
-      125: "125_cromo_sporting_doria_plata.png",
-      126: "126_cromo_sporting_echevarria.png",
-      127: "127_cromo_sporting_eloy_plata.png",
-      128: "128_cromo_sporting_emilio.png",
-      129: "129_cromo_sporting_erana_plata.png",
-      130: "130_cromo_sporting_espinosa_plata.png",
-      131: "131_cromo_sporting_esteban_plata.png",
-      132: "132_cromo_sporting_fabian.png",
-      133: "133_cromo_sporting_fanjul.png",
-      134: "134_cromo_sporting_ferrero_holo.png",
-      135: "135_cromo_sporting_florin.png",
-      136: "136_cromo_sporting_gaspar_plata.png",
-      137: "137_cromo_sporting_gerardo.png",
-      138: "138_cromo_sporting_german.png",
-      139: "139_cromo_sporting_herrero_i.png",
-      140: "140_cromo_sporting_herrero_ii.png",
-      141: "141_cromo_sporting_isma.png",
-      142: "142_cromo_sporting_isma_lopez.png",
-      143: "143_cromo_sporting_iv\u00a0n_hernandez.png",
-      144: "144_cromo_sporting_jaime.png",
-      145: "145_cromo_sporting_javi_fuego_plata.png",
-      146: "146_cromo_sporting_jimenez_oro.png",
-      147: "147_cromo_sporting_joaquin_oro.png",
-      148: "148_cromo_sporting_joaquin_villa.png",
-      149: "149_cromo_sporting_jony.png",
-      150: "150_cromo_sporting_jorge.png",
-      151: "151_cromo_sporting_jose_manuel_holo.png",
-      152: "152_cromo_sporting_juan_plata.png",
-      153: "153_cromo_sporting_juan_pablo.png",
-      154: "154_cromo_sporting_juanele.png",
-      155: "155_cromo_sporting_juanma.png",
-      156: "156_cromo_sporting_ladreda.png",
-      157: "157_cromo_sporting_lediakhov_plata.png",
-      158: "158_cromo_sporting_lora_plata.png",
-      159: "159_cromo_sporting_lozano.png",
-      160: "160_cromo_sporting_luis_hernandez.png",
-      161: "161_cromo_sporting_luis_moran.png",
-      162: "162_cromo_sporting_luis_sierra.png",
-      163: "163_cromo_sporting_luisin.png",
-      164: "164_cromo_sporting_maceda_holo.png",
-      165: "165_cromo_sporting_manjarin.png",
-      166: "166_cromo_sporting_marino_plata.png",
-      167: "167_cromo_sporting_mario_cotelo.png",
-      168: "168_cromo_sporting_medina_holo.png",
-      169: "169_cromo_sporting_megido.png",
-      170: "170_cromo_sporting_mesa.png",
-      171: "171_cromo_sporting_michel.png",
-      172: "172_cromo_sporting_mingo.png",
-      173: "173_cromo_sporting_molinucu_holo.png",
-      174: "174_cromo_sporting_monchu.png",
-      175: "175_cromo_sporting_montes_plata.png",
-      176: "176_cromo_sporting_muniz.png",
-      177: "177_cromo_sporting_nacho_cases.png",
-      178: "178_cromo_sporting_nacho_martin.png",
-      179: "179_cromo_sporting_nacho_mendez_plata.png",
-      180: "180_cromo_sporting_nani.png",
-      181: "181_cromo_sporting_ortiz_holo.png",
-      182: "182_cromo_sporting_oscar.png",
-      183: "183_cromo_sporting_otero.png",
-      184: "184_cromo_sporting_pablo_plata.png",
-      185: "185_cromo_sporting_pablo_alvarez.png",
-      186: "186_cromo_sporting_pablo_garcia.png",
-      187: "187_cromo_sporting_pablo_perez.png",
-      188: "188_cromo_sporting_pascual.png",
-      189: "189_cromo_sporting_pedro_diaz.png",
-      190: "190_cromo_sporting_pellicer.png",
-      191: "191_cromo_sporting_pena.png",
-      192: "192_cromo_sporting_pin_plata.png",
-      193: "193_cromo_sporting_pio.png",
-      194: "194_cromo_sporting_pocholo_plata.png",
-      195: "195_cromo_sporting_prendes.png",
-      196: "196_cromo_sporting_puente_plata.png",
-      197: "197_cromo_sporting_queipo.png",
-      198: "198_cromo_sporting_quini_oro.png",
-      199: "199_cromo_sporting_quiros.png",
-      200: "200_cromo_sporting_redondo_holo.png",
-      201: "201_cromo_sporting_rivero.png",
-      202: "202_cromo_sporting_roberto_plata.png",
-      203: "203_cromo_sporting_rosas_plata.png",
-      204: "204_cromo_sporting_ruben_suarez.png",
-      205: "205_cromo_sporting_sanchez_holo.png",
-      206: "206_cromo_sporting_sastre_holo.png",
-      207: "207_cromo_sporting_sergio_alvarez.png",
-      208: "208_cromo_sporting_sion_plata.png",
-      209: "209_cromo_sporting_sion_i.png",
-      210: "210_cromo_sporting_sion_iii.png",
-      211: "211_cromo_sporting_solabarrieta.png",
-      212: "212_cromo_sporting_tamayo_holo.png",
-      213: "213_cromo_sporting_tati_plata.png",
-      214: "214_cromo_sporting_tom\u00a0s.png",
-      215: "215_cromo_sporting_tronchin.png",
-      216: "216_cromo_sporting_uria_plata.png",
-      217: "217_cromo_sporting_uribe.png",
-      218: "218_cromo_sporting_valdes_holo.png",
-      219: "219_cromo_sporting_valencia.png",
-      220: "220_cromo_sporting_velasco.png",
-      221: "221_cromo_sporting_yanez.png",
-      222: "222_cromo_sporting_zurdi.png"
+      19: "19_cromo_sporting_amadeo_sanchez_holo.png",
+      20: "20_cromo_sporting_barrio.png",
+      21: "21_cromo_sporting_molinuevo_plata.png",
+      22: "22_cromo_sporting_carriega.png",
+      23: "23_cromo_sporting_miera_holo.png",
+      24: "24_cromo_sporting_novoa_oro.png",
+      25: "25_cromo_sporting_ciriaco.png",
+      26: "26_cromo_sporting_preciado_oro.png",
+      27: "27_cromo_sporting_abelardo_plata.png",
+      28: "28_cromo_primera_foto_oro.png",
+      29: "29_cromo_primer_ascenso_1944_oro.png",
+      30: "30_cromo_segundo_ascenso_1951_plata.png",
+      31: "31_cromo_tercer_ascenso_1957_plata.png",
+      32: "32_cromo_cuarto_ascenso_1970_plata.png",
+      33: "33_cromo_quinto_ascenso_1977_plata.png",
+      34: "34_cromo_eurosporting.png",
+      35: "35_cromo_subcampeonato_1978-1979_holo.png",
+      36: "36_cromo_final_copa_del_rey_1981_holo.png",
+      37: "37_cromo_final_copa_del_rey_1982_holo.png",
+      38: "38_cromo_quini_pichichi.png",
+      39: "39_cromo_ablanedo_zamora.png",
+      40: "40_cromo_ganar_el_derby.png",
+      41: "41_cromo_sexto_ascenso_2008_plata.png",
+      42: "42_cromo_ganar_en_el_bernabeu.png",
+      43: "43_cromo_septimo_ascenso_2015_plata.png",
+      44: "44_cromo_sporting_torino_holo.png",
+      45: "45_cromo_torino_sporting_holo.png",
+      46: "46_cromo_sporting_estrella_roja.png",
+      47: "47_cromo_estrella_roja_sporting.png",
+      48: "48_cromo_sporting_psv.png",
+      49: "49_cromo_psv_sporting.png",
+      50: "50_cromo_bohemians_sporting.png",
+      51: "51_cromo_sporting_bohemians_plata.png",
+      52: "52_cromo_colonia_sporting.png",
+      53: "53_cromo_sporting_colonia.png",
+      54: "54_cromo_sporting_milan_oro.png",
+      55: "55_cromo_milan_sporting.png",
+      56: "56_cromo_sporting_partizan_plata.png",
+      57: "57_cromo_partizan_sporting.png",
+      58: "58_cromo_sporting_steaua.png",
+      59: "59_cromo_steaua_sporting_plata.png",
+      60: "60_cromo_sporting_abel_plata.png",
+      61: "61_cromo_sporting_abelardo_plata.png",
+      62: "62_cromo_sporting_ablanedo_i_plata.png",
+      63: "63_cromo_sporting_ablanedo_ii_oro.png",
+      64: "64_cromo_sporting_aitor_garcía.png",
+      65: "65_cromo_sporting_alberto.png",
+      66: "66_cromo_sporting_alcázar.png",
+      67: "67_cromo_sporting_alonso_plata.png",
+      68: "68_cromo_sporting_altisent_plata.png",
+      69: "69_cromo_sporting_amengual.png",
+      70: "70_cromo_sporting_arturo.png",
+      71: "71_cromo_sporting_avelino.png",
+      72: "72_cromo_sporting_babin.png",
+      73: "73_cromo_sporting_barral_plata.png",
+      74: "74_cromo_sporting_bernardo.png",
+      75: "75_cromo_sporting_biempica_plata.png",
+      76: "76_cromo_sporting_bilic_plata.png",
+      77: "77_cromo_sporting_cabal.png",
+      78: "78_cromo_sporting_calleja.png",
+      79: "79_cromo_sporting_campuzano.png",
+      80: "80_cromo_sporting_canella_holo.png",
+      81: "81_cromo_sporting_carlos_castro.png",
+      82: "82_cromo_sporting_carmelo.png",
+      83: "83_cromo_sporting_carmona_holo.png",
+      84: "84_cromo_sporting_castañer.png",
+      85: "85_cromo_sporting_castro_oro.png",
+      86: "86_cromo_sporting_cástulo.png",
+      87: "87_cromo_sporting_cervigón_plata.png",
+      88: "88_cromo_sporting_cheryshev.png",
+      89: "89_cromo_sporting_cholo_dindurra_plata.png",
+      90: "90_cromo_sporting_churruca_holo.png",
+      91: "91_cromo_sporting_ciriaco_holo.png",
+      92: "92_cromo_sporting_cote.png",
+      93: "93_cromo_sporting_cuéllar_plata.png",
+      94: "94_cromo_sporting_cundi_holo.png",
+      95: "95_cromo_sporting_dani_borreguero.png",
+      96: "96_cromo_sporting_david.png",
+      97: "97_cromo_sporting_david_cano.png",
+      98: "98_cromo_sporting_de_las_cuevas.png",
+      99: "99_cromo_sporting_diego_castro.png",
+      100: "100_cromo_sporting_diego_sánchez.png",
+      101: "101_cromo_sporting_djurdjevic_plata.png",
+      102: "102_cromo_sporting_dorado.png",
+      103: "103_cromo_sporting_doria_plata.png",
+      104: "104_cromo_sporting_echevarría.png",
+      105: "105_cromo_sporting_eloy_plata.png",
+      106: "106_cromo_sporting_emilio.png",
+      107: "107_cromo_sporting_eraña_plata.png",
+      108: "108_cromo_sporting_espinosa_plata.png",
+      109: "109_cromo_sporting_esteban_plata.png",
+      110: "110_cromo_sporting_fabián.png",
+      111: "111_cromo_sporting_fanjul.png",
+      112: "112_cromo_sporting_ferrero_holo.png",
+      113: "113_cromo_sporting_florín.png",
+      114: "114_cromo_sporting_gaspar_plata.png",
+      115: "115_cromo_sporting_gerardo.png",
+      116: "116_cromo_sporting_germán.png",
+      117: "117_cromo_sporting_herrero_i.png",
+      118: "118_cromo_sporting_herrero_ii.png",
+      119: "119_cromo_sporting_isma.png",
+      120: "120_cromo_sporting_isma_lópez.png",
+      121: "121_cromo_sporting_iván_hernández.png",
+      122: "122_cromo_sporting_jaime.png",
+      123: "123_cromo_sporting_javi_fuego_plata.png",
+      124: "124_cromo_sporting_jiménez_oro.png",
+      125: "125_cromo_sporting_joaquín_oro.png",
+      126: "126_cromo_sporting_joaquín_villa.png",
+      127: "127_cromo_sporting_jony.png",
+      128: "128_cromo_sporting_jorge.png",
+      129: "129_cromo_sporting_josé_manuel_holo.png",
+      130: "130_cromo_sporting_juan_plata.png",
+      131: "131_cromo_sporting_juan_pablo.png",
+      132: "132_cromo_sporting_juanele.png",
+      133: "133_cromo_sporting_juanma.png",
+      134: "134_cromo_sporting_ladreda.png",
+      135: "135_cromo_sporting_lediakhov_plata.png",
+      136: "136_cromo_sporting_lora_plata.png",
+      137: "137_cromo_sporting_lozano.png",
+      138: "138_cromo_sporting_luis_hernández.png",
+      139: "139_cromo_sporting_luis_morán.png",
+      140: "140_cromo_sporting_luis_sierra.png",
+      141: "141_cromo_sporting_luisín.png",
+      142: "142_cromo_sporting_maceda_holo.png",
+      143: "143_cromo_sporting_manjarín.png",
+      144: "144_cromo_sporting_mariño_plata.png",
+      145: "145_cromo_sporting_mario_cotelo.png",
+      146: "146_cromo_sporting_medina_holo.png",
+      147: "147_cromo_sporting_megido.png",
+      148: "148_cromo_sporting_mesa.png",
+      149: "149_cromo_sporting_míchel.png",
+      150: "150_cromo_sporting_mingo.png",
+      151: "151_cromo_sporting_molinucu_holo.png",
+      152: "152_cromo_sporting_monchu.png",
+      153: "153_cromo_sporting_montes_plata.png",
+      154: "154_cromo_sporting_muñiz.png",
+      155: "155_cromo_sporting_nacho_cases.png",
+      156: "156_cromo_sporting_nacho_martín.png",
+      157: "157_cromo_sporting_nacho_méndez_plata.png",
+      158: "158_cromo_sporting_nani.png",
+      159: "159_cromo_sporting_ortiz_holo.png",
+      160: "160_cromo_sporting_óscar.png",
+      161: "161_cromo_sporting_otero.png",
+      162: "162_cromo_sporting_pablo_plata.png",
+      163: "163_cromo_sporting_pablo_álvarez.png",
+      164: "164_cromo_sporting_pablo_garcía.png",
+      165: "165_cromo_sporting_pablo_pérez.png",
+      166: "166_cromo_sporting_pascual.png",
+      167: "167_cromo_sporting_pedro_díaz.png",
+      168: "168_cromo_sporting_pellicer.png",
+      169: "169_cromo_sporting_pena.png",
+      170: "170_cromo_sporting_pin_plata.png",
+      171: "171_cromo_sporting_pío.png",
+      172: "172_cromo_sporting_pocholo_plata.png",
+      173: "173_cromo_sporting_prendes.png",
+      174: "174_cromo_sporting_puente_plata.png",
+      175: "175_cromo_sporting_queipo.png",
+      176: "176_cromo_sporting_quini_oro.png",
+      177: "177_cromo_sporting_quirós.png",
+      178: "178_cromo_sporting_redondo_holo.png",
+      179: "179_cromo_sporting_rivero.png",
+      180: "180_cromo_sporting_roberto_plata.png",
+      181: "181_cromo_sporting_rosas_plata.png",
+      182: "182_cromo_sporting_rubén_suárez.png",
+      183: "183_cromo_sporting_sánchez_holo.png",
+      184: "184_cromo_sporting_sastre_holo.png",
+      185: "185_cromo_sporting_sergio_álvarez.png",
+      186: "186_cromo_sporting_sión_plata.png",
+      187: "187_cromo_sporting_sión_i.png",
+      188: "188_cromo_sporting_sión_iii.png",
+      189: "189_cromo_sporting_solabarrieta.png",
+      190: "190_cromo_sporting_tamayo_holo.png",
+      191: "191_cromo_sporting_tati_plata.png",
+      192: "192_cromo_sporting_tomás.png",
+      193: "193_cromo_sporting_tronchín.png",
+      194: "194_cromo_sporting_uría_plata.png",
+      195: "195_cromo_sporting_uribe.png",
+      196: "196_cromo_sporting_valdés_holo.png",
+      197: "197_cromo_sporting_valencia.png",
+      198: "198_cromo_sporting_velasco.png",
+      199: "199_cromo_sporting_yáñez.png",
+      200: "200_cromo_sporting_zurdi.png",
+      201: "201_cromo_sporting_larcamón.png",
+      202: "202_cromo_sporting_álex_diego.png",
+      203: "203_cromo_sporting_arana.png",
+      204: "204_cromo_sporting_casas.png",
+      205: "205_cromo_sporting_conde.png",
+      206: "206_cromo_sporting_corredera_plata.png",
+      207: "207_cromo_sporting_cuenca_plata.png",
+      208: "208_cromo_sporting_de_la_fuente.png",
+      209: "209_cromo_sporting_diego_sánchez_holo.png",
+      210: "210_cromo_sporting_duñabeitia.png",
+      211: "211_cromo_sporting_ferrari.png",
+      212: "212_cromo_sporting_ferreres.png",
+      213: "213_cromo_sporting_gaspar_oro.png",
+      214: "214_cromo_sporting_gelabert_plata.png",
+      215: "215_cromo_sporting_guillamón.png",
+      216: "216_cromo_sporting_gularte.png",
+      217: "217_cromo_sporting_iker_martínez.png",
+      218: "218_cromo_sporting_iosifov.png",
+      219: "219_cromo_sporting_jorge_sáenz.png",
+      220: "220_cromo_sporting_loum_plata.png",
+      221: "221_cromo_sporting_manu_rodríguez_plata.png",
+      222: "222_cromo_sporting_matabuena.png",
+      223: "223_cromo_sporting_nacho_martín_holo.png",
+      224: "224_cromo_sporting_otero_plata.png",
+      225: "225_cromo_sporting_pablo_garcía_holo.png",
+      226: "226_cromo_sporting_pablo_váquez_plata.png",
+      227: "227_cromo_sporting_prendes.png",
+      228: "228_cromo_sporting_rosas_holo.png",
+      229: "229_cromo_sporting_rubio.png",
+      230: "230_cromo_sporting_sarco.png",
+      231: "231_cromo_sporting_vega.png",
+      232: "232_cromo_sporting_yáñez_plata.png"
     };
 
     let githubFileIndex = {};
@@ -1221,44 +1339,44 @@
 
     function buildAlbumPages() {
       const pages = [
-        { pageNum: 1, title: "Escudo Actual", layout: "puzzle-3x3", ids: [18, 19, 20, 21, 22, 23, 24, 25, 26] },
-        { pageNum: 2, title: "Escudos Históricos", layout: "grid-3x3", ids: [9, 10, 11, 12, 13, 14, 15, 16, 17] },
-        { pageNum: 3, title: "Entrenadores Históricos", layout: "grid-3x3", ids: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
-        { pageNum: 4, title: "Grandes Gestas", layout: "grid-2x4-land", ids: [50, 51, 52, 53, 54, 55, 56, 57] },
-        { pageNum: 5, title: "Grandes Gestas", layout: "grid-2x4-land", ids: [58, 59, 60, 61, 62, 63, 64, 65] },
-        { pageNum: 6, title: "Sporting en la UEFA", layout: "grid-2x4-land", ids: [66, 67, 68, 69, 70, 71, 72, 73] },
-        { pageNum: 7, title: "Sporting en la UEFA", layout: "grid-2x4-land", ids: [74, 75, 76, 77, 78, 79, 80, 81] },
-        { pageNum: 8, title: "Leyendas", layout: "centenary-cover", ids: [82, 83, 84, 85, 86, 87] }
+        { pageNum: 1, title: "Escudo Actual", layout: "puzzle-3x3", ids: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+        { pageNum: 2, title: "Escudos Históricos", layout: "grid-3x3", ids: [10, 11, 12, 13, 14, 15, 16, 17, 18] },
+        { pageNum: 3, title: "Entrenadores Históricos", layout: "grid-3x3", ids: [19, 20, 21, 22, 23, 24, 25, 26, 27] },
+        { pageNum: 4, title: "Grandes Gestas", layout: "grid-2x4-land", ids: [28, 29, 30, 31, 32, 33, 34, 35] },
+        { pageNum: 5, title: "Grandes Gestas", layout: "grid-2x4-land", ids: [36, 37, 38, 39, 40, 41, 42, 43] },
+        { pageNum: 6, title: "Sporting en la UEFA", layout: "grid-2x4-land", ids: [44, 45, 46, 47, 48, 49, 50, 51] },
+        { pageNum: 7, title: "Sporting en la UEFA", layout: "grid-2x4-land", ids: [52, 53, 54, 55, 56, 57, 58, 59] },
+        { pageNum: 8, title: "Leyendas", layout: "centenary-cover", ids: [60, 61, 62, 63, 64, 65] }
       ];
 
-      let nextId = 88;
+      let nextId = 66;
       for (let p = 9; p <= 23; p++) {
         const ids = [];
-        for (let k = 0; k < 9 && nextId <= 222; k++) {
+        for (let k = 0; k < 9 && nextId <= 200; k++) {
           ids.push(nextId++);
         }
         pages.push({ pageNum: p, title: "Leyendas", layout: "grid-3x3", ids });
       }
 
       pages.push(
-        { pageNum: 24, title: "Plantilla Actual", layout: "squad-cover", ids: [27, 28, 29, 30, 31, 32, 33] },
-        { pageNum: 25, title: "Plantilla Actual", layout: "squad-cover-right", ids: [34, 35, 36, 37, 38, 39, 40] },
-        { pageNum: 26, title: "Plantilla Actual", layout: "grid-3x3", ids: [41, 42, 43, 44, 45, 46, 47, 48, 49] },
-        { pageNum: 27, title: "Plantilla Actual", layout: "grid-3x3", ids: [50, 51, 52, 53, 54, 55, 56, 57, 58] }
+        { pageNum: 24, title: "Plantilla Actual", layout: "squad-cover", ids: [201, 202, 203, 204, 205, 206, 207] },
+        { pageNum: 25, title: "Plantilla Actual", layout: "squad-cover-right", ids: [208, 209, 210, 211, 212, 213, 214] },
+        { pageNum: 26, title: "Plantilla Actual", layout: "grid-3x3", ids: [215, 216, 217, 218, 219, 220, 221, 222, 223] },
+        { pageNum: 27, title: "Plantilla Actual", layout: "grid-3x3", ids: [224, 225, 226, 227, 228, 229, 230, 231, 232] }
       );
 
       pages.push({
         pageNum: 28,
         title: "Edición Diamante I",
         layout: "grid-3x3",
-        ids: [223, 224, 225, 226, 227, 228, 229, 230, 231],
+        ids: [233, 234, 235, 236, 237, 238, 239, 240, 241],
         special: true
       });
       pages.push({
         pageNum: 29,
         title: "Edición Diamante II",
         layout: "grid-3x3",
-        ids: [232, 233, 234, 235, 236, 237, 238, 239, 240],
+        ids: [242, 243, 244, 245, 246, 247, 248, 249, 250],
         special: true
       });
 
@@ -1632,7 +1750,7 @@
         const key = slugifyApodo(item.apodo || item.nombre || "");
         if (key) byApodo[key] = item;
       });
-      for (let id = 82; id <= 222; id++) {
+      for (let id = 60; id <= 200; id++) {
         const s = STICKER_MAP[id];
         if (!s || !s.personData) continue;
         const key = slugifyApodo(s.title);
@@ -2172,7 +2290,7 @@
     }
 
     function pickStickerByRarity(targetRarity) {
-      const pool = STICKERS.filter(s => s.id >= 66 && s.id <= 222);
+      const pool = STICKERS.filter(s => s.id >= 1 && s.id <= TOTAL_BASE_STICKERS);
       const matching = pool.filter(s => s.rarity === targetRarity);
       const source = matching.length > 0 ? matching : pool;
       return source[Math.floor(Math.random() * source.length)];
@@ -2542,7 +2660,7 @@
       }
       if (type === "crest") {
         let c = 0;
-        for (let i = 18; i <= 26; i++) if (state.pasted[i]) c++;
+        for (let i = 1; i <= 9; i++) if (state.pasted[i]) c++;
         return c;
       }
       if (type === "gold") {
@@ -2550,7 +2668,7 @@
       }
       if (type === "legends") {
         let c = 0;
-        for (let i = 82; i <= 222; i++) if (state.pasted[i]) c++;
+        for (let i = 60; i <= 200; i++) if (state.pasted[i]) c++;
         return c;
       }
       return 0;
