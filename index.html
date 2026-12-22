@@ -176,7 +176,7 @@
         </div>
         <div class="leading-tight">
           <div class="text-[11px] font-black uppercase tracking-wider text-white">Real Sporting</div>
-          <div class="text-[10px] font-semibold text-amber-200"><span id="headerProgressText">0/222</span> • <span id="headerPctText">0%</span></div>
+          <div class="text-[10px] font-semibold text-amber-200"><span id="headerProgressText">0/232</span> • <span id="headerPctText">0%</span></div>
         </div>
       </div>
 
@@ -188,7 +188,7 @@
         </button>
 
         <!-- Pasar Lista -->
-        <button onclick="openChecklistModal()" class="w-7 h-7 rounded-lg bg-black/25 hover:bg-black/40 border border-white/20 flex items-center justify-center text-white transition" title="Pasar Lista (1-222)">
+        <button onclick="openChecklistModal()" class="w-7 h-7 rounded-lg bg-black/25 hover:bg-black/40 border border-white/20 flex items-center justify-center text-white transition" title="Pasar Lista (1-232)">
           <i data-lucide="grid-3x3" class="w-3.5 h-3.5"></i>
         </button>
 
@@ -460,12 +460,12 @@
       <div class="mt-3 text-xs font-bold text-slate-300">Toca en cualquier lugar para cerrar</div>
     </div>
 
-    <!-- MODAL 5: PASAR LISTA (1 - 222) -->
+    <!-- MODAL 5: PASAR LISTA (1 - 232) -->
     <div id="checklistModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-3" onclick="if(event.target===this) closeChecklistModal()">
       <div class="w-full max-w-sm max-h-[85vh] rounded-2xl bg-[#5c0d1b] border border-white/25 p-3.5 flex flex-col">
         <div class="flex items-center justify-between mb-2">
           <div>
-            <h3 class="text-sm font-black uppercase text-amber-400">Pasar Lista (1 - 222)</h3>
+            <h3 class="text-sm font-black uppercase text-amber-400">Pasar Lista (1 - 232)</h3>
             <p class="text-[10px] text-amber-100/80">Verde: pegado • Amarillo: listo • Gris: falta</p>
           </div>
           <button onclick="closeChecklistModal()" class="w-7 h-7 rounded-full bg-white/10 text-xs font-bold flex items-center justify-center">✕</button>
@@ -961,7 +961,7 @@
       });
     });
 
-    // 223 - 240: 2 Hojas Especiales Desbloqueables al completar los 222 cromos base
+    // 223 - 240: 2 Hojas Especiales Desbloqueables al completar los 232 cromos base
     const SPECIAL_END_CARDS = [
       { name: "Quini Balón de Oro Sportinguista", sub: "Edición Diamante #1", desc: "Tributo eterno al máximo goleador de la historia del Real Sporting." },
       { name: "Joaquín Capitán Eterno", sub: "Edición Diamante #2", desc: "El jugador con más partidos oficiales de la historia del club (514)." },
@@ -980,7 +980,7 @@
       { name: "Juanele el Pichón de Roces", sub: "Edición Diamante #15", desc: "Magia, desborde y orgullo gijonés sobre el césped." },
       { name: "Lediakhov el Zar de Gijón", sub: "Edición Diamante #16", desc: "Elegancia rusa que dejó una huella imborrable en El Molinón." },
       { name: "Diego Castro el Mago", sub: "Edición Diamante #17", desc: "Líder ofensivo del regreso y permanencia en Primera División." },
-      { name: "Campeón Coleccionista RSG 1905", sub: "Edición Diamante #18", desc: "Certificado oficial por completar los 220 cromos de la colección base." }
+      { name: "Campeón Coleccionista RSG 1905", sub: "Edición Diamante #18", desc: "Certificado oficial por completar los 232 cromos de la colección base." }
     ];
     SPECIAL_END_CARDS.forEach((sp, idx) => {
       addSticker({
@@ -995,7 +995,7 @@
       });
     });
 
-    const TOTAL_BASE_STICKERS = 222;
+    const TOTAL_BASE_STICKERS = 232;
     const GITHUB_EXACT_FILES = {
       10: "10_cromo_escudo_1912.png",
       11: "11_cromo_escudo_1912_camiseta.png",
@@ -1223,26 +1223,29 @@
       const pages = [
         { pageNum: 1, title: "Escudo Actual", layout: "puzzle-3x3", ids: [18, 19, 20, 21, 22, 23, 24, 25, 26] },
         { pageNum: 2, title: "Escudos Históricos", layout: "grid-3x3", ids: [9, 10, 11, 12, 13, 14, 15, 16, 17] },
-        { pageNum: 3, title: "El Molinón", layout: "grid-2x4-land", ids: [1, 2, 3, 4, 5, 6, 7, 8] },
-        { pageNum: 4, title: "Plantilla Actual", layout: "squad-cover", ids: [27, 28, 29, 30, 31, 32, 33] },
-        { pageNum: 5, title: "Plantilla Actual", layout: "squad-cover-right", ids: [34, 35, 36, 37, 38, 39, 40] },
-        { pageNum: 6, title: "Plantilla Actual", layout: "grid-3x2", ids: [41, 42, 43, 44, 45, 46] },
-        { pageNum: 7, title: "Plantilla Actual", layout: "grid-3x2", ids: [47, 48, 49, 50, 51, 52] },
-        { pageNum: 8, title: "Grandes Gestas", layout: "grid-2x4-land", ids: [50, 51, 52, 53, 54, 55, 56, 57] },
-        { pageNum: 9, title: "Grandes Gestas", layout: "grid-2x4-land", ids: [58, 59, 60, 61, 62, 63, 64, 65] },
-        { pageNum: 10, title: "Sporting en la UEFA", layout: "grid-2x4-land", ids: [66, 67, 68, 69, 70, 71, 72, 73] },
-        { pageNum: 11, title: "Sporting en la UEFA", layout: "grid-2x4-land", ids: [74, 75, 76, 77, 78, 79, 80, 81] },
-        { pageNum: 12, title: "Leyendas", layout: "centenary-cover", ids: [82, 83, 84, 85, 86, 87] }
+        { pageNum: 3, title: "Entrenadores Históricos", layout: "grid-3x3", ids: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+        { pageNum: 4, title: "Grandes Gestas", layout: "grid-2x4-land", ids: [50, 51, 52, 53, 54, 55, 56, 57] },
+        { pageNum: 5, title: "Grandes Gestas", layout: "grid-2x4-land", ids: [58, 59, 60, 61, 62, 63, 64, 65] },
+        { pageNum: 6, title: "Sporting en la UEFA", layout: "grid-2x4-land", ids: [66, 67, 68, 69, 70, 71, 72, 73] },
+        { pageNum: 7, title: "Sporting en la UEFA", layout: "grid-2x4-land", ids: [74, 75, 76, 77, 78, 79, 80, 81] },
+        { pageNum: 8, title: "Leyendas", layout: "centenary-cover", ids: [82, 83, 84, 85, 86, 87] }
       ];
 
       let nextId = 88;
-      for (let p = 13; p <= 27; p++) {
+      for (let p = 9; p <= 23; p++) {
         const ids = [];
         for (let k = 0; k < 9 && nextId <= 222; k++) {
           ids.push(nextId++);
         }
         pages.push({ pageNum: p, title: "Leyendas", layout: "grid-3x3", ids });
       }
+
+      pages.push(
+        { pageNum: 24, title: "Plantilla Actual", layout: "squad-cover", ids: [27, 28, 29, 30, 31, 32, 33] },
+        { pageNum: 25, title: "Plantilla Actual", layout: "squad-cover-right", ids: [34, 35, 36, 37, 38, 39, 40] },
+        { pageNum: 26, title: "Plantilla Actual", layout: "grid-3x3", ids: [41, 42, 43, 44, 45, 46, 47, 48, 49] },
+        { pageNum: 27, title: "Plantilla Actual", layout: "grid-3x3", ids: [50, 51, 52, 53, 54, 55, 56, 57, 58] }
+      );
 
       pages.push({
         pageNum: 28,
@@ -1873,9 +1876,10 @@
           </div>
         `;
       } else {
+        const forceOrient = (page.pageNum === 3 || page.pageNum === 27) ? "portrait" : null;
         grid.innerHTML = `
           <div class="w-full h-full grid grid-cols-3 gap-x-2.5 gap-y-3.5 sm:gap-x-4 sm:gap-y-4 place-items-center content-center py-1">
-            ${page.ids.map(id => renderSlotHTML(id)).join("")}
+            ${page.ids.map(id => renderSlotHTML(id, null, false, forceOrient)).join("")}
           </div>
         `;
       }
@@ -2472,7 +2476,7 @@
       showToast(`Vendido por +${price} PuxaCoins`);
     }
 
-    /* ---------------- PASAR LISTA (1 AL 222) ---------------- */
+    /* ---------------- PASAR LISTA (1 AL 232) ---------------- */
     function openChecklistModal() {
       const modal = document.getElementById("checklistModal");
       const grid = document.getElementById("checklistGrid");
