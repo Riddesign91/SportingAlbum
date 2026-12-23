@@ -1274,7 +1274,7 @@
       223: "223_cromo_sporting_nacho_martín_holo.png",
       224: "224_cromo_sporting_otero_plata.png",
       225: "225_cromo_sporting_pablo_garcía_holo.png",
-      226: "226_cromo_sporting_pablo_váquez_plata.png",
+      226: "226_cromo_sporting_pablo_vázquez_plata.png",
       227: "227_cromo_sporting_prendes.png",
       228: "228_cromo_sporting_rosas_holo.png",
       229: "229_cromo_sporting_rubio.png",
@@ -1453,6 +1453,15 @@
         derivedNames.push(exactName, cleanAsciiName, altSpaceName, altNfcName, altNfdName);
       }
 
+      if (id === 226) {
+        derivedNames.push(
+          "226_cromo_sporting_pablo_vázquez_plata.png",
+          "226_cromo_sporting_pablo_vazquez_plata.png",
+          "226_cromo_sporting_pablo_váquez_plata.png",
+          "226_cromo_sporting_pablo_vaquez_plata.png"
+        );
+      }
+
       if (id >= 60 && id <= 200) {
         const rSuffix = sticker.rarity === "holografico" ? "_holo" : (sticker.rarity === "oro" ? "_oro" : (sticker.rarity === "plata" ? "_plata" : ""));
         const slugAscii = slugifyApodo(sticker.title);
@@ -1535,10 +1544,11 @@
     function getUncollectedSlotStyle(rarity) {
       if (rarity === "oro") {
         return {
-          bg: "bg-amber-950/75 border-amber-500/60 shadow-[inset_0_0_16px_rgba(120,53,15,0.85)]",
-          num: "text-amber-300/90",
-          title: "text-amber-100/75"
-        };
+      triviaCurrentStep: 0,
+      triviaCorrectCount: 0,
+      triviaFinishedToday: false,
+      diamondPackClaimed: false
+    };
       }
       if (rarity === "holografico") {
         return {
@@ -1576,9 +1586,10 @@
 
       if (isPasted) {
         return `
-          <div onclick="openCardDetailModal(${id})" class="relative ${sizeClass} cursor-pointer transition-transform active:scale-95">
-            ${buildStickerGraphicHTML(s, "w-full h-full")}
-          </div>
+      <div id="packRevealStage" class="hidden w-full max-w-sm flex flex-col items-center text-center">
+        <div class="text-xs font-black text-amber-300 mb-1.5">
+          CROMO <span id="revealIndexLabel">1</span> / <span id="revealTotalLabel">5</span>
+        </div>
         `;
       }
 
@@ -2015,6 +2026,7 @@
       if (state.inventory[id] <= 0) delete state.inventory[id];
       playFx("paste");
       checkPageCompletionBonus();
+      checkAlbumCompletionDiamondPack();
       saveState();
       updateGlobalStatsUI();
       renderCurrentAlbumPage();
@@ -2039,10 +2051,21 @@
         playFx("paste");
         showToast(`¡${pastedAny} cromo${pastedAny > 1 ? "s" : ""} pegado${pastedAny > 1 ? "s" : ""}!`);
         checkPageCompletionBonus();
+        checkAlbumCompletionDiamondPack();
         saveState();
         updateGlobalStatsUI();
         renderCurrentAlbumPage();
         renderDuplicatesView();
+      }
+    }
+
+    function checkAlbumCompletionDiamondPack() {
+      if (state.diamondPackClaimed) return;
+      if (isSpecialPagesUnlocked()) {
+        state.diamondPackClaimed = true;
+        saveState();
+        showToast("¡Álbum 232/232 completado! Abriendo Sobre Diamante...");
+        setTimeout(() => openPackModal("diamond"), 650);
       }
     }
 
@@ -2316,12 +2339,22 @@
 
     function openPackModal(type) {
       currentPackCards = [];
-      for (let i = 0; i < 5; i++) {
-        const rar = rollRarityForSlot(type, i);
-        const sticker = pickStickerByRarity(rar);
-        const alreadyOwned = !!state.pasted[sticker.id] || (state.inventory[sticker.id] || 0) > 0;
-        state.inventory[sticker.id] = (state.inventory[sticker.id] || 0) + 1;
-        currentPackCards.push({ sticker, isNew: !alreadyOwned });
+      if (type === "diamond") {
+        for (let id = 233; id <= 250; id++) {
+          const sticker = STICKER_MAP[id];
+          if (!sticker) continue;
+          const alreadyOwned = !!state.pasted[sticker.id] || (state.inventory[sticker.id] || 0) > 0;
+          state.inventory[sticker.id] = (state.inventory[sticker.id] || 0) + 1;
+          currentPackCards.push({ sticker, isNew: !alreadyOwned });
+        }
+      } else {
+        for (let i = 0; i < 5; i++) {
+          const rar = rollRarityForSlot(type, i);
+          const sticker = pickStickerByRarity(rar);
+          const alreadyOwned = !!state.pasted[sticker.id] || (state.inventory[sticker.id] || 0) > 0;
+          state.inventory[sticker.id] = (state.inventory[sticker.id] || 0) + 1;
+          currentPackCards.push({ sticker, isNew: !alreadyOwned });
+        }
       }
       saveState();
       updateGlobalStatsUI();
@@ -2339,11 +2372,18 @@
       const packTitleLabel = document.getElementById("packTitleLabel");
       const bar = document.getElementById("tearProgressBar");
 
-      packImg.style.display = "block";
-      packFallback.style.display = "none";
-      packImg.src = type === "premium" ? "sobre_premium.png" : "sobre_estandar.png";
-      if (packTitleLabel) {
-        packTitleLabel.textContent = type === "premium" ? "SOBRE PREMIUM" : "SOBRE ESTÁNDAR";
+      if (type === "diamond") {
+        packImg.style.display = "none";
+        packFallback.style.display = "flex";
+        packFallback.className = "w-48 h-60 rounded-2xl bg-gradient-to-br from-sky-300 via-indigo-500 to-fuchsia-600 border-2 border-white shadow-[0_0_30px_rgba(56,189,248,0.8)] flex flex-col items-center justify-center p-4";
+        if (packTitleLabel) packTitleLabel.textContent = "SOBRE DIAMANTE";
+      } else {
+        packImg.style.display = "block";
+        packFallback.style.display = "none";
+        packImg.src = type === "premium" ? "sobre_premium.png" : "sobre_estandar.png";
+        if (packTitleLabel) {
+          packTitleLabel.textContent = type === "premium" ? "SOBRE PREMIUM" : "SOBRE ESTÁNDAR";
+        }
       }
       if (bar) bar.style.width = "0%";
 
@@ -2417,11 +2457,14 @@
       const item = currentPackCards[currentRevealIdx];
       if (!item) return;
       const idxLabel = document.getElementById("revealIndexLabel");
+      const totalLabel = document.getElementById("revealTotalLabel");
       const statusTag = document.getElementById("revealStatusTag");
       const slot = document.getElementById("revealCardSlot");
       const nextBtn = document.getElementById("nextRevealBtn");
+      const total = currentPackCards.length;
 
       idxLabel.textContent = String(currentRevealIdx + 1);
+      if (totalLabel) totalLabel.textContent = String(total);
       if (item.isNew) {
         statusTag.textContent = "NUEVO";
         statusTag.className = "px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs tracking-wider shadow";
@@ -2432,17 +2475,18 @@
 
       const sizeClass = item.sticker.orientation === "landscape" ? "w-80 aspect-[16/11]" : "w-56 aspect-[3/4]";
       slot.innerHTML = buildStickerGraphicHTML(item.sticker, sizeClass, true);
-      nextBtn.textContent = currentRevealIdx < 4 ? "Siguiente Cromo" : "Guardar en Álbum";
+      nextBtn.textContent = currentRevealIdx < total - 1 ? "Siguiente Cromo" : "Guardar en Álbum";
     }
 
     function advancePackReveal() {
-      if (currentRevealIdx < 4) {
+      const total = currentPackCards.length;
+      if (currentRevealIdx < total - 1) {
         currentRevealIdx++;
         playFx("flip");
         renderRevealCard();
       } else {
         document.getElementById("packOpeningModal").classList.add("hidden");
-        showToast("¡5 cromos añadidos a tu colección!");
+        showToast(`¡${total} cromos añadidos a tu colección!`);
       }
     }
 
@@ -2484,9 +2528,9 @@
     /* ---------------- REPES ---------------- */
     function getDuplicateSaleValue(rarity) {
       if (rarity === "oro") return 100;
-      if (rarity === "holografico") return 75;
-      if (rarity === "plata") return 40;
-      return 20;
+      if (rarity === "holografico") return 50;
+      if (rarity === "plata") return 25;
+      return 10;
     }
 
     function getDuplicateItems() {
