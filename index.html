@@ -2747,14 +2747,16 @@
       const bar = document.getElementById("tearProgressBar");
 
       if (type === "ruby" || type === "diamond") {
-        packImg.style.display = "none";
-        packFallback.style.display = "flex";
-        packFallback.className = "w-48 h-60 rounded-2xl bg-gradient-to-br from-rose-500 via-red-700 to-rose-950 border-2 border-amber-200 shadow-[0_0_30px_rgba(244,63,94,0.85)] flex flex-col items-center justify-center p-4";
+        packImg.style.display = "block";
+        packFallback.style.display = "none";
+        packImg.src = "sobre_rubi.png";
+        packFallback.className = "hidden w-48 h-60 rounded-2xl bg-gradient-to-br from-rose-500 via-red-700 to-rose-950 border-2 border-amber-200 shadow-[0_0_30px_rgba(244,63,94,0.85)] flex-col items-center justify-center p-4";
         if (packTitleLabel) packTitleLabel.textContent = "SOBRE RUBÍ";
       } else {
         packImg.style.display = "block";
         packFallback.style.display = "none";
         packImg.src = type === "premium" ? "sobre_premium.png" : "sobre_estandar.png";
+        packFallback.className = "hidden w-48 h-60 rounded-2xl bg-gradient-to-b from-[#c8102e] via-[#8c0b20] to-[#4a0510] border-2 border-amber-300 shadow-2xl flex-col items-center justify-center p-4";
         if (packTitleLabel) {
           packTitleLabel.textContent = type === "premium" ? "SOBRE PREMIUM" : "SOBRE ESTÁNDAR";
         }
