@@ -706,15 +706,69 @@
 
     // 10 - 18: Página 2 - 9 Escudos Históricos (3x3 verticales)
     [
-      { name: "Escudo 1912", year: "1912", rarity: "normal", text: "RSC 1912" },
-      { name: "Escudo 1912 Camiseta", year: "1912", rarity: "normal", text: "1912" },
-      { name: "Escudo 1921", year: "1921", rarity: "holografico", text: "RSG 1921" },
-      { name: "Escudo 1931", year: "1931", rarity: "normal", text: "SG 1931" },
-      { name: "Escudo 1940", year: "1940", rarity: "normal", text: "SG 1940" },
-      { name: "Escudo 1943", year: "1943", rarity: "normal", text: "RG 1943" },
-      { name: "Escudo 1950", year: "1950", rarity: "plata", text: "RG 1950" },
-      { name: "Escudo 1966", year: "1966", rarity: "normal", text: "RSG 1966" },
-      { name: "Escudo 1978", year: "1978", rarity: "oro", text: "RSG 1978" }
+      {
+        name: "Escudo 1912",
+        year: "1912",
+        rarity: "normal",
+        text: "RSC 1912",
+        desc: "Primer diseño conocido del escudo sportinguista, atribuido a Anselmo López. Presentaba las iniciales del club en una composición ornamental."
+      },
+      {
+        name: "Escudo 1912 Camiseta",
+        year: "1912",
+        rarity: "normal",
+        text: "1912",
+        desc: "Como era habitual en el fútbol de principios del siglo XX, bordar escudos complejos en las equipaciones resultaba costoso y difícil. Por ello, el Sporting adoptó esta versión simplificada para lucir en el pecho de sus camisetas en 1912, convirtiendo a las letras entrelazadas en un sello inconfundible en el terreno de juego."
+      },
+      {
+        name: "Escudo 1921",
+        year: "1921",
+        rarity: "holografico",
+        text: "RSG 1921",
+        desc: "En 1912 el rey Alfonso XIII concedió al club el título de Real, un honor que acabó integrándose con fuerza en este emblemático diseño de los años 20. Es una de las épocas en las que la institución abrazó con mayor orgullo la simbología histórica de Asturias y la villa de Gijón, fusionándola con el dinamismo del fútbol que ya llenaba El Molinón."
+      },
+      {
+        name: "Escudo 1931",
+        year: "1931",
+        rarity: "normal",
+        text: "SG 1931",
+        desc: "Con la proclamación de la Segunda República en 1931, los clubes con el título de Real tuvieron que prescindir de la corona monárquica. El Sporting regresó a una forma redonda más moderna y sustituyó la corona real por la mural, manteniendo intactos sus colores rojiblancos durante una década marcada por la inestabilidad social pero de gran arraigo popular."
+      },
+      {
+        name: "Escudo 1940",
+        year: "1940",
+        rarity: "normal",
+        text: "SG 1940",
+        desc: "Por primera vez el escudo adopta la icónica forma de triángulo invertido con borde dorado y franjas verticales rojiblancas. En el centro lucen las iniciales S y G entrelazadas en amarillo y, en la parte superior, regresa la Corona Real."
+      },
+      {
+        name: "Escudo 1943",
+        year: "1943",
+        rarity: "normal",
+        text: "RG 1943",
+        desc: "En 1941 se prohibió el uso de extranjerismos en los nombres de los clubes deportivos, obligando a la entidad a llamarse Real Gijón. Como consecuencia, la letra S de Sporting desapareció del escudo y la G de Gijón se convirtió en la gran protagonista de un emblema austero pero con mucha personalidad."
+      },
+      {
+        name: "Escudo 1950",
+        year: "1950",
+        rarity: "plata",
+        text: "RG 1950",
+        desc: "Esta versión consolidó la imagen del club durante una etapa de constantes ascensos y descensos entre Primera y Segunda División. Fue el escudo que acompañó a generaciones de aficionados en El Molinón durante los años cincuenta y sesenta, reflejando la resiliencia de un equipo que se negaba a perder su estatus en la élite."
+      },
+      {
+        name: "Escudo 1966",
+        year: "1966",
+        rarity: "normal",
+        text: "RSG 1966",
+        desc: "Con la modernización de los años sesenta y setenta, el diseño se volvió más limpio y contundente. Este fue el escudo que vivió el histórico regreso a Primera División en 1970 y los inicios de la época dorada de la cantera de Mareo, justo antes de que el club pudiera recuperar su denominación tradicional."
+      },
+      {
+        name: "Escudo 1977",
+        year: "1977",
+        rarity: "oro",
+        text: "RSG 1977",
+        desc: "En 1977 el club recuperó oficialmente su nombre histórico de Real Sporting de Gijón, y la S regresó triunfal al escudo. No es casualidad que este cromo sea dorado: es el emblema de la era más gloriosa del sportinguismo, la del subcampeonato de Liga (1978-79), las dos finales de Copa del Rey, las noches mágicas de la Copa de la UEFA y leyendas eternas como Quini, Ferrero o Maceda."
+      }
     ].forEach((c, idx) => {
       addSticker({
         id: 10 + idx,
@@ -722,7 +776,7 @@
         title: c.name,
         subtitle: c.year,
         rarity: c.rarity,
-        description: `Escudo histórico del club utilizado en el año ${c.year}.`,
+        description: c.desc,
         orientation: "portrait",
         visualType: "crest",
         crestData: c
@@ -756,22 +810,102 @@
 
     // 28 - 43: Páginas 4 y 5 - 16 Grandes Gestas en orden cronológico (8 y 8 horizontales)
     [
-      { name: "Primera Foto Oficial", year: "1905", rarity: "oro" },
-      { name: "Primer Ascenso a Primera", year: "1944", rarity: "oro" },
-      { name: "Segundo Ascenso a Primera", year: "1951", rarity: "plata" },
-      { name: "Tercer Ascenso a Primera", year: "1957", rarity: "plata" },
-      { name: "Cuarto Ascenso a Primera", year: "1970", rarity: "plata" },
-      { name: "Quinto Ascenso a Primera", year: "1977", rarity: "plata" },
-      { name: "EuroSporting (Debut UEFA)", year: "1978", rarity: "normal" },
-      { name: "Subcampeonato de Liga", year: "1978-1979", rarity: "holografico" },
-      { name: "Final Copa del Rey 1981", year: "1981", rarity: "holografico" },
-      { name: "Final Copa del Rey 1982", year: "1982", rarity: "holografico" },
-      { name: "Quini Pichichi", year: "1974-1982", rarity: "normal" },
-      { name: "Ablanedo Zamora", year: "1985-1990", rarity: "normal" },
-      { name: "Ganar el Derby", year: "2001", rarity: "normal" },
-      { name: "Sexto Ascenso a Primera", year: "2008", rarity: "plata" },
-      { name: "Ganar en el Bernabéu", year: "2011", rarity: "normal" },
-      { name: "Séptimo Ascenso a Primera", year: "2015", rarity: "plata" }
+      {
+        name: "Primera Foto Oficial",
+        year: "1905",
+        rarity: "oro",
+        desc: "Retrato histórico que captura la esencia de los pioneros del club. Apenas siete años después de su fundación, la plantilla posó formalmente para dejar constancia gráfica del nacimiento de una pasión que ya empezaba a echar raíces profundas en Gijón. Esta imagen en blanco y negro representa el orgullo de aquellos primeros sportinguistas que forjaron la identidad rojiblanca desde la nada."
+      },
+      {
+        name: "Primer Ascenso a Primera",
+        year: "1944",
+        rarity: "oro",
+        desc: "En 1944, bajo el nombre de Real Gijón, el equipo alcanzó por primera vez en su historia la élite del fútbol español. Con un equipo luchador que se proclamó campeón de Segunda División, la ciudad estalló de júbilo al ver a sus ídolos codeándose con los grandes. Este hito inauguró el vínculo eterno entre El Molinón y la Primera División."
+      },
+      {
+        name: "Segundo Ascenso a Primera",
+        year: "1951",
+        rarity: "plata",
+        desc: "Tras un paso por la categoría de plata, el Sporting demostró su resiliencia firmando su segundo ascenso a Primera División en 1951. El conjunto gijonés se impuso con autoridad en el Grupo I de Segunda, devolviendo la máxima categoría a Asturias. Aquella gesta consolidó al club como uno de los equipos ascensor más respetados de la época."
+      },
+      {
+        name: "Tercer Ascenso a Primera",
+        year: "1957",
+        rarity: "plata",
+        desc: "La temporada 1956-57 terminó con un nuevo éxito rotundo para el sportinguismo. Dirigido por Jesús Barrio, el equipo dominó su grupo en Segunda División gracias a un fútbol ofensivo y valiente que enamoró a la grada. El tercer ascenso certificó la vocación de Primera del club y preparó el terreno para las décadas de mayor crecimiento institucional y deportivo."
+      },
+      {
+        name: "Cuarto Ascenso a Primera",
+        year: "1970",
+        rarity: "plata",
+        desc: "En 1970 llegó uno de los ascensos más recordados, de la mano del mítico entrenador Carriega. Con un joven delantero llamado Quini empezando a deslumbrar, el Sporting se proclamó campeón absoluto de Segunda División. Este logro no solo supuso el regreso a la élite tras una larga travesía, sino el punto de partida de la era dorada del club."
+      },
+      {
+        name: "Quinto Ascenso a Primera",
+        year: "1977",
+        rarity: "plata",
+        desc: "El ascenso de 1977 devolvió al Sporting a su sitio natural tras un breve descenso y lo hizo por la puerta grande. Con Vicente Miera en el banquillo y una base extraordinaria formada en la cantera de Mareo, el equipo arrasó en Segunda. Aquella plantilla de talento inigualable sería la protagonista de los años más brillantes de la historia rojiblanca."
+      },
+      {
+        name: "EuroSporting (Debut UEFA)",
+        year: "1978",
+        rarity: "normal",
+        desc: "En septiembre de 1978, el himno del Sporting sonó por primera vez en Europa. Tras una espectacular quinta plaza en Liga, el equipo debutó en la Copa de la UEFA eliminando con brillantez al Torino italiano en El Molinón. Fue el nacimiento del legendario \"EuroSporting\", quien llevó el nombre de Gijón por todo el continente."
+      },
+      {
+        name: "Subcampeonato de Liga",
+        year: "1978-1979",
+        rarity: "holografico",
+        desc: "La temporada 1978-79 marcó el techo histórico del club en el campeonato doméstico. Con un bloque irrepetible encabezado por Quini, Ferrero, Morán y Uría, el Sporting peleó de tú a tú contra el Real Madrid hasta las últimas jornadas. Lograr el subcampeonato de Liga y hacer vibrar a toda España bajo el cántico de \"Así, así, así gana el Madrid\" quedó grabado para siempre."
+      },
+      {
+        name: "Final Copa del Rey 1981",
+        year: "1981",
+        rarity: "holografico",
+        desc: "El 18 de junio de 1981, el sportinguismo tiñó de rojo y blanco las calles de Madrid para vivir su primera final de Copa del Rey. En el estadio Vicente Calderón, el equipo se midió al poderoso Barcelona en un partido apasionante que terminó con derrota por 3-1. A pesar del resultado, el respaldo incondicional de la marea rojiblanca fue histórico."
+      },
+      {
+        name: "Final Copa del Rey 1982",
+        year: "1982",
+        rarity: "holografico",
+        desc: "Apenas un año después, el Sporting repitió hazaña disputando su segunda final de Copa del Rey consecutiva, esta vez en el estadio José Zorrilla de Valladolid frente al Real Madrid. Los gijoneses compitieron con enorme orgullo y valentía antes de caer por 2-1. Estar entre los mejores de España dos años seguidos confirmó la grandeza de aquella generación."
+      },
+      {
+        name: "Quini Pichichi",
+        year: "1974-1982",
+        rarity: "normal",
+        desc: "Enrique Castro \"Quini\", conocido como \"El Brujo\", es el mayor icono de la historia sportinguista. Con la elástica rojiblanca conquistó tres trofeos Pichichi en Primera División (1974, 1976 y 1980), además de dos en Segunda. Su olfato goleador inigualable, sus remates acrobáticos y su humildad dentro y fuera del campo lo convirtieron en una leyenda eterna del fútbol español."
+      },
+      {
+        name: "Ablanedo Zamora",
+        year: "1985-1990",
+        rarity: "normal",
+        desc: "Juan Carlos Ablanedo, \"El Gatu\", defendió la portería de El Molinón con unos reflejos felinos que lo llevaron a lo más alto. Criado en la cantera de Mareo, se alzó con tres trofeos Zamora al portero menos goleado de Primera División (1985, 1986 y 1990). Su agilidad bajo palos y su fidelidad al club le aseguran un lugar privilegiado en el olimpo rojiblanco."
+      },
+      {
+        name: "Ganar el Derby",
+        year: "2001",
+        rarity: "normal",
+        desc: "El 28 de octubre de 2001 el Carlos Tartiere vivió una de las imágenes más icónicas del fútbol asturiano. En pleno derbi regional, un joven David Villa marcó el decisivo 0-2 que sentenciaba la victoria del Sporting y se llevó el dedo a los labios mandando callar a la grada rival. Un gol y una celebración irrepetibles que nacieron de la cantera de Mareo y quedaron grabados en la memoria sportinguista."
+      },
+      {
+        name: "Sexto Ascenso a Primera",
+        year: "2008",
+        rarity: "plata",
+        desc: "Tras diez largos años en Segunda División, el Sporting regresó a la élite el 15 de junio de 2008. Bajo el liderazgo de Manolo Preciado, un equipo lleno de coraje venció al Eibar por 2-0 en un El Molinón abarrotado y entregado. Las celebraciones en las calles de Gijón demostraron que la pasión por el club seguía más viva que nunca."
+      },
+      {
+        name: "Ganar en el Bernabéu",
+        year: "2011",
+        rarity: "normal",
+        desc: "El 2 de abril de 2011, el Sporting de Manolo Preciado protagonizó una de las mayores gestas del fútbol moderno al conquistar el Santiago Bernabéu por 0-1. Con un gol histórico de Miguel de las Cuevas y una defensa numantina, los rojiblancos rompieron la imbatible racha de nueve años sin perder en casa de José Mourinho, llenando de orgullo a toda Asturias."
+      },
+      {
+        name: "Séptimo Ascenso a Primera",
+        year: "2015",
+        rarity: "plata",
+        desc: "Conocido como el milagro de \"los guajes\", el ascenso de 2015 es puro romanticismo futbolístico. Sancionado sin poder fichar, el Sporting de Abelardo apostó por la cantera de Mareo y logró el objetivo en la última jornada venciendo al Betis por 0-3. El gol del Lugo ante el Girona en el descuento desató un éxtasis colectivo inolvidable en toda la ciudad."
+      }
     ].forEach((g, idx) => {
       addSticker({
         id: 28 + idx,
@@ -779,7 +913,7 @@
         title: g.name,
         subtitle: g.year,
         rarity: g.rarity,
-        description: `Momento inolvidable en la historia del Real Sporting de Gijón (${g.year}).`,
+        description: g.desc,
         orientation: "landscape",
         visualType: "match"
       });
@@ -787,22 +921,102 @@
 
     // 44 - 59: Páginas 6 y 7 - Sporting en la UEFA / EuroSporting (8 y 8 horizontales)
     [
-      { name: "Sporting 3 - 0 Torino", year: "13/09/1978", rarity: "holografico" },
-      { name: "Torino - Sporting", year: "27/09/1978", rarity: "holografico" },
-      { name: "Sporting - Estrella Roja", year: "1978", rarity: "normal" },
-      { name: "Estrella Roja - Sporting", year: "1978", rarity: "normal" },
-      { name: "Sporting - PSV Eindhoven", year: "1979", rarity: "normal" },
-      { name: "PSV Eindhoven - Sporting", year: "1979", rarity: "normal" },
-      { name: "Bohemians Praga - Sporting", year: "1980", rarity: "normal" },
-      { name: "Sporting - Bohemians Praga", year: "1980", rarity: "plata" },
-      { name: "Colonia - Sporting", year: "1985", rarity: "normal" },
-      { name: "Sporting - Colonia", year: "1985", rarity: "normal" },
-      { name: "Sporting 1 - 0 AC Milan", year: "16/09/1987", rarity: "oro" },
-      { name: "AC Milan - Sporting", year: "30/09/1987", rarity: "normal" },
-      { name: "Sporting - Partizán", year: "1991", rarity: "plata" },
-      { name: "Partizán - Sporting", year: "1991", rarity: "normal" },
-      { name: "Sporting - Steaua Bucarest", year: "23/10/1991", rarity: "normal" },
-      { name: "Steaua Bucarest - Sporting", year: "06/11/1991", rarity: "plata" }
+      {
+        name: "Sporting 3 - 0 Torino",
+        year: "13/09/1978",
+        rarity: "holografico",
+        desc: "Debut soñado en Europa con una goleada inolvidable ante un histórico italiano. Estadio El Molinón (Gijón) | 13/09/1978 | Sporting 3 - 0 Torino | 1ª Ronda (Treintaidosavos de final, Ida)."
+      },
+      {
+        name: "Torino - Sporting",
+        year: "27/09/1978",
+        rarity: "holografico",
+        desc: "El Sporting defendió la renta en Turín para sellar su primer pase europeo. Estadio Comunale (Turín) | 27/09/1978 | Torino 1 - 0 Sporting | 1ª Ronda (Treintaidosavos de final, Vuelta)."
+      },
+      {
+        name: "Sporting - Estrella Roja",
+        year: "1978",
+        rarity: "normal",
+        desc: "Partido de ida muy disputado donde los yugoslavos se llevaron la victoria por la mínima. Estadio El Molinón (Gijón) | 18/10/1978 | Sporting 0 - 1 Estrella Roja | 2ª Ronda (Dieciseisavos de final, Ida)."
+      },
+      {
+        name: "Estrella Roja - Sporting",
+        year: "1978",
+        rarity: "normal",
+        desc: "Empate de prestigio en el mítico infierno de Belgrado que no bastó para remontar. Estadio Estrella Roja (Belgrado) | 01/11/1978 | Estrella Roja 1 - 1 Sporting | 2ª Ronda (Dieciseisavos de final, Vuelta)."
+      },
+      {
+        name: "Sporting - PSV Eindhoven",
+        year: "1979",
+        rarity: "normal",
+        desc: "Igualdad máxima en Gijón ante el campeón neerlandés de años anteriores. Estadio El Molinón (Gijón) | 19/09/1979 | Sporting 0 - 0 PSV Eindhoven | 1ª Ronda (Treintaidosavos de final, Ida)."
+      },
+      {
+        name: "PSV Eindhoven - Sporting",
+        year: "1979",
+        rarity: "normal",
+        desc: "Derrota en la vuelta en tierras neerlandesas que puso fin a la segunda aventura europea. Philips Stadion (Eindhoven) | 03/10/1979 | PSV Eindhoven 1 - 0 Sporting | 1ª Ronda (Treintaidosavos de final, Vuelta)."
+      },
+      {
+        name: "Bohemians Praga - Sporting",
+        year: "1980",
+        rarity: "normal",
+        desc: "Tropezón en la ida en tierras checoslovacas en el tercer año consecutivo en la UEFA. Estadio Ďolíček (Praga) | 17/09/1980 | Bohemians Praga 3 - 1 Sporting | 1ª Ronda (Treintaidosavos de final, Ida)."
+      },
+      {
+        name: "Sporting - Bohemians Praga",
+        year: "1980",
+        rarity: "plata",
+        desc: "Victoria insuficiente en El Molinón en un partido donde faltó un gol para avanzar. Estadio El Molinón (Gijón) | 01/10/1980 | Sporting 2 - 1 Bohemians Praga | 1ª Ronda (Treintaidosavos de final, Vuelta)."
+      },
+      {
+        name: "Colonia - Sporting",
+        year: "1985",
+        rarity: "normal",
+        desc: "Gran empate a cero arrancado en suelo alemán frente a uno de los favoritos. Estadio Müngersdorfer (Colonia) | 18/09/1985 | Colonia 0 - 0 Sporting | 1ª Ronda (Treintaidosavos de final, Ida)."
+      },
+      {
+        name: "Sporting - Colonia",
+        year: "1985",
+        rarity: "normal",
+        desc: "Cruel eliminación en casa tras ir ganando en una noche que mereció mejor suerte. Estadio El Molinón (Gijón) | 02/10/1985 | Sporting 1 - 2 Colonia | 1ª Ronda (Treintaidosavos de final, Vuelta)."
+      },
+      {
+        name: "Sporting 1 - 0 AC Milan",
+        year: "16/09/1987",
+        rarity: "oro",
+        desc: "Noche mágica: el Sporting tumbó al todopoderoso Milan con un gol de Jaime. Estadio El Molinón (Gijón) | 16/09/1987 | Sporting 1 - 0 AC Milan | 1ª Ronda (Treintaidosavos de final, Ida)."
+      },
+      {
+        name: "AC Milan - Sporting",
+        year: "30/09/1987",
+        rarity: "normal",
+        desc: "El equipo compitió en territorio italiano antes de caer ante el gigante de Sacchi. Estadio Via del Mare (Lecce) | 30/09/1987 | AC Milan 3 - 0 Sporting | 1ª Ronda (Treintaidosavos de final, Vuelta)."
+      },
+      {
+        name: "Sporting - Partizán",
+        year: "1991",
+        rarity: "plata",
+        desc: "Victoria sólida en El Molinón para encarrilar la eliminatoria europea en la vuelta a la UEFA. Estadio El Molinón (Gijón) | 18/09/1991 | Sporting 2 - 0 Partizán | 1ª Ronda (Treintaidosavos de final, Ida)."
+      },
+      {
+        name: "Partizán - Sporting",
+        year: "1991",
+        rarity: "normal",
+        desc: "El Sporting resistió en la tanda de penaltis para avanzar de ronda en territorio neutral. Estadio BJK İnönü (Estambul) | 02/10/1991 | Partizán 2 - 0 Sporting (2-3 en penaltis) | 1ª Ronda (Treintaidosavos de final, Vuelta)."
+      },
+      {
+        name: "Sporting - Steaua Bucarest",
+        year: "23/10/1991",
+        rarity: "normal",
+        desc: "Empate vibrante en un partido intenso frente al campeón de Europa de 1986. Estadio El Molinón (Gijón) | 23/10/1991 | Sporting 2 - 2 Steaua Bucarest | 2ª Ronda (Dieciseisavos de final, Ida)."
+      },
+      {
+        name: "Steaua Bucarest - Sporting",
+        year: "06/11/1991",
+        rarity: "plata",
+        desc: "Despedida de las competiciones europeas tras un ajustado partido en la capital rumana. Estadio Ghencea (Bucarest) | 06/11/1991 | Steaua Bucarest 1 - 0 Sporting | 2ª Ronda (Dieciseisavos de final, Vuelta)."
+      }
     ].forEach((u, idx) => {
       addSticker({
         id: 44 + idx,
@@ -810,7 +1024,7 @@
         title: u.name,
         subtitle: u.year,
         rarity: u.rarity,
-        description: `Participación europea del Real Sporting en competiciones UEFA (${u.year}).`,
+        description: u.desc,
         orientation: "landscape",
         visualType: "uefa"
       });
