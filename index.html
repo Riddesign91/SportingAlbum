@@ -112,6 +112,10 @@
       border: 2px solid #38bdf8;
       box-shadow: 0 0 20px rgba(56, 189, 248, 0.9), 0 0 30px rgba(232, 121, 249, 0.7);
     }
+    .rarity-rubi {
+      border: 2px solid #fb7185;
+      box-shadow: 0 0 20px rgba(225, 29, 72, 0.9), 0 0 30px rgba(190, 18, 60, 0.7);
+    }
     .gold-shimmer {
       position: absolute;
       inset: 0;
@@ -121,6 +125,21 @@
         rgba(255, 243, 176, 0.45) 48%,
         rgba(255, 255, 255, 0.65) 50%,
         rgba(255, 243, 176, 0.45) 52%,
+        transparent 75%
+      );
+      background-size: 220% 220%;
+      animation: goldSweep 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .ruby-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(244, 63, 94, 0.45) 48%,
+        rgba(255, 228, 230, 0.65) 50%,
+        rgba(225, 29, 72, 0.45) 52%,
         transparent 75%
       );
       background-size: 220% 220%;
@@ -1022,7 +1041,7 @@
         section: "Edición Rubí",
         title: `Rubí #${id}`,
         subtitle: "Edición Rubí",
-        rarity: "holografico",
+        rarity: "rubi",
         description: "Cromo exclusivo de la Edición Rubí por completar los 232 cromos del álbum.",
         orientation: isLandscape ? "landscape" : "portrait",
         visualType: "special"
@@ -1404,6 +1423,7 @@
 
     function parseRarityFromFileName(fileName, fallbackRarity) {
       const lower = String(fileName || "").toLowerCase();
+      if (lower.includes("_rubi.") || lower.includes("_rubi_")) return "rubi";
       if (lower.includes("_holo.") || lower.includes("_holo_")) return "holografico";
       if (lower.includes("_oro.") || lower.includes("_oro_")) return "oro";
       if (lower.includes("_plata.") || lower.includes("_plata_")) return "plata";
@@ -1509,14 +1529,17 @@
       const candidates = getStickerImageCandidates(sticker);
       const firstSrc = candidates[0] || "";
       const encodedCandidates = encodeURIComponent(JSON.stringify(candidates));
-      const rClass = sticker.rarity === "holografico"
-        ? "rarity-holografico"
-        : (sticker.rarity === "oro"
-          ? "rarity-oro"
-          : (sticker.rarity === "plata" ? "rarity-plata" : "rarity-normal"));
+      const rClass = sticker.rarity === "rubi"
+        ? "rarity-rubi"
+        : (sticker.rarity === "holografico"
+          ? "rarity-holografico"
+          : (sticker.rarity === "oro"
+            ? "rarity-oro"
+            : (sticker.rarity === "plata" ? "rarity-plata" : "rarity-normal")));
 
-      const overlayFx = sticker.rarity === "holografico"
-        ? `<div class="holo-sheen"></div>`
+      // Holo: brillo solo exterior (sin capa sobre la imagen). Rubí: barrido rojo igual al dorado.
+      const overlayFx = sticker.rarity === "rubi"
+        ? `<div class="ruby-shimmer"></div>`
         : (sticker.rarity === "oro" ? `<div class="gold-shimmer"></div>` : "");
 
       const imgFitClass = fitContain ? "w-full h-full object-contain" : "w-full h-full object-cover";
@@ -1535,6 +1558,13 @@
     }
 
     function getUncollectedSlotStyle(rarity) {
+      if (rarity === "rubi") {
+        return {
+          bg: "bg-rose-950/75 border-rose-400/60 shadow-[inset_0_0_16px_rgba(136,19,55,0.85)]",
+          num: "text-rose-300/90",
+          title: "text-rose-100/75"
+        };
+      }
       if (rarity === "oro") {
         return {
           bg: "bg-amber-950/75 border-amber-400/60 shadow-[inset_0_0_16px_rgba(120,53,15,0.85)]",
@@ -2066,8 +2096,13 @@
       if (state.diamondPackClaimed) return;
       if (isSpecialPagesUnlocked()) {
         state.diamondPackClaimed = true;
+        if (!state.claimedAchievements.includes("album_complete")) {
+          state.claimedAchievements.push("album_complete");
+        }
         saveState();
-        showToast("¡Álbum 232/232 completado! Abriendo Sobre Rubí...");
+        updateGlobalStatsUI();
+        playFx("win");
+        showToast("🏆 Logro: COLECCIÓN COMPLETA • Abriendo Sobre Rubí...");
         setTimeout(() => openPackModal("ruby"), 650);
       }
     }
@@ -2106,7 +2141,8 @@
         normal: "NORMAL",
         plata: "PLATA",
         oro: "ORO",
-        holografico: "HOLOGRÁFICO"
+        holografico: "HOLOGRÁFICO",
+        rubi: "RUBÍ"
       };
       badge.textContent = `#${String(id).padStart(3, "0")} • ${rarityLabels[s.rarity] || "NORMAL"}`;
       title.textContent = s.title;
@@ -2539,13 +2575,12 @@
           state.pasted[id] = true;
           delete state.inventory[id];
         }
-        state.diamondPackClaimed = true;
+        state.diamondPackClaimed = false;
         saveState();
         updateGlobalStatsUI();
         renderCurrentAlbumPage();
         renderDuplicatesView();
-        playFx("win");
-        showToast("¡Colección completada (232/232)!");
+        checkAlbumCompletionDiamondPack();
         return;
       }
 
@@ -2710,7 +2745,8 @@
         { id: "album_25", title: "Primeros pasos", desc: "Pega 25 cromos en el álbum", target: 25, type: "pasted", rewardCoins: 50, rewardLabel: "+50 PuxaCoins" },
         { id: "album_50", title: "Sportinguista novato", desc: "Pega 50 cromos en el álbum", target: 50, type: "pasted", rewardCoins: 50, rewardLabel: "+50 PuxaCoins" },
         { id: "album_115", title: "Sportinguista medio", desc: "Pega 115 cromos en el álbum", target: 115, type: "pasted", rewardCoins: 100, rewardLabel: "+100 PuxaCoins" },
-        { id: "album_200", title: "Sportinguista de pro", desc: "Pega 200 cromos en el álbum", target: 200, type: "pasted", rewardPack: "premium", rewardLabel: "1 Sobre Premium" }
+        { id: "album_200", title: "Sportinguista de pro", desc: "Pega 200 cromos en el álbum", target: 200, type: "pasted", rewardPack: "premium", rewardLabel: "1 Sobre Premium" },
+        { id: "album_complete", title: "COLECCIÓN COMPLETA", desc: "Completa los 232 cromos base del álbum", target: 232, type: "pasted", rewardPack: "ruby", rewardLabel: "Sobre Rubí (10)" }
       ],
       [
         { id: "crest_9", title: "Escudo completo", desc: "Completa el mosaico 3x3 del escudo actual", target: 9, type: "crest", rewardCoins: 100, rewardLabel: "+100 PuxaCoins" }
