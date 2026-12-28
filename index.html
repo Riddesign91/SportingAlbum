@@ -618,7 +618,12 @@
     const STICKER_MAP = {};
 
     function addSticker(obj) {
-      STICKERS.push(obj);
+      const existingIdx = STICKERS.findIndex(s => s.id === obj.id);
+      if (existingIdx !== -1) {
+        STICKERS[existingIdx] = obj;
+      } else {
+        STICKERS.push(obj);
+      }
       STICKER_MAP[obj.id] = obj;
     }
 
