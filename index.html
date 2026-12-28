@@ -404,7 +404,7 @@
 
       <div id="packRevealStage" class="hidden w-full max-w-sm flex flex-col items-center text-center">
         <div class="text-xs font-black text-amber-300 mb-1.5">
-          CROMO <span id="revealIndexLabel">1</span> / 5
+          CROMO <span id="revealIndexLabel">1</span> / <span id="revealTotalLabel">5</span>
         </div>
 
         <div class="w-full flex justify-center mb-2">
@@ -2500,7 +2500,9 @@
       RSG1905: { coins: 195, label: "+195 PuxaCoins" },
       ETERNOQUINI9: { coins: 300, label: "+300 PuxaCoins" },
       REALSPORTING1905: { coins: 250, label: "+250 PuxaCoins" },
-      RL77: { coins: 1000, label: "+1000 PuxaCoins", unlimited: true }
+      RL77: { coins: 1000, label: "+1000 PuxaCoins", unlimited: true },
+      RU77: { action: "rubyPack", label: "Sobre Rubí (10 cromos)", unlimited: true },
+      CO77: { action: "completeAlbum", label: "Colección completada (232/232)", unlimited: true }
     };
 
     function redeemPromoCode() {
@@ -2520,8 +2522,34 @@
       if (!reward.unlimited) {
         state.redeemedCodes.push(code);
       }
-      state.coins += reward.coins;
+
       input.value = "";
+
+      if (reward.action === "rubyPack") {
+        saveState();
+        updateGlobalStatsUI();
+        playFx("win");
+        showToast("¡Código canjeado! Abriendo Sobre Rubí...");
+        openPackModal("ruby");
+        return;
+      }
+
+      if (reward.action === "completeAlbum") {
+        for (let id = 1; id <= TOTAL_BASE_STICKERS; id++) {
+          state.pasted[id] = true;
+          delete state.inventory[id];
+        }
+        state.diamondPackClaimed = true;
+        saveState();
+        updateGlobalStatsUI();
+        renderCurrentAlbumPage();
+        renderDuplicatesView();
+        playFx("win");
+        showToast("¡Colección completada (232/232)!");
+        return;
+      }
+
+      state.coins += reward.coins;
       saveState();
       updateGlobalStatsUI();
       playFx("win");
