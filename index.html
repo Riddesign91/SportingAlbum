@@ -2321,7 +2321,9 @@
       if (!s) return;
       const modal = document.getElementById("fullStickerZoomModal");
       const container = document.getElementById("fullZoomContainer");
-      const zoomSize = s.orientation === "landscape" ? "w-[330px] aspect-[1063/744]" : "w-[260px] aspect-[744/1063]";
+      const zoomSize = s.orientation === "landscape"
+        ? "w-[412px] max-w-[94vw] aspect-[1063/744]"
+        : "w-[325px] max-w-[82vw] aspect-[744/1063]";
       container.innerHTML = buildStickerGraphicHTML(s, zoomSize);
       modal.classList.remove("hidden");
     }
@@ -2625,8 +2627,9 @@
         statusTag.textContent = "REPE";
         statusTag.className = "px-3.5 py-1 rounded-full bg-[#d61534] text-white font-black text-xs tracking-wider shadow";
       }
-
-      const sizeClass = item.sticker.orientation === "landscape" ? "w-80 aspect-[1063/744]" : "w-56 aspect-[744/1063]";
+      const sizeClass = item.sticker.orientation === "landscape"
+        ? "w-[400px] max-w-[92vw] aspect-[1063/744]"
+        : "w-[280px] max-w-[78vw] aspect-[744/1063]";
       slot.innerHTML = buildStickerGraphicHTML(item.sticker, sizeClass, true);
       nextBtn.textContent = currentRevealIdx < total - 1 ? "Siguiente Cromo" : "Guardar en Álbum";
     }
