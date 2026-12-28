@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#7f0d20" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Álbum RSG" />
+  <link rel="apple-touch-icon" href="logo-sporting-gijon.png" />
   <title>Álbum Oficial • Real Sporting de Gijón</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -201,10 +207,11 @@
 
       <div class="flex items-center gap-1">
         <!-- Recompensa Diaria 7 Días -->
-        <button onclick="openStreakModal()" class="relative w-7 h-7 rounded-lg bg-black/25 hover:bg-black/40 border border-white/20 flex items-center justify-center text-white transition" title="Recompensa Diaria">
-          <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
-          <span id="streakDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-white border border-[#470a14]"></span>
-        </button>
+      <button onclick="switchMainTab('kiosko')" id="tabBtn-kiosko" class="relative py-1.5 rounded-xl bg-white/10 text-amber-100/85 font-bold text-[11px] flex flex-col items-center justify-center gap-0.5 transition">
+        <i data-lucide="store" class="w-4 h-4"></i>
+        <span>Kiosko</span>
+        <span id="navKioskoBadge" class="hidden absolute top-1 right-3 px-1.5 rounded-full bg-emerald-400 text-slate-950 font-black text-[9px]">!</span>
+      </button>
 
         <!-- Pasar Lista -->
         <button onclick="openChecklistModal()" class="w-7 h-7 rounded-lg bg-black/25 hover:bg-black/40 border border-white/20 flex items-center justify-center text-white transition" title="Pasar Lista (1-232)">
@@ -557,6 +564,20 @@
           </div>
           <button id="settingsSoundToggleBtn" onclick="toggleSoundFx()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-black text-[11px] uppercase active:scale-95 transition">
             Activado
+          </button>
+        </div>
+
+        <!-- Opción 1B: Notificaciones de Sobre Gratuito -->
+        <div class="rounded-xl bg-black/35 border border-white/15 p-3 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="bell" class="w-4 h-4 text-amber-300"></i>
+            <div>
+              <div class="text-xs font-black text-white">Notificaciones</div>
+              <div class="text-[10px] text-amber-100/70">Aviso cuando tengas un sobre gratis listo</div>
+            </div>
+          </div>
+          <button id="settingsNotifToggleBtn" onclick="toggleNotifications()" class="px-3 py-1.5 rounded-lg bg-white/15 text-white font-bold text-[11px] uppercase active:scale-95 transition">
+            Activar
           </button>
         </div>
 
@@ -1318,6 +1339,8 @@
       inventory: {},
       currentPage: 1,
       soundEnabled: true,
+      notificationsEnabled: false,
+      lastNotifiedFreePackCount: 0,
       freePackTimestamp: Date.now() - TWELVE_HOURS_MS,
       redeemedCodes: [],
       claimedAchievements: [],
@@ -1347,6 +1370,21 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById("toastBanner");
+      const text = document.getElementById("toastText");
+      if (!banner || !text) return;
+      text.textContent = String(message || "");
+      banner.classList.remove("opacity-0");
+      banner.classList.add("opacity-100");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove("opacity-100");
+        banner.classList.add("opacity-0");
+      }, 2600);
     }
 
     function buildAlbumPages() {
@@ -1711,69 +1749,96 @@
       }
     }
 
-    let toastTimeout = null;
-    function showToast(msg) {
-      const banner = document.getElementById("toastBanner");
-      const text = document.getElementById("toastText");
-      if (!banner || !text) return;
-      text.textContent = msg;
-      banner.classList.remove("opacity-0");
-      banner.classList.add("opacity-100");
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        banner.classList.remove("opacity-100");
-        banner.classList.add("opacity-0");
-      }, 2200);
+    function updateNotificationButtonUI() {
+      const btn = document.getElementById("settingsNotifToggleBtn");
+      if (!btn) return;
+      const supported = "Notification" in window;
+      const granted = supported && Notification.permission === "granted" && state.notificationsEnabled;
+      if (!supported) {
+        btn.textContent = "No disp.";
+        btn.className = "px-3 py-1.5 rounded-lg bg-white/10 text-white/50 font-bold text-[11px] uppercase";
+      } else if (granted) {
+        btn.textContent = "Activado";
+        btn.className = "px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-black text-[11px] uppercase active:scale-95 transition";
+      } else {
+        btn.textContent = "Activar";
+        btn.className = "px-3 py-1.5 rounded-lg bg-white/15 text-white font-bold text-[11px] uppercase active:scale-95 transition";
+      }
     }
 
-    /* ---------------- CARGA EXTERNA GITHUB + JSON ---------------- */
-    async function discoverGitHubRepoImages() {
+    async function toggleNotifications() {
+      if (!("Notification" in window)) {
+        showToast("Tu navegador no soporta notificaciones");
+        return;
+      }
+      if (state.notificationsEnabled && Notification.permission === "granted") {
+        state.notificationsEnabled = false;
+        saveState();
+        updateNotificationButtonUI();
+        showToast("Notificaciones desactivadas");
+        return;
+      }
       try {
-        const host = window.location.hostname || "";
-        const pathParts = (window.location.pathname || "").split("/").filter(Boolean);
-        let owner = "";
-        let repo = "";
-        if (host.endsWith(".github.io")) {
-          owner = host.split(".")[0];
-          repo = pathParts[0] || `${owner}.github.io`;
+        const perm = Notification.permission === "granted"
+          ? "granted"
+          : await Notification.requestPermission();
+        if (perm === "granted") {
+          state.notificationsEnabled = true;
+          saveState();
+          updateNotificationButtonUI();
+          showToast("¡Notificaciones activadas!");
+          new Notification("Álbum Real Sporting", {
+            body: "Te avisaremos en cuanto tengas un sobre gratuito listo para abrir.",
+            icon: "logo-sporting-gijon.png"
+          });
+        } else {
+          state.notificationsEnabled = false;
+          saveState();
+          updateNotificationButtonUI();
+          showToast("Permiso de notificaciones denegado");
         }
-        if (!owner || !repo) return;
-        resolvedRepoConfig.owner = owner;
-        resolvedRepoConfig.repo = repo;
+      } catch (e) {
+        showToast("No se pudieron activar las notificaciones");
+      }
+    }
 
-        const repoRes = await fetch(`https://api.github.com/repos/${owner}/${repo}`);
-        let branch = "main";
-        if (repoRes.ok) {
-          const repoJson = await repoRes.json();
-          if (repoJson.default_branch) branch = repoJson.default_branch;
-        }
-        resolvedRepoConfig.branch = branch;
+    function sendFreePackNotification(availableCount) {
+      const msg = availableCount >= 2
+        ? "¡Tienes 2 sobres gratuitos listos en el Kiosko!"
+        : "¡Ya tienes un sobre gratuito disponible para abrir!";
+      showToast(msg);
+      playFx("coin");
+      if ("Notification" in window && Notification.permission === "granted" && state.notificationsEnabled) {
+        try {
+          new Notification("Sobre gratuito disponible", {
+            body: msg,
+            icon: "logo-sporting-gijon.png",
+            tag: "rsg-free-pack"
+          });
+        } catch (e) {}
+      }
+    }
 
-        const treeRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
-        if (!treeRes.ok) return;
-        const treeData = await treeRes.json();
-        if (!Array.isArray(treeData.tree)) return;
-
-        let updated = false;
-        treeData.tree.forEach(item => {
-          if (item.type !== "blob" || !item.path) return;
-          const fileName = item.path.split("/").pop();
-          if (!/\.(png|jpg|jpeg|webp)$/i.test(fileName)) return;
-          const m = fileName.match(/^0*(\d+)[_.\-]/);
-          if (m) {
-            const id = Number(m[1]);
-            if (STICKER_MAP[id]) {
-              githubFileIndex[id] = item.path;
-              STICKER_MAP[id].rarity = parseRarityFromFileName(fileName, STICKER_MAP[id].rarity);
-              updated = true;
-            }
-          }
-        });
-
-        if (updated) {
-          renderCurrentAlbumPage();
-          renderDuplicatesView();
-        }
+    function injectPWAManifest() {
+      try {
+        const manifest = {
+          name: "Álbum Oficial Real Sporting de Gijón",
+          short_name: "Álbum RSG",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#2b060d",
+          theme_color: "#7f0d20",
+          icons: [
+            { src: "logo-sporting-gijon.png", sizes: "192x192", type: "image/png" },
+            { src: "logo-sporting-gijon.png", sizes: "512x512", type: "image/png" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = url;
+        document.head.appendChild(link);
       } catch (e) {}
     }
 
@@ -1850,7 +1915,42 @@
       }
 
       initDailyTrivia();
-      discoverGitHubRepoImages();
+      if (typeof discoverGitHubRepoImages === "function") {
+        discoverGitHubRepoImages();
+      }
+    }
+
+    async function discoverGitHubRepoImages() {
+      try {
+        const host = window.location.hostname || "";
+        if (!host.endsWith(".github.io")) return;
+        const owner = host.split(".")[0];
+        const pathParts = (window.location.pathname || "/").split("/").filter(Boolean);
+        const repo = pathParts[0] || "";
+        if (!owner || !repo) return;
+
+        resolvedRepoConfig.owner = owner;
+        resolvedRepoConfig.repo = repo;
+
+        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/git/trees/${encodeURIComponent(resolvedRepoConfig.branch)}?recursive=1`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !Array.isArray(data.tree)) return;
+
+        data.tree.forEach(item => {
+          if (item.type !== "blob" || !/\.(png|jpg|jpeg|webp)$/i.test(item.path)) return;
+          const fileName = item.path.split("/").pop() || "";
+          const match = fileName.match(/^(\d{1,3})_cromo_/i);
+          if (match) {
+            const id = Number(match[1]);
+            if (id >= 1 && id <= TOTAL_RUBY_END_ID && !githubFileIndex[id]) {
+              githubFileIndex[id] = item.path;
+            }
+          }
+        });
+        renderCurrentAlbumPage();
+      } catch (e) {}
     }
 
     /* ---------------- NAVEGACIÓN Y RENDERIZADO DEL ÁLBUM ---------------- */
@@ -2255,11 +2355,31 @@
       const timerEl = document.getElementById("freePackTimerText");
       const stockEl = document.getElementById("freePackStockText");
       const btn = document.getElementById("freePackBtn");
+      const kioskoBadge = document.getElementById("navKioskoBadge");
       if (!timerEl || !stockEl || !btn) return;
 
       const available = getAvailableFreePacksCount();
       stockEl.textContent = `${available}/2 disponibles`;
       btn.disabled = available <= 0;
+
+      if (kioskoBadge) {
+        if (available > 0) {
+          kioskoBadge.textContent = String(available);
+          kioskoBadge.classList.remove("hidden");
+        } else {
+          kioskoBadge.classList.add("hidden");
+        }
+      }
+
+      const prevNotified = Number(state.lastNotifiedFreePackCount || 0);
+      if (available > prevNotified) {
+        state.lastNotifiedFreePackCount = available;
+        saveState();
+        sendFreePackNotification(available);
+      } else if (available < prevNotified) {
+        state.lastNotifiedFreePackCount = available;
+        saveState();
+      }
 
       if (available >= 2) {
         timerEl.textContent = "Máx. 2/2";
@@ -2924,6 +3044,7 @@
       if (!modal || !box) return;
       box.value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
       updateSoundButtonUI();
+      updateNotificationButtonUI();
       hideResetConfirmation();
       modal.classList.remove("hidden");
       if (window.lucide) lucide.createIcons();
@@ -3133,7 +3254,9 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+      injectPWAManifest();
       updateSoundButtonUI();
+      updateNotificationButtonUI();
       updateGlobalStatsUI();
       updateFreePackTimerUI();
       renderCurrentAlbumPage();
