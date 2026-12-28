@@ -1012,42 +1012,25 @@
       });
     });
 
-    // 233 - 250: 2 Hojas Especiales Desbloqueables al completar los 232 cromos base
-    const SPECIAL_END_CARDS = [
-      { name: "Quini • Diamante", sub: "Leyenda Eterna", desc: "Edición Diamante conmemorativa del máximo goleador histórico del Sporting." },
-      { name: "Joaquín • Diamante", sub: "646 Partidos", desc: "Edición Diamante en homenaje al jugador con más partidos en la historia del club." },
-      { name: "Castro • Diamante", sub: "Portero Mítico", desc: "Edición Diamante dedicada al eterno guardameta Jesús Castro." },
-      { name: "Ablanedo II • Diamante", sub: "3× Zamora", desc: "Edición Diamante por sus tres Trofeos Zamora defendiendo la portería rojiblanca." },
-      { name: "Jiménez • Diamante", sub: "534 Partidos", desc: "Edición Diamante para el gran capitán Manuel Enrique Jiménez." },
-      { name: "Mesa • Diamante", sub: "443 Partidos", desc: "Edición Diamante en honor a Manuel Mesa." },
-      { name: "Cundi • Diamante", sub: "406 Partidos", desc: "Edición Diamante para el histórico lateral rojiblanco." },
-      { name: "Ferrero • Diamante", sub: "Extremo Legendario", desc: "Edición Diamante conmemorativa de Enzo Ferrero." },
-      { name: "Maceda • Diamante", sub: "Central de Época", desc: "Edición Diamante en homenaje a Antonio Maceda." },
-      { name: "El Molinón 1908", sub: "Templo Rojiblanco", desc: "Edición Diamante del estadio más antiguo del fútbol profesional español." },
-      { name: "EuroSporting 1978", sub: "Gesta Europea", desc: "Edición Diamante del debut en la Copa de la UEFA." },
-      { name: "Sporting 1-0 AC Milan", sub: "Noche Mágica", desc: "Edición Diamante de la histórica victoria en El Molinón ante el Milan." },
-      { name: "Subcampeonato 78/79", sub: "Edad de Oro", desc: "Edición Diamante del mejor Sporting en Primera División." },
-      { name: "Final Copa 1981", sub: "Finalista", desc: "Edición Diamante del camino a la final de Copa del Rey de 1981." },
-      { name: "Final Copa 1982", sub: "Finalista", desc: "Edición Diamante de la segunda final consecutiva de Copa del Rey." },
-      { name: "La Mareona • Diamante", sub: "Afición Fiel", desc: "Edición Diamante dedicada a la mejor afición del mundo." },
-      { name: "Escudo 1905", sub: "Orígenes", desc: "Edición Diamante de los orígenes del Real Sporting de Gijón." },
-      { name: "Coleccionista 100%", sub: "Álbum Completo", desc: "Premio especial por completar los 232 cromos oficiales del álbum." }
-    ];
-
-    SPECIAL_END_CARDS.forEach((sp, idx) => {
+    // 233 - 242: 2 Hojas Especiales Rubí desbloqueables al completar los 232 cromos base
+    // Hoja 28: 6 cromos horizontales (233-238) | Hoja 29: 4 cromos verticales (239-242)
+    for (let i = 0; i < 10; i++) {
+      const id = 233 + i;
+      const isLandscape = i < 6;
       addSticker({
-        id: 233 + idx,
-        section: "Especiales",
-        title: sp.name,
-        subtitle: sp.sub,
+        id,
+        section: "Edición Rubí",
+        title: `Rubí #${id}`,
+        subtitle: "Edición Rubí",
         rarity: "holografico",
-        description: sp.desc,
-        orientation: "portrait",
+        description: "Cromo exclusivo de la Edición Rubí por completar los 232 cromos del álbum.",
+        orientation: isLandscape ? "landscape" : "portrait",
         visualType: "special"
       });
-    });
+    }
 
     const TOTAL_BASE_STICKERS = 232;
+    const TOTAL_RUBY_END_ID = 242;
     const GITHUB_EXACT_FILES = {
       1: "1_cromo_escudo_1997.png",
       2: "2_cromo_escudo_1997.png",
@@ -1280,7 +1263,17 @@
       229: "229_cromo_sporting_rubio.png",
       230: "230_cromo_sporting_sarco.png",
       231: "231_cromo_sporting_vega.png",
-      232: "232_cromo_sporting_yáñez_plata.png"
+      232: "232_cromo_sporting_yáñez_plata.png",
+      233: "233_cromo_sporting_rubi.png",
+      234: "234_cromo_sporting_rubi.png",
+      235: "235_cromo_sporting_rubi.png",
+      236: "236_cromo_sporting_rubi.png",
+      237: "237_cromo_sporting_rubi.png",
+      238: "238_cromo_sporting_rubi.png",
+      239: "239_cromo_sporting_rubi.png",
+      240: "240_cromo_sporting_rubi.png",
+      241: "241_cromo_sporting_rubi.png",
+      242: "242_cromo_sporting_rubi.png"
     };
 
     let githubFileIndex = {};
@@ -1367,16 +1360,16 @@
 
       pages.push({
         pageNum: 28,
-        title: "Edición Diamante I",
-        layout: "grid-3x3",
-        ids: [233, 234, 235, 236, 237, 238, 239, 240, 241],
+        title: "Edición Rubí I",
+        layout: "grid-2x3-land",
+        ids: [233, 234, 235, 236, 237, 238],
         special: true
       });
       pages.push({
         pageNum: 29,
-        title: "Edición Diamante II",
-        layout: "grid-3x3",
-        ids: [242, 243, 244, 245, 246, 247, 248, 249, 250],
+        title: "Edición Rubí II",
+        layout: "grid-2x2-port",
+        ids: [239, 240, 241, 242],
         special: true
       });
 
@@ -1544,11 +1537,10 @@
     function getUncollectedSlotStyle(rarity) {
       if (rarity === "oro") {
         return {
-      triviaCurrentStep: 0,
-      triviaCorrectCount: 0,
-      triviaFinishedToday: false,
-      diamondPackClaimed: false
-    };
+          bg: "bg-amber-950/75 border-amber-400/60 shadow-[inset_0_0_16px_rgba(120,53,15,0.85)]",
+          num: "text-amber-300/90",
+          title: "text-amber-100/75"
+        };
       }
       if (rarity === "holografico") {
         return {
@@ -1586,10 +1578,9 @@
 
       if (isPasted) {
         return `
-      <div id="packRevealStage" class="hidden w-full max-w-sm flex flex-col items-center text-center">
-        <div class="text-xs font-black text-amber-300 mb-1.5">
-          CROMO <span id="revealIndexLabel">1</span> / <span id="revealTotalLabel">5</span>
-        </div>
+          <div onclick="openCardDetailModal(${id})" class="relative ${sizeClass} cursor-pointer transition hover:scale-[1.03] active:scale-95">
+            ${buildStickerGraphicHTML(s, "w-full h-full")}
+          </div>
         `;
       }
 
@@ -1851,7 +1842,7 @@
       if (title === "Plantilla Actual") return "PLANTILLA 26/27";
       if (title === "Sporting en la UEFA") return "EUROSPORTING";
       if (title === "Leyendas") return "LEYENDAS";
-      if (title.startsWith("Edición Diamante")) return "EDICIÓN DIAMANTE";
+      if (title.startsWith("Edición Rubí") || title.startsWith("Edición Diamante")) return "EDICIÓN RUBÍ";
       return title;
     }
 
@@ -1962,6 +1953,18 @@
             ${page.ids.map(id => renderSlotHTML(id)).join("")}
           </div>
         `;
+      } else if (page.layout === "grid-2x3-land") {
+        grid.innerHTML = `
+          <div class="w-full h-full grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5 sm:gap-y-6 place-items-center content-center py-2">
+            ${page.ids.map(id => renderSlotHTML(id, "w-[162px] h-[114px] sm:w-[180px] sm:h-[126px]", false, "landscape")).join("")}
+          </div>
+        `;
+      } else if (page.layout === "grid-2x2-port") {
+        grid.innerHTML = `
+          <div class="w-full h-full grid grid-cols-2 gap-x-5 gap-y-6 sm:gap-x-8 sm:gap-y-8 place-items-center content-center py-2">
+            ${page.ids.map(id => renderSlotHTML(id, "w-[138px] h-[184px] sm:w-[152px] sm:h-[202px]", false, "portrait")).join("")}
+          </div>
+        `;
       } else if (page.layout === "puzzle-3x3") {
         grid.innerHTML = `
           <div class="grid grid-cols-3 gap-0 rounded-xl overflow-hidden shadow-2xl border-2 border-amber-400/50">
@@ -2064,8 +2067,8 @@
       if (isSpecialPagesUnlocked()) {
         state.diamondPackClaimed = true;
         saveState();
-        showToast("¡Álbum 232/232 completado! Abriendo Sobre Diamante...");
-        setTimeout(() => openPackModal("diamond"), 650);
+        showToast("¡Álbum 232/232 completado! Abriendo Sobre Rubí...");
+        setTimeout(() => openPackModal("ruby"), 650);
       }
     }
 
@@ -2339,8 +2342,8 @@
 
     function openPackModal(type) {
       currentPackCards = [];
-      if (type === "diamond") {
-        for (let id = 233; id <= 250; id++) {
+      if (type === "ruby" || type === "diamond") {
+        for (let id = 233; id <= TOTAL_RUBY_END_ID; id++) {
           const sticker = STICKER_MAP[id];
           if (!sticker) continue;
           const alreadyOwned = !!state.pasted[sticker.id] || (state.inventory[sticker.id] || 0) > 0;
@@ -2372,11 +2375,11 @@
       const packTitleLabel = document.getElementById("packTitleLabel");
       const bar = document.getElementById("tearProgressBar");
 
-      if (type === "diamond") {
+      if (type === "ruby" || type === "diamond") {
         packImg.style.display = "none";
         packFallback.style.display = "flex";
-        packFallback.className = "w-48 h-60 rounded-2xl bg-gradient-to-br from-sky-300 via-indigo-500 to-fuchsia-600 border-2 border-white shadow-[0_0_30px_rgba(56,189,248,0.8)] flex flex-col items-center justify-center p-4";
-        if (packTitleLabel) packTitleLabel.textContent = "SOBRE DIAMANTE";
+        packFallback.className = "w-48 h-60 rounded-2xl bg-gradient-to-br from-rose-500 via-red-700 to-rose-950 border-2 border-amber-200 shadow-[0_0_30px_rgba(244,63,94,0.85)] flex flex-col items-center justify-center p-4";
+        if (packTitleLabel) packTitleLabel.textContent = "SOBRE RUBÍ";
       } else {
         packImg.style.display = "block";
         packFallback.style.display = "none";
