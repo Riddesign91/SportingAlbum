@@ -206,13 +206,6 @@
       </div>
 
       <div class="flex items-center gap-1">
-        <!-- Recompensa Diaria 7 Días -->
-      <button onclick="switchMainTab('kiosko')" id="tabBtn-kiosko" class="relative py-1.5 rounded-xl bg-white/10 text-amber-100/85 font-bold text-[11px] flex flex-col items-center justify-center gap-0.5 transition">
-        <i data-lucide="store" class="w-4 h-4"></i>
-        <span>Kiosko</span>
-        <span id="navKioskoBadge" class="hidden absolute top-1 right-3 px-1.5 rounded-full bg-emerald-400 text-slate-950 font-black text-[9px]">!</span>
-      </button>
-
         <!-- Pasar Lista -->
         <button onclick="openChecklistModal()" class="w-7 h-7 rounded-lg bg-black/25 hover:bg-black/40 border border-white/20 flex items-center justify-center text-white transition" title="Pasar Lista (1-232)">
           <i data-lucide="grid-3x3" class="w-3.5 h-3.5"></i>
@@ -384,9 +377,10 @@
         <i data-lucide="book-open" class="w-4 h-4"></i>
         <span>Álbum</span>
       </button>
-      <button onclick="switchMainTab('kiosko')" id="tabBtn-kiosko" class="py-1.5 rounded-xl bg-white/10 text-amber-100/85 font-bold text-[11px] flex flex-col items-center justify-center gap-0.5 transition">
+      <button onclick="switchMainTab('kiosko')" id="tabBtn-kiosko" class="relative py-1.5 rounded-xl bg-white/10 text-amber-100/85 font-bold text-[11px] flex flex-col items-center justify-center gap-0.5 transition">
         <i data-lucide="store" class="w-4 h-4"></i>
         <span>Kiosko</span>
+        <span id="navKioskoBadge" class="hidden absolute top-1 right-3 px-1.5 rounded-full bg-emerald-400 text-slate-950 font-black text-[9px]">!</span>
       </button>
       <button onclick="switchMainTab('repes')" id="tabBtn-repes" class="relative py-1.5 rounded-xl bg-white/10 text-amber-100/85 font-bold text-[11px] flex flex-col items-center justify-center gap-0.5 transition">
         <i data-lucide="repeat" class="w-4 h-4"></i>
@@ -1640,8 +1634,8 @@
       const isLandscape = forceOrientation ? forceOrientation === "landscape" : s.orientation === "landscape";
 
       const defaultSize = isLandscape
-        ? "w-[154px] h-[108px] sm:w-[172px] sm:h-[120px]"
-        : "w-[101px] h-[134px] sm:w-[112px] sm:h-[147px]";
+        ? "w-[154px] sm:w-[172px] aspect-[1063/744]"
+        : "w-[100px] sm:w-[110px] aspect-[744/1063]";
       const sizeClass = customSizeClass || defaultSize;
 
       if (isPasted) {
@@ -2086,19 +2080,19 @@
       } else if (page.layout === "grid-2x3-land") {
         grid.innerHTML = `
           <div class="w-full h-full grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5 sm:gap-y-6 place-items-center content-center py-2">
-            ${page.ids.map(id => renderSlotHTML(id, "w-[162px] h-[114px] sm:w-[180px] sm:h-[126px]", false, "landscape")).join("")}
+            ${page.ids.map(id => renderSlotHTML(id, "w-[162px] sm:w-[180px] aspect-[1063/744]", false, "landscape")).join("")}
           </div>
         `;
       } else if (page.layout === "grid-2x2-port") {
         grid.innerHTML = `
           <div class="w-full h-full grid grid-cols-2 gap-x-5 gap-y-6 sm:gap-x-8 sm:gap-y-8 place-items-center content-center py-2">
-            ${page.ids.map(id => renderSlotHTML(id, "w-[138px] h-[184px] sm:w-[152px] sm:h-[202px]", false, "portrait")).join("")}
+            ${page.ids.map(id => renderSlotHTML(id, "w-[138px] sm:w-[152px] aspect-[744/1063]", false, "portrait")).join("")}
           </div>
         `;
       } else if (page.layout === "puzzle-3x3") {
         grid.innerHTML = `
           <div class="grid grid-cols-3 gap-0 rounded-xl overflow-hidden shadow-2xl border-2 border-amber-400/50">
-            ${page.ids.map(id => renderSlotHTML(id, "w-[106px] h-[139px] sm:w-[117px] sm:h-[152px]", true)).join("")}
+            ${page.ids.map(id => renderSlotHTML(id, "w-[104px] sm:w-[114px] aspect-[744/1063]", true)).join("")}
           </div>
         `;
       } else if (page.layout === "squad-cover") {
@@ -2248,7 +2242,7 @@
       title.textContent = s.title;
       subtitle.textContent = `${getDisplaySectionTitle(s.section)}${s.subtitle ? " • " + s.subtitle : ""}`;
 
-      const previewSize = s.orientation === "landscape" ? "w-64 h-44" : "w-44 h-60";
+      const previewSize = s.orientation === "landscape" ? "w-64 aspect-[1063/744]" : "w-44 aspect-[744/1063]";
       preview.innerHTML = buildStickerGraphicHTML(s, previewSize);
       preview.onclick = () => openFullStickerZoom(id);
       zoomBtn.onclick = () => openFullStickerZoom(id);
@@ -2327,7 +2321,7 @@
       if (!s) return;
       const modal = document.getElementById("fullStickerZoomModal");
       const container = document.getElementById("fullZoomContainer");
-      const zoomSize = s.orientation === "landscape" ? "w-[330px] h-[230px]" : "w-[260px] h-[365px]";
+      const zoomSize = s.orientation === "landscape" ? "w-[330px] aspect-[1063/744]" : "w-[260px] aspect-[744/1063]";
       container.innerHTML = buildStickerGraphicHTML(s, zoomSize);
       modal.classList.remove("hidden");
     }
@@ -2632,7 +2626,7 @@
         statusTag.className = "px-3.5 py-1 rounded-full bg-[#d61534] text-white font-black text-xs tracking-wider shadow";
       }
 
-      const sizeClass = item.sticker.orientation === "landscape" ? "w-80 aspect-[16/11]" : "w-56 aspect-[3/4]";
+      const sizeClass = item.sticker.orientation === "landscape" ? "w-80 aspect-[1063/744]" : "w-56 aspect-[744/1063]";
       slot.innerHTML = buildStickerGraphicHTML(item.sticker, sizeClass, true);
       nextBtn.textContent = currentRevealIdx < total - 1 ? "Siguiente Cromo" : "Guardar en Álbum";
     }
@@ -2769,9 +2763,10 @@
 
       container.innerHTML = dupes.map(({ sticker, extra }) => {
         const price = getDuplicateSaleValue(sticker.rarity);
+        const dupeAspect = sticker.orientation === "landscape" ? "aspect-[1063/744]" : "aspect-[744/1063]";
         return `
           <div class="rounded-xl bg-black/35 border border-white/15 p-1.5 flex flex-col items-center text-center">
-            <div class="relative w-full aspect-[3/4] mb-1">
+            <div class="relative w-full ${dupeAspect} mb-1">
               ${buildStickerGraphicHTML(sticker, "w-full h-full")}
               <span class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-black/80 text-amber-300 font-black text-[10px]">x${extra}</span>
             </div>
